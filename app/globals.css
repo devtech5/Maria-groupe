@@ -1632,12 +1632,13 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 /* Motion design (GSAP) */
 .scroll-progress { position: fixed; left: 0; top: 0; z-index: 200; width: 100%; height: 3px; background: var(--gold-grad); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
 .pocket-grid { perspective: 1200px; }
-.team-gallery.is-pinned { overflow: hidden; }
-.team-gallery.is-pinned .team-track { overflow: visible; scroll-snap-type: none; scroll-behavior: auto; will-change: transform; }
-.team-gallery.is-pinned .team-nav { display: none; }
-.team-gallery.is-pinned .team-shot { height: min(44vh, 400px); width: calc(min(44vh, 400px) * 4 / 3); flex: 0 0 auto; aspect-ratio: auto; }
-.team-gallery.is-pinned .team-shot.is-wide { width: calc(min(44vh, 400px) * 1.6); }
-.section-team:has(.is-pinned) { padding-top: clamp(40px, 5vh, 64px); padding-bottom: clamp(40px, 5vh, 64px); }
+.section-team.is-scrubbed .team-sticky { position: sticky; top: var(--header-h); }
+.section-team.is-scrubbed .team-gallery { overflow: hidden; }
+.section-team.is-scrubbed .team-track { overflow: visible; scroll-snap-type: none; scroll-behavior: auto; will-change: transform; }
+.section-team.is-scrubbed .team-nav { display: none; }
+.section-team.is-scrubbed .team-shot { height: min(44vh, 400px); width: calc(min(44vh, 400px) * 4 / 3); flex: 0 0 auto; aspect-ratio: auto; }
+.section-team.is-scrubbed .team-shot.is-wide { width: calc(min(44vh, 400px) * 1.6); }
+.section-team.is-scrubbed { padding-top: clamp(40px, 5vh, 64px); padding-bottom: clamp(40px, 5vh, 64px); overflow: visible; }
 .team-shot { overflow: hidden; }
 .gold-frame { overflow: hidden; }
 .marquee-track { will-change: transform; }
