@@ -29,7 +29,7 @@
   --shadow-lg: 0 24px 60px rgba(22, 46, 73, .18);
 
   --container: 1200px;
-  --header-h: 84px;
+  --header-h: 100px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -186,7 +186,7 @@ p  { margin: 0 0 1em; }
 }
 
 .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.brand img { width: 52px; height: auto; }
+.brand img { width: 64px; height: auto; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .brand-name {
   font-family: var(--font-head);
@@ -237,7 +237,7 @@ p  { margin: 0 0 1em; }
 .main-nav a[aria-current="page"]::after { transform: scaleX(1); }
 .main-nav a[aria-current="page"] { color: var(--secondary-600); }
 .main-nav .nav-cta { margin-left: 12px; }
-.main-nav .nav-cta a { padding: 11px 22px; }
+.main-nav .nav-cta a { padding: 14px 28px; }
 .main-nav .nav-cta a::after { display: none; }
 .main-nav .nav-cta a.btn { color: #fff; }
 
@@ -1200,7 +1200,7 @@ p  { margin: 0 0 1em; }
 }
 
 @media (max-width: 960px) {
-  :root { --header-h: 74px; }
+  :root { --header-h: 82px; }
 
   /* backdrop-filter créerait un bloc conteneur pour le menu fixe */
   .site-header { backdrop-filter: none; background: #fff; }
@@ -1709,9 +1709,9 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .nav-open .site-header::before { opacity: 1; }
 .site-header.is-scrolled::after { opacity: 1; }
 .site-header .container { transition: height .45s var(--ease); }
-.site-header.is-scrolled .container { height: 70px; }
+.site-header.is-scrolled .container { height: 86px; }
 .brand img { transition: width .45s var(--ease), filter .45s var(--ease); filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .35)); }
-.site-header.is-scrolled .brand img { width: 44px; }
+.site-header.is-scrolled .brand img { width: 54px; }
 .brand-name, .brand-sub, .main-nav > ul > li > a, .sub-toggle { text-shadow: 0 1px 10px rgba(0, 0, 0, .35); }
 .site-header.is-scrolled .brand-name,
 .site-header.is-scrolled .main-nav > ul > li > a,
@@ -2026,4 +2026,10 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 @media (max-width: 760px) {
   .page-hero { min-height: 100svh; }
   .cta-da { min-height: 50svh; }
+}
+
+/* Barre de navigation plus haute : logo, nom et liens agrandis */
+@media (min-width: 961px) {
+  .brand-name { font-size: 1.55rem; }
+  .main-nav > ul > li > a, .main-nav .sub-toggle { font-size: .92rem; }
 }
