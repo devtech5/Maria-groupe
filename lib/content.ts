@@ -61,8 +61,6 @@ export const NAV: NavItem[] = [
       { href: "/groupe", label: "Qui sommes-nous" },
       { href: "/groupe#mot-presidente", label: "Le mot de la Présidente" },
       { href: "/equipe", label: "Notre équipe" },
-      { href: "/groupe#valeurs", label: "Nos sept valeurs" },
-      { href: "/groupe#identite", label: "Fiche d'identité" },
     ],
   },
   {
