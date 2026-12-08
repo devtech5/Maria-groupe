@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       // L'ancienne page « Maria Gold » devient la page du Pôle minier.
       { source: "/gold", destination: "/minier", permanent: true },
       { source: "/gold.html", destination: "/minier", permanent: true },
+      // La page « Notre équipe » s'appelle désormais « Organisation ».
+      { source: "/equipe", destination: "/organisation", permanent: true },
     ];
   },
   async headers() {

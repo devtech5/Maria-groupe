@@ -58,9 +58,9 @@ export const NAV: NavItem[] = [
   {
     label: "Le groupe",
     children: [
-      { href: "/groupe", label: "Qui sommes-nous" },
       { href: "/groupe#mot-presidente", label: "Le mot de la Présidente" },
-      { href: "/equipe", label: "Notre équipe" },
+      { href: "/groupe", label: "Qui sommes-nous" },
+      { href: "/organisation", label: "Organisation" },
     ],
   },
   {
@@ -73,6 +73,7 @@ export const NAV: NavItem[] = [
   },
   { href: "/projets", label: "Projets" },
   { href: "/realisations", label: "Réalisations" },
+  { href: "/actualites", label: "Actualités" },
 ];
 
 /** Libellés des pôles enregistrés en base (colonne `filiale` : btp / gold). */
@@ -188,7 +189,35 @@ export const DEMARCHE: [IconName, string, string][] = [
  */
 export const HERO_VIDEO: { src: string; poster: string } | null = null;
 
-/* ---- Organisation : équipe de direction (page /equipe) ---- */
+/* ---- Actualités (page /actualites) ---- */
+
+export type Actualite = { date: string; dateLabel: string; categorie: string; titre: string; resume: string; image: string; imagePos?: string };
+
+/** Ajouter une actualité : une entrée de plus en tête de liste (la plus récente d'abord). */
+export const ACTUALITES: Actualite[] = [
+  {
+    date: "2026-12",
+    dateLabel: "Décembre 2026",
+    categorie: "Vie du groupe",
+    titre: "Maria GROUP lance son nouveau site internet",
+    resume:
+      "Nos trois pôles, notre équipe, nos projets et nos réalisations sont désormais présentés sur maria-groupe.com, pour nos clients, partenaires et investisseurs.",
+    image: IMG.salleReunion,
+    imagePos: "50% 45%",
+  },
+  {
+    date: "2026-11",
+    dateLabel: "Novembre 2026",
+    categorie: "Identité",
+    titre: "Une nouvelle identité visuelle pour Maria GROUP",
+    resume:
+      "Logo monogramme MG, bleu nuit et or, slogan « Ouvrir les horizons, bâtir avec puissance et détermination » : le groupe affirme son image sur tous ses supports.",
+    image: IMG.equipePolos,
+    imagePos: "50% 40%",
+  },
+];
+
+/* ---- Organisation : équipe de direction (page /organisation) ---- */
 
 export type Membre = {
   nom: string;

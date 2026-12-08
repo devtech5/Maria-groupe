@@ -6,21 +6,21 @@ import { OrgChart, OrgTeam } from "@/components/Organisation";
 import { DIRECTION, IMG, MOT_PRESIDENTE, POLES, SERVICES_DIRECTION } from "@/lib/content";
 
 export const metadata = {
-  title: "Notre équipe",
+  title: "Organisation",
   description:
     "L'équipe de direction de Maria GROUP, la Direction générale et l'organisation du groupe autour de ses trois pôles d'activité.",
 };
 
-export default function EquipePage() {
+export default function OrganisationPage() {
   const presidente = DIRECTION[0];
   return (
     <>
       <PageHero
         className="org-hero"
-        eyebrow="Notre équipe"
+        eyebrow="Organisation"
         title={"Ouvrir les horizons,\nbâtir ensemble"}
         lead="Une équipe engagée, déterminée à relever les défis d'un continent en pleine transformation, avec professionnalisme, rigueur et transparence."
-        crumbs={["Le groupe", "Notre équipe"]}
+        crumbs={["Le groupe", "Organisation"]}
       />
 
       <section className="section section-sand" id="equipe-direction">
