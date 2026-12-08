@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { CONTACT, NAV } from "@/lib/content";
+import { CONTACT, NAV, SLOGAN } from "@/lib/content";
 
 const subId = (label: string) => `sub-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
@@ -80,32 +80,19 @@ export function SiteHeader() {
               {CONTACT.email}
             </a>
             <span className="hide-md">
-              <Icon name="clock" />
-              {CONTACT.hours}
+              <Icon name="pin" />
+              {CONTACT.annexes}
             </span>
           </div>
-          <div className="topbar-social">
-            <a href={CONTACT.facebook} aria-label="Facebook">
-              <Icon name="facebook" />
-            </a>
-            <a href={CONTACT.linkedin} aria-label="LinkedIn">
-              <Icon name="linkedin" />
-            </a>
-            <a href={CONTACT.instagram} aria-label="Instagram">
-              <Icon name="instagram" />
-            </a>
-            <a href={CONTACT.whatsapp} aria-label="WhatsApp">
-              <Icon name="whatsapp" />
-            </a>
-          </div>
+          <span className="topbar-slogan hide-md">{SLOGAN}</span>
         </div>
       </div>
 
       <header ref={headerRef} className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="container">
-          <Link className="brand" href="/" aria-label="Maria Group — accueil">
+          <Link className="brand" href="/" aria-label="Maria GROUP — accueil">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/img/logo-mark.png" alt="" width={52} height={53} />
+            <img src="/assets/img/logo-mark-white.png" alt="" width={52} height={53} />
             <span className="brand-text">
               <span className="brand-name">MARIA</span>
               <span className="brand-sub">GROUP</span>
@@ -158,8 +145,8 @@ export function SiteHeader() {
                 )
               )}
               <li className="nav-cta">
-                <Link className="btn btn-primary" href="/contact" aria-current={current("/contact")}>
-                  Contacts
+                <Link className="btn btn-gold btn-sheen" href="/contact" aria-current={current("/contact")}>
+                  Contact
                 </Link>
               </li>
             </ul>

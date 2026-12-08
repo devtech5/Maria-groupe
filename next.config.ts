@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // Anciennes adresses du site statique (.html) redirigées vers les nouvelles routes.
-const LEGACY_PAGES = ["groupe", "btp", "gold", "projets", "realisations", "contact", "mentions-legales"];
+const LEGACY_PAGES = ["groupe", "btp", "projets", "realisations", "contact", "mentions-legales"];
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/index.html", destination: "/", permanent: true },
       ...LEGACY_PAGES.map((page) => ({ source: `/${page}.html`, destination: `/${page}`, permanent: true })),
+      // L'ancienne page « Maria Gold » devient la page du Pôle minier.
+      { source: "/gold", destination: "/minier", permanent: true },
+      { source: "/gold.html", destination: "/minier", permanent: true },
     ];
   },
   async headers() {

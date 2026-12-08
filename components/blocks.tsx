@@ -1,8 +1,9 @@
 /* Blocs de mise en page réutilisés par les pages. */
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { Icon, Illustration, Pattern, type IconName } from "@/components/icons";
-import { POLES } from "@/lib/content";
+import { Icon, Pattern, type IconName } from "@/components/icons";
+import { GoldArcs } from "@/components/da";
+import { SLOGAN } from "@/lib/content";
 
 function delay(n: number) {
   return n ? ` reveal-delay-${n}` : "";
@@ -15,13 +16,35 @@ export function bgStyle(variable: "--card-img" | "--hero-img", url: string | nul
 
 type Crumb = string | { href: string; label: string };
 
-export function PageHero({ eyebrow, title, lead, crumbs }: { eyebrow: string; title: string; lead: string; crumbs: Crumb[] }) {
+export function PageHero({
+  eyebrow,
+  title,
+  lead,
+  crumbs,
+  image,
+  imagePos,
+}: {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  crumbs: Crumb[];
+  image?: string;
+  imagePos?: string;
+}) {
   const last = crumbs[crumbs.length - 1];
   return (
-    <section className="hero page-hero">
+    <section className={`hero page-hero${image ? " has-photo" : ""}`}>
+      {image && (
+        <div
+          className="page-hero-photo"
+          style={{ backgroundImage: `url('${image}')`, backgroundPosition: imagePos ?? "50% 40%" }}
+          aria-hidden="true"
+        />
+      )}
       <Pattern />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="hero-mark" src="/assets/img/logo-mark-white.png" alt="" />
+      <GoldArcs id="page-hero-arcs" />
       <div className="container">
         <div className="hero-content">
           <ol className="breadcrumb">
@@ -46,19 +69,21 @@ export function PageHero({ eyebrow, title, lead, crumbs }: { eyebrow: string; ti
 
 export function Cta({
   title = "Un projet ? Parlons-en.",
-  text = "Nos équipes étudient votre besoin et vous proposent une solution adaptée, chiffrée et planifiée.",
+  text = "Construction, immobilier, mines ou recherche de financement : présentez-nous votre projet, nous revenons vers vous rapidement.",
 }: {
   title?: string;
   text?: string;
 }) {
   return (
-    <section className="cta-band">
+    <section className="cta-band cta-da">
+      <GoldArcs id="cta-arcs" className="gold-arcs gold-arcs-top" />
       <div className="container">
         <div className="reveal">
           <h2>{title}</h2>
           <p>{text}</p>
+          <p className="cta-slogan">« {SLOGAN} »</p>
         </div>
-        <Link className="btn btn-primary reveal reveal-delay-1" href="/contact">
+        <Link className="btn btn-gold btn-sheen reveal reveal-delay-1" href="/contact">
           Nous contacter <Icon name="arrow" />
         </Link>
       </div>
@@ -163,34 +188,6 @@ export function SectionHeadRow({
   );
 }
 
-export function PoleCards({ photos }: { photos: Partial<Record<string, string | null>> }) {
-  return (
-    <div className="poles-grid cols-2">
-      {POLES.map((p, i) => (
-        <article key={p.key} className={`pole-card reveal${delay(i)}`}>
-          <Link className="pole-visual" href={p.href} aria-label={p.name} style={bgStyle("--card-img", photos[p.key])}>
-            <span className="pole-num">FILIALE {p.num}</span>
-            <Illustration filiale={p.key} />
-          </Link>
-          <div className="pole-body">
-            <span className="eyebrow">{p.sub}</span>
-            <h3>{p.name}</h3>
-            <p>{p.text}</p>
-            <ul className="pole-tags">
-              {p.tags.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <Link className="link-arrow" href={p.href}>
-              Découvrir {p.name} <Icon name="arrow" />
-            </Link>
-          </div>
-        </article>
-      ))}
-    </div>
-  );
-}
-
 export function AboutFrame({ badge, children }: { badge: ReactNode; children?: ReactNode }) {
   return (
     <div className="about-visual reveal reveal-delay-1">
@@ -198,7 +195,7 @@ export function AboutFrame({ badge, children }: { badge: ReactNode; children?: R
         <div className="frame">
           <Pattern className="pattern" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/img/logo-mark-white.png" alt="Emblème Maria Group" width={297} height={302} loading="lazy" />
+          <img src="/assets/img/logo-mark-white.png" alt="Emblème Maria GROUP" width={297} height={302} loading="lazy" />
         </div>
       )}
       <div className="frame-border" />

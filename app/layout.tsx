@@ -25,9 +25,9 @@ const SITE_URL = process.env.SITE_URL ?? "https://maria-groupe.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Maria Group — BTP & Mines d'or", template: "%s | Maria Group" },
+  title: { default: "Maria GROUP — BTP & Immobilier, Mines, Conception de projet", template: "%s | Maria GROUP" },
   description:
-    "Maria Group réunit Maria BTP (bâtiment et travaux publics) et Maria Gold (exploration et exploitation aurifère).",
+    "Maria GROUP : Pôle BTP & Immobilier, Pôle minier, Conception de projet et recherche de partenaire financier. Ouvrir les horizons, bâtir avec puissance et détermination.",
   icons: {
     icon: [
       { url: "/assets/img/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     ],
     apple: "/assets/img/apple-touch-icon.png",
   },
-  openGraph: { type: "website", siteName: "Maria Group", locale: "fr_FR", images: ["/assets/img/logo.png"] },
+  openGraph: { type: "website", siteName: "Maria GROUP", locale: "fr_FR", images: ["/assets/img/site/equipe-costumes.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#162E49" };

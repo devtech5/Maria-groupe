@@ -1,26 +1,27 @@
 import { PageHero } from "@/components/blocks";
-import { CONTACT } from "@/lib/content";
+import { CONTACT, LEGAL } from "@/lib/content";
 
-export const metadata = { title: "Mentions légales", description: "Mentions légales du site Maria Group." };
+export const metadata = { title: "Mentions légales", description: "Mentions légales du site Maria GROUP." };
 
 export default function MentionsLegalesPage() {
   return (
     <>
-      <PageHero eyebrow="Informations" title="Mentions légales" lead="Informations légales relatives au site de Maria Group." crumbs={["Mentions légales"]} />
+      <PageHero eyebrow="Informations" title="Mentions légales" lead="Informations légales relatives au site de Maria GROUP." crumbs={["Mentions légales"]} />
       <section className="section">
         <div className="container prose">
           <h2>Éditeur du site</h2>
           <p>
-            Maria Group<br />
-            {CONTACT.address}<br />
-            Mobile : {CONTACT.mobile} — Fixe : {CONTACT.fixe}<br />
+            {LEGAL.denomination}, société à responsabilité limitée au capital de {LEGAL.capital}
+            <br />
+            RCCM : {LEGAL.rccm}
+            <br />
+            Siège social : {CONTACT.siege} · Bureaux annexes : {CONTACT.annexes}
+            <br />
+            Téléphone : {CONTACT.mobile} · {CONTACT.fixe}
+            <br />
             E-mail : <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           </p>
-          <p>
-            Forme juridique, capital social, numéro d&apos;immatriculation (RCCM) et compte contribuable : à compléter.
-            <br />
-            Directeur de la publication : à compléter.
-          </p>
+          <p>Directrice de la publication : {LEGAL.dirigeante}.</p>
 
           <h2>Hébergement</h2>
           <p>Nom, adresse et coordonnées de l&apos;hébergeur du site : à compléter.</p>
@@ -28,7 +29,7 @@ export default function MentionsLegalesPage() {
           <h2>Propriété intellectuelle</h2>
           <p>
             L&apos;ensemble des contenus de ce site (textes, logos, images, éléments graphiques) est la propriété
-            exclusive de Maria Group, sauf mention contraire. Toute reproduction, totale ou partielle, sans autorisation
+            exclusive de Maria GROUP, sauf mention contraire. Toute reproduction, totale ou partielle, sans autorisation
             préalable écrite est interdite.
           </p>
 

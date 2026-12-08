@@ -1,29 +1,31 @@
 import { PageHero } from "@/components/blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/icons";
-import { CONTACT } from "@/lib/content";
+import { CONTACT, IMG, SLOGAN } from "@/lib/content";
 
 export const metadata = {
   title: "Contacts",
   description:
-    "Contactez Maria Group pour vos projets de BTP et d'exploitation aurifère : demande de devis, information ou partenariat.",
+    "Contactez Maria GROUP : BTP & Immobilier, Pôle minier, Conception de projet et recherche de partenaire financier. Demande de devis, information ou partenariat.",
 };
 
 export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contacts"
+        eyebrow="Contact"
         title="Parlons de votre projet"
-        lead="Une question, une demande de devis ou un partenariat ? Notre équipe vous répond dans les meilleurs délais."
-        crumbs={["Contacts"]}
+        lead="Une question, une demande de devis, un projet à financer ou un partenariat ? Notre équipe vous répond dans les meilleurs délais."
+        crumbs={["Contact"]}
+        image={IMG.accueil}
+        imagePos="50% 30%"
       />
       <section className="section">
         <div className="container contact-grid">
           <aside className="contact-info reveal">
             <span className="eyebrow">Coordonnées</span>
-            <h2>Maria Group</h2>
-            <p>Nos équipes sont à votre écoute pour étudier vos projets de BTP et d&apos;exploitation aurifère.</p>
+            <h2>Maria GROUP</h2>
+            <p>Nos équipes sont à votre écoute pour étudier vos projets de construction, d&apos;immobilier, de mines et de financement.</p>
             <ul className="contact-items">
               <li>
                 <div className="icon-box"><Icon name="phone" /></div>
@@ -39,16 +41,18 @@ export default function ContactPage() {
               </li>
               <li>
                 <div className="icon-box"><Icon name="pin" /></div>
-                <div><strong>Adresse</strong>{CONTACT.address}</div>
+                <div><strong>Siège</strong>{CONTACT.siege}</div>
+              </li>
+              <li>
+                <div className="icon-box"><Icon name="building" /></div>
+                <div><strong>Bureaux annexes</strong>{CONTACT.annexes}</div>
               </li>
               <li>
                 <div className="icon-box"><Icon name="clock" /></div>
                 <div><strong>Horaires</strong>{CONTACT.hours}</div>
               </li>
             </ul>
-            <a className="btn btn-gold contact-wa" href={CONTACT.whatsapp}>
-              <Icon name="whatsapp" /> Écrire sur WhatsApp
-            </a>
+            <p className="contact-slogan">« {SLOGAN} »</p>
           </aside>
 
           <div className="form-card reveal reveal-delay-1">

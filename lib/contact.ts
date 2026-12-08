@@ -1,6 +1,11 @@
 /* Validation du formulaire de contact et limite d'envois par adresse IP. */
 
-export const FILIALES_CONTACT = ["Maria BTP", "Maria Gold", "Maria Group (général)"] as const;
+export const FILIALES_CONTACT = [
+  "Pôle BTP & Immobilier",
+  "Pôle minier",
+  "Conception de projet et recherche de partenaire financier",
+  "Maria GROUP (général)",
+] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
