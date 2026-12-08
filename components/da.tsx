@@ -85,7 +85,7 @@ export function HeroDA({ chiffres }: { chiffres: ChiffreCle[] }) {
 /** Carte d'un pôle, au dessin de la poche de la chemise (angle coupé, liseré or). */
 export function PocketCard({ pole, d = 0 }: { pole: Pole; d?: number }) {
   return (
-    <article className={`pocket reveal${d ? ` reveal-delay-${d}` : ""}`}>
+    <article className="pocket" data-delay={d}>
       <Link href={pole.href} className="pocket-inner" aria-label={`${pole.name} : en savoir plus`}>
         <div className="pocket-photo" style={{ "--img": `url('${pole.image}')`, "--pos": pole.imagePos ?? "50% 50%" } as CSSProperties} />
         <div className="pocket-body">
@@ -145,7 +145,7 @@ export function DemarcheCards() {
   return (
     <div className="demarche">
       {DEMARCHE.map(([icon, t, p], i) => (
-        <article key={t} className={`demarche-card reveal${i ? ` reveal-delay-${i}` : ""}`}>
+        <article key={t} className="demarche-card">
           <div className="ring-icon">
             <Icon name={icon} />
           </div>
@@ -161,13 +161,13 @@ export function ValeursGrid() {
   return (
     <ol className="valeurs">
       {VALEURS.map(([t, p], i) => (
-        <li key={t} className={`valeur reveal${i % 4 ? ` reveal-delay-${i % 4}` : ""}`}>
+        <li key={t} className="valeur">
           <span className="valeur-num">{String(i + 1).padStart(2, "0")}</span>
           <h3>{t}</h3>
           <p>{p}</p>
         </li>
       ))}
-      <li className="valeur valeur-sign reveal reveal-delay-3">
+      <li className="valeur valeur-sign">
         <p>« {SIGNATURE} »</p>
       </li>
     </ol>

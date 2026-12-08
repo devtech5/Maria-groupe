@@ -13,6 +13,7 @@ Slogan : « Ouvrir les horizons, bâtir avec puissance et détermination ».
 | Couche | Technologie |
 |---|---|
 | Interface | React 19 + Next.js 16 (App Router), TypeScript |
+| Animations | GSAP 3 + ScrollTrigger (`components/Motion.tsx`), désactivées si le visiteur réduit les animations |
 | Données | PostgreSQL (bibliothèque `pg`) |
 | Hébergement | Docker (Node.js 22) sur Dokploy, HTTPS par Traefik / Let's Encrypt |
 
