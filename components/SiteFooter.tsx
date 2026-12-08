@@ -64,7 +64,7 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <div className="container">
           <span>
-            &copy; {new Date().getFullYear()} {LEGAL.denomination} · Capital {LEGAL.capital} · RCCM {LEGAL.rccm}
+            &copy; {new Date().getFullYear()} {LEGAL.denomination}. Tous droits réservés.
           </span>
           <Link href="/mentions-legales">Mentions légales</Link>
         </div>

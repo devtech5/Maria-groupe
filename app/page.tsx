@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Cta, SectionHead, SectionHeadRow } from "@/components/blocks";
-import { DemarcheCards, GoldFrame, HeroDA, Horizons, PocketGrid, PrincipesMarquee, ValeursGrid, Watermark } from "@/components/da";
+import { DemarcheCards, GoldFrame, HeroDA, Horizons, MotPresidente, PocketGrid, PrincipesMarquee, ValeursGrid, Watermark } from "@/components/da";
 import { Icon } from "@/components/icons";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { TeamGallery } from "@/components/TeamGallery";
@@ -24,7 +24,9 @@ export default async function HomePage() {
     <>
       <HeroDA chiffres={chiffres} />
 
-      <section className="section section-ivory" id="a-propos">
+      <MotPresidente />
+
+      <section className="section section-white" id="a-propos">
         <Watermark />
         <div className="container split">
           <div className="reveal">
@@ -46,7 +48,7 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="about-da reveal reveal-delay-1">
-            <GoldFrame src={IMG.direction} alt="La direction de Maria GROUP dans son bureau" pos="50% 35%" className="about-main" />
+            <GoldFrame src={IMG.equipePolos} alt="L'équipe de Maria GROUP en polos aux couleurs du groupe" pos="50% 40%" className="about-main" />
             <GoldFrame src={IMG.accueil} alt="L'accueil de Maria GROUP" pos="50% 30%" className="about-small" />
             <div className="about-tag">
               <strong>Depuis 2017</strong>

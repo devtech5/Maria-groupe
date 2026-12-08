@@ -1,5 +1,5 @@
 import { Cta, PageHero, SectionHead } from "@/components/blocks";
-import { DemarcheCards, GoldFrame, PocketGrid, PrincipesMarquee, ValeursGrid, Watermark } from "@/components/da";
+import { DemarcheCards, GoldFrame, MotPresidente, PocketGrid, PrincipesMarquee, ValeursGrid, Watermark } from "@/components/da";
 import { Icon } from "@/components/icons";
 import { TeamGallery } from "@/components/TeamGallery";
 import { CONTACT, IMG, LEGAL, PRINCIPES } from "@/lib/content";
@@ -31,7 +31,9 @@ export default function GroupePage() {
         imagePos="50% 28%"
       />
 
-      <section className="section section-ivory">
+      <MotPresidente full />
+
+      <section className="section section-white">
         <Watermark />
         <div className="container split">
           <div className="reveal">
@@ -139,7 +141,7 @@ export default function GroupePage() {
               ))}
             </dl>
           </div>
-          <GoldFrame src={IMG.direction} alt="La direction de Maria GROUP dans son bureau" pos="50% 35%" className="identite-photo reveal reveal-delay-1" />
+          <GoldFrame src={IMG.equipeAerienne} alt="L'équipe de Maria GROUP réunie devant les bureaux" pos="50% 50%" className="identite-photo reveal reveal-delay-1" />
         </div>
       </section>
 
