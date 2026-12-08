@@ -77,12 +77,23 @@ export function OrgTeam({ membres }: { membres: Membre[] }) {
         {membres.map((p, i) => (
           <li key={p.nom} className={`org-card reveal reveal-delay-${(i % 4) + 1}`}>
             <button type="button" className="org-card-btn" onClick={() => setOpen(i)} aria-haspopup="dialog">
-              <Portrait m={p} />
-              <span className="org-overlay">
-                <strong>{p.nom}</strong>
-                <span className="org-overlay-poste">{p.poste}</span>
-                <span className="org-overlay-more">
-                  Lire la bio <Icon name="arrow" />
+              <span className="org-flip">
+                <span className="org-face org-front">
+                  <Portrait m={p} />
+                  <span className="org-overlay">
+                    <strong>{p.nom}</strong>
+                    <span className="org-overlay-more">
+                      Lire la bio <Icon name="arrow" />
+                    </span>
+                  </span>
+                </span>
+                <span className="org-face org-back" aria-hidden="true">
+                  <span className="org-back-poste">{p.poste}</span>
+                  <span className="org-back-rule" />
+                  <span className="org-back-dept">{p.departement}</span>
+                  <span className="org-back-btn">
+                    Lire la bio <Icon name="arrow" />
+                  </span>
                 </span>
               </span>
             </button>
