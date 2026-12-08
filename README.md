@@ -1,6 +1,12 @@
-# Maria Group — site web
+# Maria GROUP — site web
 
-Site de **Maria Group** et de ses filiales **Maria BTP** (bâtiment et travaux publics) et **Maria Gold** (exploration et exploitation aurifère).
+Site de **Maria GROUP** et de ses trois pôles d'activité :
+
+1. **Pôle BTP & Immobilier** (`/btp`) : bâtiment, construction, travaux publics, aménagement et infrastructures, agence immobilière (location, vente, gestion) ;
+2. **Pôle minier** (`/minier`, l'ancienne adresse `/gold` y est redirigée) : exploitation minière, permis et opportunités, partenariats ;
+3. **Conception de projet et recherche de partenaire financier** (`/conception`).
+
+Slogan : « Ouvrir les horizons, bâtir avec puissance et détermination ».
 
 ## Stack
 
@@ -14,12 +20,13 @@ Site de **Maria Group** et de ses filiales **Maria BTP** (bâtiment et travaux p
 
 | Élément | Valeur |
 |---|---|
-| Couleur primaire | `#162E49` (bleu marine) |
-| Couleur secondaire | `#BFA169` (or) |
+| Couleur primaire | `#162E49` (bleu nuit), fonds sombres `#0B1828` |
+| Couleur secondaire | `#BFA169` (or), dégradés or `--gold-grad` |
+| Fond clair | `#FBF9F4` (ivoire, motif de points or et filigrane de l'emblème) |
 | Titres | Montserrat (hébergée dans `app/fonts/`) |
 | Texte | Open Sans (hébergée dans `app/fonts/`) |
 
-Les couleurs sont des variables CSS en haut de `app/globals.css`.
+Les couleurs sont des variables CSS en haut de `app/globals.css`. La direction artistique 2026 (photo composée sous dégradé bleu nuit, courbes or animées, cartes « poche » à angle coupé, bandeau défilant des principes) est regroupée en fin de fichier, sous « Direction artistique 2026 ». Elle reprend celle de la chemise à rabat, de l'affiche des activités et du dossier de présentation.
 
 ## Structure
 
@@ -27,15 +34,18 @@ Les couleurs sont des variables CSS en haut de `app/globals.css`.
 app/                     Pages (une route par dossier) et routes API
   layout.tsx             En-tête, pied de page, polices, métadonnées
   page.tsx               Accueil
-  groupe/ btp/ gold/ projets/ realisations/ contact/ mentions-legales/
+  groupe/ btp/ minier/ conception/ projets/ realisations/ contact/ mentions-legales/
   not-found.tsx          Page 404
   api/contact/route.ts   POST : enregistre un message du formulaire
   api/health/route.ts    GET : état de la connexion à la base
   healthz/route.ts       GET : contrôle de vie du conteneur
   globals.css            Styles du site
 components/              Composants React (en-tête, pied de page, blocs, grilles, formulaire, icônes)
+  da.tsx                 Blocs de la direction artistique (ouverture, cartes des pôles, valeurs, bandeaux)
+  PolePage.tsx           Gabarit commun des pages des trois pôles
+  TeamGallery.tsx        Galerie des photos de l'équipe
 lib/
-  content.ts             Coordonnées, menu, filiales, contenu par défaut
+  content.ts             Coordonnées, mentions légales, menu, pôles, valeurs, photos, contenu par défaut
   data.ts                Lecture des projets / réalisations / chiffres clés dans PostgreSQL
   db.ts                  Connexion PostgreSQL et création des tables
   contact.ts             Validation du formulaire et limite d'envois
@@ -51,7 +61,7 @@ Le site lit trois types de données. Tant qu'une table est vide (ou si la base e
 
 | Table | Affichée sur | Champs principaux |
 |---|---|---|
-| `projets` (type `projet`) | Accueil, Projets, pages Maria BTP / Maria Gold | `filiale` (`btp` ou `gold`), `categorie`, `statut`, `titre`, `description`, `lieu`, `annee`, `image_url`, `ordre`, `publie` |
+| `projets` (type `projet`) | Accueil, Projets, pages Pôle BTP & Immobilier / Pôle minier | `filiale` (`btp` = Pôle BTP & Immobilier, `gold` = Pôle minier), `categorie`, `statut`, `titre`, `description`, `lieu`, `annee`, `image_url`, `ordre`, `publie` |
 | `projets` (type `realisation`) | Accueil, Réalisations | mêmes champs |
 | `chiffres_cles` | Accueil (4 premiers) | `valeur`, `suffixe`, `libelle`, `ordre`, `publie` |
 
@@ -115,13 +125,9 @@ Autres commandes : `npm run typecheck`, `npm run build`, `npm start`.
 
 ## Ajouter des photos
 
-Déposez vos photos dans `public/assets/img/photos/` ; elles remplacent automatiquement les illustrations :
+Les photos du site (équipe, bureaux, chantiers, mines) sont dans `public/assets/img/site/` et listées dans `IMG` (`lib/content.ts`). Pour en changer une, remplacez le fichier en gardant son nom, ou modifiez le chemin dans `lib/content.ts`.
 
-| Fichier | Emplacement |
-|---|---|
-| `hero.jpg` | Grande bannière de l'accueil |
-| `btp.jpg`, `gold.jpg` | Cartes des filiales et visuels des pages Maria BTP / Maria Gold |
-| `projet-1.jpg` … / `realisation-1.jpg` … | Cartes du contenu par défaut (pour les données en base, utilisez `image_url`) |
+Les photos facultatives des cartes de projets par défaut se déposent dans `public/assets/img/photos/` : `projet-1.jpg` … / `realisation-1.jpg` … (pour les données en base, utilisez `image_url`).
 
 Format conseillé : JPG, 1600 px de large maximum, moins de 400 Ko.
 

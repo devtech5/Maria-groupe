@@ -29,8 +29,8 @@ type Filter = "all" | Filiale;
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: "all", label: "Tous" },
-  { value: "btp", label: "Maria BTP" },
-  { value: "gold", label: "Maria Gold" },
+  { value: "btp", label: "Pôle BTP & Immobilier" },
+  { value: "gold", label: "Pôle minier" },
 ];
 
 /** Grille de projets, avec filtre par filiale si `filterable`. */

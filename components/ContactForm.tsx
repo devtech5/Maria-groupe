@@ -102,14 +102,14 @@ export function ContactForm() {
           <input id="telephone" name="telephone" type="tel" autoComplete="tel" maxLength={40} />
         </div>
         <div className={fieldClass("pole", " full")}>
-          <label htmlFor="pole">Filiale concernée <span className="req">*</span></label>
+          <label htmlFor="pole">Pôle concerné <span className="req">*</span></label>
           <select id="pole" name="pole" required defaultValue="" aria-invalid={invalid("pole")} onBlur={() => onBlur("pole")}>
             <option value="">— Sélectionnez —</option>
             {FILIALES_CONTACT.map((f) => (
               <option key={f}>{f}</option>
             ))}
           </select>
-          <span className="error-msg">Veuillez sélectionner une filiale.</span>
+          <span className="error-msg">Veuillez sélectionner un pôle.</span>
         </div>
         <div className={fieldClass("message", " full")}>
           <label htmlFor="message">Votre message <span className="req">*</span></label>
@@ -128,7 +128,7 @@ export function ContactForm() {
           <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
         <div className="full">
-          <button className="btn btn-primary" type="submit" disabled={sending}>
+          <button className="btn btn-primary btn-sheen" type="submit" disabled={sending}>
             {sending ? "Envoi en cours…" : "Envoyer ma demande"} <Icon name="arrow" />
           </button>
         </div>
