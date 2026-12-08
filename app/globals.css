@@ -1650,7 +1650,7 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 /* ==========================================================================
    Barre de navigation transparente et effet verre
    ========================================================================== */
-:root { --topbar-h: 40px; }
+:root { --topbar-h: 0px; } /* bandeau d'informations retiré du site */
 
 /* Bandeau d'informations : posé sur la photo, sans fond */
 .topbar {
