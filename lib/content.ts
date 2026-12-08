@@ -60,6 +60,7 @@ export const NAV: NavItem[] = [
     children: [
       { href: "/groupe", label: "Qui sommes-nous" },
       { href: "/groupe#mot-presidente", label: "Le mot de la Présidente" },
+      { href: "/organisation", label: "Organisation" },
       { href: "/groupe#valeurs", label: "Nos sept valeurs" },
       { href: "/groupe#identite", label: "Fiche d'identité" },
     ],
@@ -182,6 +183,48 @@ export const DEMARCHE: [IconName, string, string][] = [
   ["target", "Notre démarche", "Porter une vision, prendre des initiatives, saisir les opportunités et travailler ensemble."],
   ["award", "Notre ambition", "Un groupe organisé, dynamique et professionnel, présent dans plusieurs secteurs et porté par des valeurs fortes."],
 ];
+
+/* ---- Organisation : équipe de direction (page /organisation) ---- */
+
+export type Membre = {
+  nom: string;
+  poste: string;
+  departement: string;
+  initiales: string;
+  photo?: string;
+  photoPos?: string;
+  bio: string[];
+};
+
+/** Pour ajouter un membre : une entrée de plus ici (photo facultative, les initiales s'affichent sinon). */
+export const DIRECTION: Membre[] = [
+  {
+    nom: "Florence KOUAKOU",
+    poste: "Présidente Directrice Générale",
+    departement: "Direction générale",
+    initiales: "FK",
+    photo: IMG.direction,
+    photoPos: "50% 28%",
+    bio: [
+      "Fondatrice de Maria GROUP, Florence KOUAKOU a créé l'entreprise en 2017 sous le nom de Mienssa Services, avec la volonté de bâtir une structure solide, capable de créer de la valeur et des opportunités.",
+      "Présidente Directrice Générale, elle fixe l'orientation du groupe et conduit le développement de ses trois pôles : le Pôle BTP & Immobilier, le Pôle minier, et la Conception de projet et recherche de partenaire financier.",
+      "Son ambition : faire de Maria GROUP une entreprise crédible, bien organisée, performante et durable, guidée par des valeurs fortes partagées par chacun.",
+    ],
+  },
+  {
+    nom: "Michael KADIO",
+    poste: "Responsable Informatique et Communication",
+    departement: "Informatique et Communication",
+    initiales: "MK",
+    bio: [
+      "Michael KADIO est Responsable Informatique et Communication de Maria GROUP depuis novembre 2026.",
+      "Il pilote les outils numériques du groupe, son site internet et ses supports de communication, et veille à la cohérence de son identité visuelle auprès des clients et des partenaires.",
+    ],
+  },
+];
+
+/** Services rattachés directement à la Direction générale (organigramme). */
+export const SERVICES_DIRECTION = ["Informatique et Communication"];
 
 export const EQUIPE: { src: string; alt: string; pos?: string }[] = [
   { src: IMG.equipePolos, alt: "L'équipe de Maria GROUP en polos aux couleurs du groupe", pos: "50% 40%" },

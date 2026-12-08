@@ -23,6 +23,7 @@ export function PageHero({
   crumbs,
   image,
   imagePos,
+  className,
 }: {
   eyebrow: string;
   title: string;
@@ -30,10 +31,11 @@ export function PageHero({
   crumbs: Crumb[];
   image?: string;
   imagePos?: string;
+  className?: string;
 }) {
   const last = crumbs[crumbs.length - 1];
   return (
-    <section className={`hero page-hero${image ? " has-photo" : ""}`}>
+    <section className={`hero page-hero${image ? " has-photo" : ""}${className ? ` ${className}` : ""}`}>
       {image && (
         <div
           className="page-hero-photo"

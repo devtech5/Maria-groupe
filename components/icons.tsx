@@ -5,6 +5,7 @@ type IconDef = { viewBox: string; fill: "none" | "currentColor"; body: string };
 const ICONS = {
   "chevron": { viewBox: "0 0 24 24", fill: "none", body: "<path d=\"M6 9l6 6 6-6\"/>" },
   "ingot": { viewBox: "0 0 24 24", fill: "none", body: "<path d=\"M2 20l2.5-5h7L14 20zM10 20l2.5-5h7L22 20zM6 15l2.5-5h7L18 15\"/><path d=\"M19 3v3M17.5 4.5h3\"/>" },
+  "close": { viewBox: "0 0 24 24", fill: "none", body: "<path d=\"M6 6l12 12M18 6L6 18\"/>" },
   "arrow": { viewBox: "0 0 24 24", fill: "none", body: "<path d=\"M5 12h14M13 6l6 6-6 6\"/>" },
   "up": { viewBox: "0 0 24 24", fill: "none", body: "<path d=\"M12 19V5M6 11l6-6 6 6\"/>" },
   "check": { viewBox: "0 0 24 24", fill: "none", body: "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>" },
