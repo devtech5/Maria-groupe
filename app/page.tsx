@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Cta, SectionHead, SectionHeadRow } from "@/components/blocks";
-import { DemarcheCards, GoldFrame, HeroDA, Horizons, MotPresidente, PocketGrid, PrincipesMarquee, ValeursGrid, Watermark } from "@/components/da";
+import { DemarcheCards, GoldFrame, HeroDA, Horizons, MotPresidente, PocketGrid, PrincipesMarquee, StatsBand, ValeursGrid, Watermark } from "@/components/da";
 import { Icon } from "@/components/icons";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { TeamGallery } from "@/components/TeamGallery";
@@ -22,7 +22,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroDA chiffres={chiffres} />
+      <HeroDA />
 
       <MotPresidente />
 
@@ -60,6 +60,8 @@ export default async function HomePage() {
           <DemarcheCards />
         </div>
       </section>
+
+      <StatsBand chiffres={chiffres} />
 
       <section className="section section-night" id="poles">
         <div className="container">

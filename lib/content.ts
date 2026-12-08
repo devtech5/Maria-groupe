@@ -19,7 +19,7 @@ export const CONTACT = {
   siege: "Yamoussoukro, quartier Kami CAFOP",
   annexes: "Abidjan, Cocody Angré 7ème tranche",
   address: "Siège : Yamoussoukro, quartier Kami CAFOP · Bureaux annexes : Abidjan, Cocody Angré 7ème tranche",
-  hours: "Lun – Ven : 8h00 – 18h00",
+  hours: "Du lundi au vendredi : 8h00 – 12h00 et 13h00 – 17h00",
 };
 
 export const LEGAL = {
