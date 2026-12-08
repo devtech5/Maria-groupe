@@ -1486,9 +1486,9 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .pocket:hover { transform: translateY(-8px); }
 .pocket-inner { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; background: linear-gradient(160deg, #1E3D62 0%, var(--primary) 45%, var(--night) 100%); clip-path: polygon(0 calc(var(--cut) - 1px), calc(var(--cut) - 1px) 0, 100% 0, 100% 100%, 0 100%); color: #fff; }
 .pocket-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 3px solid #BFA169; }
-.pocket-photo::before { content: ""; position: absolute; inset: 0; background: var(--img) var(--pos) / cover no-repeat; transition: transform .8s var(--ease); }
+.pocket-photo::before { content: ""; position: absolute; inset: -14% 0; background: var(--img) var(--pos) / cover no-repeat; transform: translateY(var(--py, 0)) scale(1); transition: transform .8s var(--ease); }
 .pocket-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 24, 40, 0) 40%, rgba(22, 46, 73, .9) 100%); }
-.pocket:hover .pocket-photo::before { transform: scale(1.07); }
+.pocket:hover .pocket-photo::before { transform: translateY(var(--py, 0)) scale(1.07); }
 .pocket-body { position: relative; z-index: 1; padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
 .pocket-num { font-family: var(--font-head); font-weight: 900; font-size: 1.6rem; line-height: 1; background: var(--gold-light); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pocket h3 { color: #fff; font-size: 1.05rem; line-height: 1.3; text-transform: uppercase; letter-spacing: .02em; margin: 10px 0 0; min-height: 2.6em; }
@@ -1628,3 +1628,17 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
   .gold-arcs .arc { animation: none !important; stroke-dashoffset: 0; }
   .hero-da-logo, .hero-da-poles, .hero-da h1, .hero-da-slogan, .hero-da .hero-actions { animation: none !important; }
 }
+
+/* Motion design (GSAP) */
+.scroll-progress { position: fixed; left: 0; top: 0; z-index: 200; width: 100%; height: 3px; background: var(--gold-grad); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.pocket-grid { perspective: 1200px; }
+.team-gallery.is-pinned { overflow: hidden; }
+.team-gallery.is-pinned .team-track { overflow: visible; scroll-snap-type: none; scroll-behavior: auto; will-change: transform; }
+.team-gallery.is-pinned .team-nav { display: none; }
+.team-gallery.is-pinned .team-shot { height: min(44vh, 400px); width: calc(min(44vh, 400px) * 4 / 3); flex: 0 0 auto; aspect-ratio: auto; }
+.team-gallery.is-pinned .team-shot.is-wide { width: calc(min(44vh, 400px) * 1.6); }
+.section-team:has(.is-pinned) { padding-top: clamp(40px, 5vh, 64px); padding-bottom: clamp(40px, 5vh, 64px); }
+.team-shot { overflow: hidden; }
+.gold-frame { overflow: hidden; }
+.marquee-track { will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
