@@ -184,6 +184,12 @@ export const DEMARCHE: [IconName, string, string][] = [
   ["award", "Notre ambition", "Un groupe organisé, dynamique et professionnel, présent dans plusieurs secteurs et porté par des valeurs fortes."],
 ];
 
+/**
+ * Vidéo d'arrière-plan de l'ouverture (page d'accueil). Laisser à null pour garder le montage photo.
+ * Exemple : { src: "/assets/video/maria-group.mp4", poster: IMG.toursPlateau }
+ */
+export const HERO_VIDEO: { src: string; poster: string } | null = null;
+
 /* ---- Organisation : équipe de direction (page /equipe) ---- */
 
 export type Membre = {
