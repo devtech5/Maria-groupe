@@ -2033,3 +2033,56 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
   .brand-name { font-size: 1.55rem; }
   .main-nav > ul > li > a, .main-nav .sub-toggle { font-size: .92rem; }
 }
+
+/* ==========================================================================
+   Actualités
+   ========================================================================== */
+.actu-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; font-family: var(--font-head); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #7A6532; }
+.actu-meta span { padding: 4px 10px; border: 1px solid #BFA169; border-radius: 999px; background: #fff; }
+.actu-une { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 22px 50px rgba(11, 24, 40, .1); }
+.actu-une-photo { min-height: 380px; background-size: cover; }
+.actu-une-body { padding: clamp(28px, 4vw, 54px); display: flex; flex-direction: column; justify-content: center; border-left: 4px solid #BFA169; }
+.actu-une-body h2 { margin: 0 0 14px; font-size: clamp(1.5rem, 2.6vw, 2.2rem); color: var(--primary); }
+.actu-une-body p:last-child { margin: 0; color: #3A4A5C; }
+.actus { list-style: none; margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 26px); }
+.actu { display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 36px rgba(11, 24, 40, .08); transition: transform .3s ease, box-shadow .3s ease; }
+.actu:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(11, 24, 40, .14); }
+.actu-photo { aspect-ratio: 16 / 10; background-size: cover; }
+.actu-body { padding: 22px 22px 26px; border-top: 3px solid #BFA169; }
+.actu-body h3 { margin: 0 0 10px; font-size: 1.1rem; color: var(--primary); }
+.actu-body p:last-child { margin: 0; font-size: .92rem; color: var(--muted); }
+.actu-contact { margin: clamp(30px, 4vw, 48px) 0 0; text-align: center; color: var(--muted); }
+.actu-contact a { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-head); font-weight: 700; color: var(--primary); }
+.actu-contact a svg { width: 16px; height: 16px; }
+.actu-contact a:hover { color: #7A6532; }
+@media (max-width: 960px) {
+  .actu-une { grid-template-columns: minmax(0, 1fr); }
+  .actu-une-photo { min-height: 240px; }
+  .actu-une-body { border-left: 0; border-top: 4px solid #BFA169; }
+  .actus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .actus { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Menu sur une seule ligne : intitulés sans retour à la ligne, resserrés sur écrans moyens */
+@media (min-width: 961px) {
+  .main-nav > ul > li > a, .main-nav .sub-toggle { white-space: nowrap; }
+}
+@media (min-width: 961px) and (max-width: 1280px) {
+  .main-nav > ul > li > a, .main-nav .sub-toggle { font-size: .8rem; letter-spacing: .05em; padding-inline: 9px; }
+  .main-nav .nav-cta { margin-left: 6px; }
+  .main-nav .nav-cta a { padding: 12px 20px; }
+  .brand-name { font-size: 1.3rem; }
+  .brand img { width: 54px; }
+  .site-header .container { gap: 16px; }
+}
+@media (min-width: 961px) and (max-width: 1060px) {
+  .main-nav > ul > li > a, .main-nav .sub-toggle { font-size: .74rem; letter-spacing: .03em; padding-inline: 7px; }
+  .brand-text { display: none; }
+}
+.main-nav .sub-toggle svg { flex-shrink: 0; }
+@media (min-width: 1281px) {
+  .main-nav > ul > li > a, .main-nav .sub-toggle { padding-inline: 12px; }
+  .main-nav .nav-cta { margin-left: 8px; }
+}

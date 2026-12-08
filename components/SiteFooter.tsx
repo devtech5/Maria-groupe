@@ -5,10 +5,11 @@ import { CONTACT, IMG, LEGAL, POLES } from "@/lib/content";
 const LIENS = [
   { href: "/", label: "Accueil" },
   { href: "/groupe", label: "Qui sommes-nous" },
-  { href: "/equipe", label: "Notre équipe" },
+  { href: "/organisation", label: "Organisation" },
   ...POLES.map((p) => ({ href: p.href, label: p.name })),
   { href: "/projets", label: "Projets" },
   { href: "/realisations", label: "Réalisations" },
+  { href: "/actualites", label: "Actualités" },
   { href: "/contact", label: "Contact" },
 ];
 
