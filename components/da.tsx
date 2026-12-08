@@ -35,7 +35,7 @@ export function Watermark({ className = "watermark" }: { className?: string }) {
 }
 
 /** Ouverture de l'accueil : photo composée (tours du Plateau, Tour F, site minier). */
-export function HeroDA({ chiffres }: { chiffres: ChiffreCle[] }) {
+export function HeroDA() {
   return (
     <section className="hero-da">
       <div className="hero-da-photos" aria-hidden="true">
@@ -76,24 +76,32 @@ export function HeroDA({ chiffres }: { chiffres: ChiffreCle[] }) {
           </Link>
         </div>
       </div>
-      <div className="hero-da-stats">
-        <a className="hero-da-scroll" href="#mot-bienvenue" aria-label="Descendre vers la suite de la page">
-          <span aria-hidden="true" />
-          Défiler
-        </a>
-        <div className="container">
-          <dl className="stats-da">
-            {chiffres.map((c) => (
-              <div key={c.libelle}>
-                <dt>{c.libelle}</dt>
-                <dd data-count={c.valeur} data-suffix={c.suffixe}>
-                  {c.valeur}
-                  {c.suffixe}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <a className="hero-da-scroll" href="#mot-bienvenue" aria-label="Descendre vers la suite de la page">
+        <span aria-hidden="true" />
+        Défiler
+      </a>
+    </section>
+  );
+}
+
+/** Bandeau des chiffres clés (placé après la section « Qui sommes-nous » de l'accueil). */
+export function StatsBand({ chiffres }: { chiffres: ChiffreCle[] }) {
+  return (
+    <section className="stats-band" aria-label="Maria GROUP en chiffres">
+      <div className="stats-band-bg" style={{ backgroundImage: `url('${IMG.toursPlateau}')` }} aria-hidden="true" />
+      <GoldArcs id="stats-arcs" className="gold-arcs gold-arcs-top" />
+      <div className="container">
+        <dl className="stats-da">
+          {chiffres.map((c) => (
+            <div key={c.libelle}>
+              <dt>{c.libelle}</dt>
+              <dd data-count={c.valeur} data-suffix={c.suffixe}>
+                {c.valeur}
+                {c.suffixe}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

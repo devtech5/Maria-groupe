@@ -107,7 +107,7 @@ export type ServiceDef = { icon: IconName; title: string; text: string; bullets:
 
 export function Services({ items }: { items: ServiceDef[] }) {
   return (
-    <div className="services">
+    <div className="services" style={{ "--cols": items.length === 4 ? 4 : items.length % 3 === 0 ? 3 : Math.min(items.length, 4) } as CSSProperties}>
       {items.map((s, i) => (
         <article key={s.title} className={`service reveal${delay(i % 3)}`}>
           <div className="icon-box"><Icon name={s.icon} /></div>

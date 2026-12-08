@@ -177,7 +177,6 @@ export function Motion() {
             if (!sticky || !gallery || !trackEl) return;
             section.classList.add("is-scrubbed");
             const distance = () => Math.max(0, trackEl.scrollWidth - gallery.clientWidth);
-            const headerH = () => document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
             const sizeSection = () => {
               const pad = parseFloat(getComputedStyle(section).paddingTop) + parseFloat(getComputedStyle(section).paddingBottom);
               section.style.height = `${sticky.offsetHeight + distance() + pad}px`;
@@ -188,7 +187,7 @@ export function Motion() {
               ease: "none",
               scrollTrigger: {
                 trigger: sticky,
-                start: () => `top ${headerH()}px`,
+                start: "top top",
                 end: () => `+=${distance()}`,
                 scrub: 0.8,
                 invalidateOnRefresh: true,
