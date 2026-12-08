@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { CONTACT, NAV, SLOGAN } from "@/lib/content";
+import { NAV } from "@/lib/content";
 
 const subId = (label: string) => `sub-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
@@ -67,30 +67,6 @@ export function SiteHeader() {
       <a className="skip-link" href="#contenu">
         Aller au contenu
       </a>
-
-      <div className="topbar">
-        <div className="container">
-          <div className="topbar-info">
-            <a href={`tel:${CONTACT.mobileHref}`}>
-              <Icon name="phone" />
-              {CONTACT.mobile}
-            </a>
-            <a className="hide-sm" href={`tel:${CONTACT.fixeHref}`}>
-              <Icon name="phone" />
-              {CONTACT.fixe}
-            </a>
-            <a href={`mailto:${CONTACT.email}`}>
-              <Icon name="mail" />
-              {CONTACT.email}
-            </a>
-            <span className="hide-md">
-              <Icon name="pin" />
-              {CONTACT.annexes}
-            </span>
-          </div>
-          <span className="topbar-slogan hide-md">{SLOGAN}</span>
-        </div>
-      </div>
 
       <header
         ref={headerRef}
