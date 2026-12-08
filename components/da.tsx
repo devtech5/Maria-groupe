@@ -6,7 +6,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icons";
-import { DEMARCHE, IMG, MOT_PRESIDENTE, POLES, PRINCIPES, SIGNATURE, SLOGAN, VALEURS, type ChiffreCle, type Pole } from "@/lib/content";
+import { DEMARCHE, HERO_VIDEO, IMG, MOT_PRESIDENTE, POLES, PRINCIPES, SIGNATURE, SLOGAN, VALEURS, type ChiffreCle, type Pole } from "@/lib/content";
 
 /** Courbes or animées (tracé puis reflet lumineux). */
 export function GoldArcs({ id, className = "gold-arcs" }: { id: string; className?: string }) {
@@ -43,6 +43,19 @@ export function HeroDA({ chiffres }: { chiffres: ChiffreCle[] }) {
         <div className="hp hp-tour" style={{ backgroundImage: `url('${IMG.tourF}')` }} />
         <div className="hp hp-mine" style={{ backgroundImage: `url('${IMG.mine}')` }} />
       </div>
+      {HERO_VIDEO && (
+        <video
+          className="hero-da-video"
+          src={HERO_VIDEO.src}
+          poster={HERO_VIDEO.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+      )}
       <div className="hero-da-shade" aria-hidden="true" />
       <GoldArcs id="hero-arcs" />
       <div className="container hero-da-inner">
@@ -64,6 +77,10 @@ export function HeroDA({ chiffres }: { chiffres: ChiffreCle[] }) {
         </div>
       </div>
       <div className="hero-da-stats">
+        <a className="hero-da-scroll" href="#mot-bienvenue" aria-label="Descendre vers la suite de la page">
+          <span aria-hidden="true" />
+          Défiler
+        </a>
         <div className="container">
           <dl className="stats-da">
             {chiffres.map((c) => (
@@ -211,7 +228,7 @@ export function Horizons() {
 export function MotPresidente({ full = false }: { full?: boolean }) {
   const m = MOT_PRESIDENTE;
   return (
-    <section className="section section-ivory mot" id={full ? "mot-presidente" : undefined}>
+    <section className="section section-ivory mot" id={full ? "mot-presidente" : "mot-bienvenue"}>
       <Watermark className="watermark watermark-left" />
       <div className="container mot-grid">
         <figure className="mot-portrait">
