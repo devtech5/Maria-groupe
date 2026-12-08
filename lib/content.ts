@@ -59,6 +59,7 @@ export const NAV: NavItem[] = [
     label: "Le groupe",
     children: [
       { href: "/groupe", label: "Qui sommes-nous" },
+      { href: "/groupe#mot-presidente", label: "Le mot de la Présidente" },
       { href: "/groupe#valeurs", label: "Nos sept valeurs" },
       { href: "/groupe#identite", label: "Fiche d'identité" },
     ],
@@ -135,6 +136,34 @@ export const POLES: Pole[] = [
     imagePos: "50% 45%",
   },
 ];
+
+/** Mot de bienvenue de la Présidente (texte du dossier de présentation). */
+export const MOT_PRESIDENTE = {
+  nom: "Florence KOUAKOU",
+  titre: "Présidente Directrice Générale, Maria GROUP",
+  photo: IMG.direction,
+  photoPos: "50% 30%",
+  salutation: "Chers partenaires, chers clients,",
+  intro:
+    "Créée en 2017 sous le nom de Mienssa Services et aujourd'hui devenue Maria GROUP, notre entreprise est née d'une volonté d'entreprendre, de bâtir une structure solide, de développer des activités capables de créer de la valeur, de générer des opportunités et de contribuer au développement de notre beau pays, la Côte d'Ivoire.",
+  axesIntro: "Ses principales activités s'articulent autour de trois (03) grands axes majeurs, à savoir :",
+  axes: [
+    "le pôle BTP & Immobilier, dédié au bâtiment, aux travaux publics et à l'immobilier ;",
+    "le pôle minier, dédié au secteur minier ;",
+    "la conception de projet et la recherche de partenaires financiers.",
+  ],
+  suite: [
+    "Pour réussir, nous misons sur le professionnalisme, la responsabilité, la transparence, la rigueur et des résultats concrets. Chaque chantier, chaque projet minier et chaque dossier de financement est conduit avec sérieux et dans le respect des règles.",
+    "Nous avançons étape par étape, ensemble, guidés par nos valeurs.",
+  ],
+  citation: "Maria GROUP, c'est notre vision, notre engagement et notre ambition commune.",
+  engagements: [
+    "Donner une orientation claire au groupe",
+    "Créer les conditions de son développement",
+    "Accompagner chacun dans ses missions",
+    "Avancer étape par étape, ensemble",
+  ],
+};
 
 export const PRINCIPES = ["Professionnalisme", "Responsabilité", "Transparence", "Rigueur", "Résultats concrets"];
 
@@ -220,5 +249,5 @@ export const DEFAULT_CHIFFRES: ChiffreCle[] = [
   { valeur: 2017, suffixe: "", libelle: "Année de création" },
   { valeur: 3, suffixe: "", libelle: "Pôles d'activité" },
   { valeur: 7, suffixe: "", libelle: "Valeurs fondamentales" },
-  { valeur: 10, suffixe: " M", libelle: "FCFA de capital social" },
+  { valeur: 2, suffixe: "", libelle: "Implantations : Yamoussoukro et Abidjan" },
 ];

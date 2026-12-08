@@ -89,7 +89,10 @@ export async function getProjets(type: ProjetType): Promise<Projet[]> {
 export async function getChiffresCles(): Promise<ChiffreCle[]> {
   return cached("chiffres", async () => {
     const rows = await query<ChiffreCle>(
-      `SELECT valeur, suffixe, libelle FROM chiffres_cles WHERE publie ORDER BY ordre, id LIMIT 4`
+      // Le capital et le RCCM restent sur la page « Qui sommes-nous ? », jamais sur l'accueil.
+      `SELECT valeur, suffixe, libelle FROM chiffres_cles
+        WHERE publie AND libelle !~* '(capital|rccm|registre)'
+        ORDER BY ordre, id LIMIT 4`
     );
     return rows && rows.length ? rows : DEFAULT_CHIFFRES;
   });

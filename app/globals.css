@@ -1750,3 +1750,40 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 @media (prefers-reduced-motion: reduce) {
   .site-header::after { animation: none; }
 }
+
+/* ==========================================================================
+   Mot de la Présidente
+   ========================================================================== */
+.section-white { background: #fff; position: relative; overflow: hidden; isolation: isolate; }
+.mot-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 90px); align-items: start; }
+.mot-portrait { position: relative; margin: 0; padding: 18px; }
+.mot-photo { aspect-ratio: 4 / 5; }
+.mot-corner { position: absolute; width: 46px; height: 46px; border-color: #BFA169; border-style: solid; border-width: 0; }
+.mot-corner.tl { left: 0; top: 0; border-top-width: 3px; border-left-width: 3px; }
+.mot-corner.tr { right: 0; top: 0; border-top-width: 3px; border-right-width: 3px; }
+.mot-corner.bl { left: 0; bottom: 0; border-bottom-width: 3px; border-left-width: 3px; }
+.mot-corner.br { right: 0; bottom: 0; border-bottom-width: 3px; border-right-width: 3px; }
+.mot-portrait:has(.mot-engagements) .mot-corner.bl,
+.mot-portrait:has(.mot-engagements) .mot-corner.br { display: none; }
+.mot-plate { position: relative; margin: -46px 28px 0; padding: 14px 20px; background: var(--gold-grad); color: var(--night); box-shadow: 0 14px 30px rgba(11, 24, 40, .22); }
+.mot-plate strong { display: block; font-family: var(--font-head); font-size: 1.05rem; font-weight: 800; }
+.mot-plate span { font-family: var(--font-head); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.mot-engagements { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; }
+.mot-engagements li { display: flex; align-items: center; gap: 12px; font-family: var(--font-head); font-weight: 700; font-size: .92rem; color: var(--primary); }
+.mot-engagements svg { width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: var(--primary); color: #BFA169; box-shadow: 0 0 0 1.6px #BFA169; flex-shrink: 0; }
+.mot-text h2 { margin-bottom: 0; }
+.mot-quote-mark { display: block; font-family: var(--font-head); font-weight: 900; font-size: 5rem; line-height: .8; margin: 10px 0 0; background: var(--gold-dark); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mot-text p { color: #3A4A5C; }
+.mot-salut { font-weight: 700; color: var(--primary) !important; }
+.mot-axes { list-style: none; margin: -4px 0 1em; padding: 0; display: grid; gap: 6px; }
+.mot-axes li { position: relative; padding-left: 20px; color: #3A4A5C; }
+.mot-axes li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; background: #BFA169; transform: rotate(45deg); }
+.mot-citation { margin: 22px 0; padding: 16px 20px; border-left: 4px solid #BFA169; background: linear-gradient(90deg, #F3EBD8, rgba(251, 249, 244, 0)); font-family: var(--font-head); font-style: italic; font-weight: 700; font-size: 1.08rem; line-height: 1.5; color: var(--primary); }
+.mot-signature { display: flex; flex-direction: column; align-items: flex-end; text-align: right; margin-bottom: 26px; }
+.mot-signature .gold-rule { width: 60px; margin: 0 0 10px; }
+.mot-signature strong { font-family: var(--font-head); font-size: 1.05rem; color: var(--primary); }
+.mot-signature span:last-child { font-size: .85rem; color: var(--muted); }
+@media (max-width: 960px) {
+  .mot-grid { grid-template-columns: minmax(0, 1fr); }
+  .mot-portrait { max-width: 440px; margin-inline: auto; width: 100%; }
+}

@@ -6,7 +6,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icons";
-import { DEMARCHE, IMG, POLES, PRINCIPES, SIGNATURE, SLOGAN, VALEURS, type ChiffreCle, type Pole } from "@/lib/content";
+import { DEMARCHE, IMG, MOT_PRESIDENTE, POLES, PRINCIPES, SIGNATURE, SLOGAN, VALEURS, type ChiffreCle, type Pole } from "@/lib/content";
 
 /** Courbes or animées (tracé puis reflet lumineux). */
 export function GoldArcs({ id, className = "gold-arcs" }: { id: string; className?: string }) {
@@ -202,6 +202,78 @@ export function Horizons() {
         <Link className="btn btn-gold btn-sheen" href="/conception">
           Notre pôle conception de projet <Icon name="arrow" />
         </Link>
+      </div>
+    </section>
+  );
+}
+
+/** Mot de bienvenue de la Présidente : version courte (accueil) ou complète (page groupe). */
+export function MotPresidente({ full = false }: { full?: boolean }) {
+  const m = MOT_PRESIDENTE;
+  return (
+    <section className="section section-ivory mot" id={full ? "mot-presidente" : undefined}>
+      <Watermark className="watermark watermark-left" />
+      <div className="container mot-grid">
+        <figure className="mot-portrait">
+          <span className="mot-corner tl" aria-hidden="true" />
+          <span className="mot-corner tr" aria-hidden="true" />
+          <span className="mot-corner bl" aria-hidden="true" />
+          <span className="mot-corner br" aria-hidden="true" />
+          <div className="gold-frame mot-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={m.photo} alt={`${m.nom}, ${m.titre}`} style={{ objectPosition: m.photoPos }} loading="lazy" />
+          </div>
+          <figcaption className="mot-plate">
+            <strong>{m.nom}</strong>
+            <span>Présidente Directrice Générale</span>
+          </figcaption>
+          {full && (
+            <ul className="mot-engagements">
+              {m.engagements.map((e) => (
+                <li key={e}>
+                  <Icon name="check" />
+                  {e}
+                </li>
+              ))}
+            </ul>
+          )}
+        </figure>
+        <div className="mot-text">
+          <span className="eyebrow">{full ? "Le mot de la Présidente" : "Mot de bienvenue"}</span>
+          <h2>
+            {full ? "Message " : "Bienvenue chez "}
+            <span className="gold-text-dark">{full ? "de la Présidente" : "Maria GROUP"}</span>
+          </h2>
+          <span className="mot-quote-mark" aria-hidden="true">“</span>
+          <p className="mot-salut">{m.salutation}</p>
+          <p>{m.intro}</p>
+          {full ? (
+            <>
+              <p>{m.axesIntro}</p>
+              <ul className="mot-axes">
+                {m.axes.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+              {m.suite.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </>
+          ) : (
+            <p>{m.suite[1]}</p>
+          )}
+          <blockquote className="mot-citation">« {m.citation} »</blockquote>
+          <div className="mot-signature">
+            <span className="gold-rule" />
+            <strong>{m.nom}</strong>
+            <span>{m.titre}</span>
+          </div>
+          {!full && (
+            <Link className="btn btn-primary btn-sheen" href="/groupe#mot-presidente">
+              Lire le message complet <Icon name="arrow" />
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   );
