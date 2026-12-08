@@ -13,6 +13,8 @@ export function SiteHeader() {
   const [navOpen, setNavOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const headerRef = useRef<HTMLElement>(null);
 
   // Ferme les menus à chaque changement de page.
@@ -30,7 +32,16 @@ export function SiteHeader() {
   }, [navOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 10);
+      // Se cache en descendant, réapparaît dès que l'on remonte.
+      const delta = y - lastY.current;
+      if (Math.abs(delta) > 6) {
+        setHidden(delta > 0 && y > 420 && !document.body.classList.contains("nav-open"));
+        lastY.current = y;
+      }
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setNavOpen(false);
@@ -88,7 +99,10 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header ref={headerRef} className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+      <header
+        ref={headerRef}
+        className={`site-header${scrolled ? " is-scrolled" : ""}${hidden && !navOpen && !openSub ? " is-hidden" : ""}`}
+      >
         <div className="container">
           <Link className="brand" href="/" aria-label="Maria GROUP — accueil">
             {/* eslint-disable-next-line @next/next/no-img-element */}

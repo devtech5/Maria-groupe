@@ -1642,3 +1642,110 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .gold-frame { overflow: hidden; }
 .marquee-track { will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
+
+/* ==========================================================================
+   Barre de navigation transparente et effet verre
+   ========================================================================== */
+:root { --topbar-h: 40px; }
+
+/* Bandeau d'informations : posé sur la photo, sans fond */
+.topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 101;
+  background: linear-gradient(180deg, rgba(11, 24, 40, .55), rgba(11, 24, 40, 0));
+  border-bottom: 1px solid rgba(227, 201, 143, .14);
+}
+.topbar .container { min-height: var(--topbar-h); }
+
+/* En-tête fixe, transparent au-dessus de l'ouverture */
+.site-header {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0; right: 0;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: 0;
+  box-shadow: none;
+  isolation: isolate;
+  transition: top .45s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+/* Le verre est porté par un pseudo-élément : un backdrop-filter sur l'en-tête
+   lui-même fausserait la position du menu mobile (position: fixed). */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(11, 24, 40, .7) 0%, rgba(22, 46, 73, .45) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+/* Filet or lumineux sous l'en-tête */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(191, 161, 105, .2) 15%, #F7E8B4 50%, rgba(191, 161, 105, .2) 85%, transparent 100%);
+  background-size: 200% 100%;
+  opacity: .35;
+  transition: opacity .45s var(--ease);
+  animation: header-sheen 7s linear infinite;
+}
+.site-header.is-scrolled { top: 0; box-shadow: 0 18px 40px rgba(4, 10, 20, .28); border-color: transparent; }
+.site-header.is-scrolled::before,
+.nav-open .site-header::before { opacity: 1; }
+.site-header.is-scrolled::after { opacity: 1; }
+.site-header.is-hidden { transform: translateY(-110%); }
+.site-header .container { transition: height .45s var(--ease); }
+.site-header.is-scrolled .container { height: 70px; }
+.brand img { transition: width .45s var(--ease), filter .45s var(--ease); filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .35)); }
+.site-header.is-scrolled .brand img { width: 44px; }
+.brand-name, .brand-sub, .main-nav > ul > li > a, .sub-toggle { text-shadow: 0 1px 10px rgba(0, 0, 0, .35); }
+.site-header.is-scrolled .brand-name,
+.site-header.is-scrolled .main-nav > ul > li > a,
+.site-header.is-scrolled .sub-toggle { text-shadow: none; }
+@keyframes header-sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Liens : soulignement or lumineux */
+.main-nav a::after, .sub-toggle::after { box-shadow: 0 0 10px rgba(247, 232, 180, .7); background: var(--gold-light); }
+.main-nav > ul > li > a:hover, .sub-toggle:hover { color: #F7E8B4; }
+
+/* Sous-menus en verre */
+.main-nav .sub-menu {
+  background: rgba(11, 24, 40, .72);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(227, 201, 143, .22);
+  border-top: 2px solid #BFA169;
+  box-shadow: 0 24px 50px rgba(4, 10, 20, .4);
+}
+.main-nav .sub-menu a { color: rgba(255, 255, 255, .88); }
+.main-nav .sub-menu a:hover { background: rgba(227, 201, 143, .12); color: #F7E8B4; }
+
+/* Bouton Contact en verre doré */
+.main-nav .nav-cta a.btn { box-shadow: 0 8px 24px rgba(191, 161, 105, .3), inset 0 1px 0 rgba(255, 255, 255, .45); }
+
+/* Les ouvertures passent sous l'en-tête transparent */
+.hero-da-inner { padding-top: calc(var(--topbar-h) + var(--header-h) + clamp(28px, 5vw, 70px)); }
+.page-hero .container { padding-top: calc(var(--topbar-h) + var(--header-h) + clamp(40px, 6vw, 80px)); }
+
+@media (max-width: 960px) {
+  .site-header { background: transparent; }
+  .main-nav {
+    background: rgba(11, 24, 40, .86);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+  }
+  .main-nav .sub-menu { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; }
+  .site-header.is-scrolled .container { height: var(--header-h); }
+}
+@media (max-width: 640px) {
+  :root { --topbar-h: 0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header::after { animation: none; }
+}
