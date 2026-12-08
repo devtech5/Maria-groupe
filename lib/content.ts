@@ -60,7 +60,7 @@ export const NAV: NavItem[] = [
     children: [
       { href: "/groupe", label: "Qui sommes-nous" },
       { href: "/groupe#mot-presidente", label: "Le mot de la Présidente" },
-      { href: "/organisation", label: "Organisation" },
+      { href: "/equipe", label: "Notre équipe" },
       { href: "/groupe#valeurs", label: "Nos sept valeurs" },
       { href: "/groupe#identite", label: "Fiche d'identité" },
     ],
@@ -184,7 +184,7 @@ export const DEMARCHE: [IconName, string, string][] = [
   ["award", "Notre ambition", "Un groupe organisé, dynamique et professionnel, présent dans plusieurs secteurs et porté par des valeurs fortes."],
 ];
 
-/* ---- Organisation : équipe de direction (page /organisation) ---- */
+/* ---- Organisation : équipe de direction (page /equipe) ---- */
 
 export type Membre = {
   nom: string;

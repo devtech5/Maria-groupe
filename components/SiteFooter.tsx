@@ -44,6 +44,7 @@ export function SiteFooter() {
           <ul className="footer-links">
             <li><Link href="/">Accueil</Link></li>
             <li><Link href="/groupe">Qui sommes-nous</Link></li>
+            <li><Link href="/equipe">Notre équipe</Link></li>
             <li><Link href="/groupe#valeurs">Nos valeurs</Link></li>
             <li><Link href="/projets">Projets</Link></li>
             <li><Link href="/realisations">Réalisations</Link></li>

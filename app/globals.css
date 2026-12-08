@@ -1829,23 +1829,22 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 
 /* Équipe de direction : grille de portraits, plaque nom + poste sous la photo */
 .section-sand { background: #EFEAE1; position: relative; overflow: hidden; isolation: isolate; }
-.org-team { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px) clamp(14px, 1.6vw, 22px); }
-.org-card { display: flex; }
-.org-card-btn { all: unset; box-sizing: border-box; flex: 1; display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
-.org-card-btn:focus-visible { outline: 3px solid #BFA169; outline-offset: 4px; border-radius: 16px; }
-.org-card .org-photo { border-radius: 14px; box-shadow: 0 18px 36px rgba(11, 24, 40, .10); }
-.org-card:hover .org-photo img { transform: scale(1.04); }
-.org-plate { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border-radius: 12px; background: #DED6C8; color: var(--primary); overflow: hidden; transition: background .35s ease, color .35s ease; }
-.org-plate::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold-grad); }
-.org-plate-text { display: flex; flex-direction: column; gap: 4px; }
-.org-plate-text strong { font-family: var(--font-head); font-size: 1.02rem; font-weight: 800; }
-.org-plate-text span { font-size: .84rem; color: #4B5A6B; line-height: 1.4; transition: color .35s ease; }
-.org-plate-more { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-head); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #7A6532; transition: color .35s ease; }
-.org-plate-more svg { width: 14px; height: 14px; transition: transform .35s ease; }
-.org-card-btn:hover .org-plate, .org-card-btn:focus-visible .org-plate { background: var(--primary); color: #fff; }
-.org-card-btn:hover .org-plate-text span, .org-card-btn:focus-visible .org-plate-text span { color: rgba(255, 255, 255, .75); }
-.org-card-btn:hover .org-plate-more, .org-card-btn:focus-visible .org-plate-more { color: #E3C98F; }
-.org-card-btn:hover .org-plate-more svg { transform: translateX(4px); }
+.org-team { --cols: 4; --gap: clamp(14px, 1.8vw, 24px); list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.org-card { display: flex; flex: 0 1 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+.org-card-btn { all: unset; box-sizing: border-box; position: relative; flex: 1; display: block; overflow: hidden; border-radius: 18px; cursor: pointer; box-shadow: 0 18px 36px rgba(11, 24, 40, .14); isolation: isolate; }
+.org-card-btn:focus-visible { outline: 3px solid #BFA169; outline-offset: 4px; }
+.org-card .org-photo { aspect-ratio: 3 / 4; }
+.org-card .org-photo img { filter: brightness(.82) saturate(.95); transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .5s ease; }
+.org-card .org-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(11, 24, 40, 0) 45%, rgba(11, 24, 40, .78) 100%); pointer-events: none; }
+.org-card .org-initiales { padding-bottom: 28%; }
+.org-overlay { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 16px 20px; text-align: center; color: #fff; }
+.org-overlay strong { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.02rem, 1.5vw, 1.3rem); line-height: 1.15; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
+.org-overlay-poste { font-size: .8rem; line-height: 1.35; color: #E3C98F; }
+.org-overlay-more { display: inline-flex; align-items: center; gap: 6px; max-height: 0; opacity: 0; overflow: hidden; font-family: var(--font-head); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; transition: max-height .4s ease, opacity .4s ease, margin .4s ease; }
+.org-overlay-more svg { width: 14px; height: 14px; }
+.org-card-btn:hover .org-photo img, .org-card-btn:focus-visible .org-photo img { transform: scale(1.05); filter: brightness(.7) saturate(.95); }
+.org-card-btn:hover .org-overlay-more, .org-card-btn:focus-visible .org-overlay-more { max-height: 24px; opacity: 1; margin-top: 4px; }
+@media (hover: none) { .org-overlay-more { max-height: 24px; opacity: 1; margin-top: 4px; } }
 
 /* Citation de la Présidente, alignée à droite */
 .org-quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: clamp(60px, 9vw, 120px); }
@@ -1877,18 +1876,18 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .org-cta-gold .btn { background: var(--night); color: #fff; }
 
 @media (max-width: 1100px) {
-  .org-team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .org-team { --cols: 3; }
 }
 @media (max-width: 860px) {
-  .org-team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .org-team { --cols: 2; }
   .org-quote { grid-template-columns: minmax(0, 1fr); }
   .org-quote blockquote { grid-column: 1; }
   .org-ctas .container { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
-  .org-plate { padding: 12px 14px; }
-  .org-plate-text strong { font-size: .92rem; }
-  .org-plate-text span { font-size: .78rem; }
+  .org-overlay { padding: 12px 10px 14px; }
+  .org-overlay strong { font-size: .95rem; }
+  .org-overlay-poste { font-size: .74rem; }
 }
 
 /* Fenêtre biographie */
