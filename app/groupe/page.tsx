@@ -117,10 +117,12 @@ export default function GroupePage() {
       </section>
 
       <section className="section section-night section-team" id="equipe">
+        <div className="team-sticky">
         <div className="container">
           <SectionHead eyebrow="Notre équipe" title="Grandir étape par étape, ensemble" />
         </div>
         <TeamGallery />
+        </div>
       </section>
 
       <section className="section section-ivory" id="identite">

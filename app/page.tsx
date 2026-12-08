@@ -81,6 +81,7 @@ export default async function HomePage() {
       </section>
 
       <section className="section section-night section-team" id="equipe">
+        <div className="team-sticky">
         <div className="container">
           <SectionHeadRow
             eyebrow="Notre équipe"
@@ -91,6 +92,7 @@ export default async function HomePage() {
           />
         </div>
         <TeamGallery />
+        </div>
       </section>
 
       <Horizons />

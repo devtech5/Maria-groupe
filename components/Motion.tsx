@@ -164,31 +164,44 @@ export function Motion() {
           cleanups.push(() => st.kill());
         }
 
-        /* Galerie de l'équipe : défilement horizontal épinglé (ordinateur) */
+        /* Galerie de l'équipe : défilement horizontal « épinglé » (ordinateur).
+           On n'utilise pas l'option pin de ScrollTrigger : elle enveloppe la section
+           dans un élément ajouté au DOM, que React ne connaît pas, ce qui casse le
+           changement de page. Ici, la section est allongée et son contenu reste
+           collé en haut de l'écran (position: sticky) pendant le défilement. */
         if (desktop) {
           q(".section-team").forEach((section) => {
+            const sticky = section.querySelector<HTMLElement>(".team-sticky");
             const gallery = section.querySelector<HTMLElement>(".team-gallery");
             const trackEl = section.querySelector<HTMLElement>(".team-track");
-            if (!gallery || !trackEl) return;
-            gallery.classList.add("is-pinned");
+            if (!sticky || !gallery || !trackEl) return;
+            section.classList.add("is-scrubbed");
             const distance = () => Math.max(0, trackEl.scrollWidth - gallery.clientWidth);
             const headerH = () => document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
-            gsap.to(trackEl, {
+            const sizeSection = () => {
+              const pad = parseFloat(getComputedStyle(section).paddingTop) + parseFloat(getComputedStyle(section).paddingBottom);
+              section.style.height = `${sticky.offsetHeight + distance() + pad}px`;
+            };
+            sizeSection();
+            const tween = gsap.to(trackEl, {
               x: () => -distance(),
               ease: "none",
               scrollTrigger: {
-                trigger: section,
+                trigger: sticky,
                 start: () => `top ${headerH()}px`,
                 end: () => `+=${distance()}`,
-                pin: true,
                 scrub: 0.8,
                 invalidateOnRefresh: true,
+                onRefreshInit: sizeSection,
               },
             });
-            q(".team-shot img", trackEl).forEach((img) => {
-              gsap.fromTo(img, { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: section, start: () => `top ${headerH()}px`, end: () => `+=${distance()}`, scrub: true } });
+            cleanups.push(() => {
+              tween.scrollTrigger?.kill();
+              tween.kill();
+              gsap.set(trackEl, { clearProps: "transform" });
+              section.style.height = "";
+              section.classList.remove("is-scrubbed");
             });
-            cleanups.push(() => gallery.classList.remove("is-pinned"));
           });
         }
 
