@@ -198,22 +198,22 @@ export const ACTUALITES: Actualite[] = [
   {
     date: "2026-12",
     dateLabel: "Décembre 2026",
-    categorie: "Vie du groupe",
-    titre: "Maria GROUP lance son nouveau site internet",
+    categorie: "Pôle BTP & Immobilier",
+    titre: "Visite de terrain à Mondoukou, Grand-Bassam",
     resume:
-      "Nos trois pôles, notre équipe, nos projets et nos réalisations sont désormais présentés sur maria-groupe.com, pour nos clients, partenaires et investisseurs.",
-    image: IMG.salleReunion,
-    imagePos: "50% 45%",
+      "Nos équipes se sont rendues à Mondoukou, à Grand-Bassam, pour une visite de repérage en vue d'un futur chantier : étude du site, des accès et des conditions de réalisation.",
+    image: IMG.grues,
+    imagePos: "50% 50%",
   },
   {
-    date: "2026-11",
-    dateLabel: "Novembre 2026",
-    categorie: "Identité",
-    titre: "Une nouvelle identité visuelle pour Maria GROUP",
+    date: "2026-12",
+    dateLabel: "Décembre 2026",
+    categorie: "Pôle BTP & Immobilier",
+    titre: "Visite du site d'un promoteur immobilier à Yamoussoukro",
     resume:
-      "Logo monogramme MG, bleu nuit et or, slogan « Ouvrir les horizons, bâtir avec puissance et détermination » : le groupe affirme son image sur tous ses supports.",
-    image: IMG.equipePolos,
-    imagePos: "50% 40%",
+      "À Yamoussoukro, siège du groupe, Maria GROUP a visité le site d'un promoteur immobilier, une étape pour développer de nouveaux projets avec nos partenaires.",
+    image: IMG.villa,
+    imagePos: "50% 55%",
   },
 ];
 
