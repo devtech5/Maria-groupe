@@ -2440,3 +2440,18 @@ html.lightbox-open { overflow: hidden; }
 }
 .contact-social { margin-top: 26px; }
 .contact-social a, .contact-social .social-soon { border-color: rgba(227, 201, 143, .6); }
+
+/* Accueil : boutons du haut de même taille, bouton transparent lisible sur la ligne dorée */
+@media (min-width: 761px) {
+  .hero-da .hero-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: fit-content; margin-inline: auto; }
+}
+.hero-da .hero-actions .btn { min-width: 250px; height: 58px; justify-content: center; }
+.hero-da .hero-actions .btn-outline {
+  background: rgba(11, 24, 40, .62); border-color: rgba(255, 255, 255, .7);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); position: relative; z-index: 1;
+}
+.hero-da .hero-actions .btn-outline:hover { background: rgba(11, 24, 40, .8); }
+@media (max-width: 760px) {
+  .hero-da .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+  .hero-da .hero-actions .btn.btn { width: min(100%, 320px); min-width: 0; margin-inline: 0; padding-block: 0; height: 58px; }
+}
