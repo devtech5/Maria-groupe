@@ -183,6 +183,95 @@ export const content: LocalContent = {
       ],
     },
   ],
+  CADRES: [
+    {
+      nom: "",
+      poste: "Executive assistant",
+      departement: "General Management",
+      initiales: "",
+      icon: "clipboard",
+      bio: [
+        "The management's main point of contact, the executive assistant organises the agenda, prepares meetings and follows up administrative files.",
+        "They ensure information flows smoothly between management, the divisions and partners.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Accountant",
+      departement: "Finance and accounting",
+      initiales: "",
+      icon: "coins",
+      bio: [
+        "The accountant keeps the group's accounts, monitors cash flow and prepares the financial statements.",
+        "This role guarantees rigorous, transparent management, the basis of partners' and investors' trust.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Receptionist",
+      departement: "Reception",
+      initiales: "",
+      icon: "phone",
+      bio: [
+        "The first point of contact for visitors and clients, the receptionist welcomes, directs and answers the phone.",
+        "They handle the mail and contribute to Maria GROUP's professional image every day.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Project manager",
+      departement: "Projects",
+      initiales: "",
+      icon: "target",
+      bio: [
+        "The project manager runs projects from start to finish: planning, team coordination, cost and schedule control.",
+        "They are the link between clients, technical partners and management until handover.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Sales representative",
+      departement: "Business development",
+      initiales: "",
+      icon: "handshake",
+      bio: [
+        "The sales representative prospects new clients, presents the divisions' offer and supports each project through to signature.",
+        "They build lasting relationships with clients, partners and investors.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Interior architect",
+      departement: "Construction & Real Estate",
+      initiales: "",
+      icon: "ruler",
+      bio: [
+        "The interior architect designs the layout and decoration of spaces: homes, offices and business premises.",
+        "They support clients from concept to completion, with great attention to detail and quality.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Construction technician",
+      departement: "Construction & Real Estate",
+      initiales: "",
+      icon: "crane",
+      bio: [
+        "The construction technician follows sites in the field: checking the works, compliance with plans, safety and deadlines.",
+        "They ensure the quality of the structures at every stage of construction.",
+      ],
+    },
+    {
+      nom: "Michael KADIO",
+      poste: "Head of IT and Communications",
+      departement: "IT and Communications",
+      initiales: "MK",
+      bio: [
+        "Michael KADIO has been Head of IT and Communications at Maria GROUP since November 2026.",
+        "He runs the group's digital tools, its website and its communication materials, and keeps its visual identity consistent for clients and partners.",
+      ],
+    },
+  ],
   SERVICES_DIRECTION: ["IT and Communications"],
   EQUIPE: [
     { src: IMG.equipePolos, alt: "The Maria GROUP team in polo shirts in the group's colours", pos: "50% 40%" },

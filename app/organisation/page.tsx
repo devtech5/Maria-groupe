@@ -16,9 +16,8 @@ const UI = {
     heroLead:
       "Une équipe engagée, déterminée à relever les défis d'un continent en pleine transformation, avec professionnalisme, rigueur et transparence.",
     crumbs: ["Le groupe", "Organisation"],
-    teamEyebrow: "Équipe de direction",
+    teamEyebrow: "Nos cadres",
     teamTitle: "Celles et ceux qui conduisent le groupe",
-    quote: ["« Maria GROUP, c'est notre vision, notre engagement et ", "notre ambition commune.", " »"],
     chartEyebrow: "Organigramme",
     chartTitle: "Une organisation claire",
     chartText: "La Direction générale donne l'orientation du groupe et coordonne ses trois pôles d'activité.",
@@ -37,9 +36,8 @@ const UI = {
     heroLead:
       "A committed team, determined to take on the challenges of a continent in full transformation, with professionalism, rigour and transparency.",
     crumbs: ["The group", "Organisation"],
-    teamEyebrow: "Management team",
+    teamEyebrow: "Our key staff",
     teamTitle: "The people who lead the group",
-    quote: ["“Maria GROUP is our vision, our commitment and ", "our shared ambition.", "”"],
     chartEyebrow: "Organisation chart",
     chartTitle: "A clear organisation",
     chartText: "The General Management sets the group's direction and coordinates its three business divisions.",
@@ -58,9 +56,8 @@ const UI = {
     heroLead:
       "Un equipo comprometido, decidido a afrontar los retos de un continente en plena transformación, con profesionalidad, rigor y transparencia.",
     crumbs: ["El grupo", "Organización"],
-    teamEyebrow: "Equipo directivo",
+    teamEyebrow: "Nuestros mandos",
     teamTitle: "Quienes dirigen el grupo",
-    quote: ["«Maria GROUP es nuestra visión, nuestro compromiso y ", "nuestra ambición común.", "»"],
     chartEyebrow: "Organigrama",
     chartTitle: "Una organización clara",
     chartText: "La Dirección General orienta el grupo y coordina sus tres polos de actividad.",
@@ -81,7 +78,7 @@ export async function generateMetadata() {
 export default async function OrganisationPage() {
   const lang = await getLang();
   const t = pick(UI, lang);
-  const { DIRECTION, MOT_PRESIDENTE, POLES, SERVICES_DIRECTION } = getContent(lang);
+  const { DIRECTION, CADRES, POLES, SERVICES_DIRECTION } = getContent(lang);
   const presidente = DIRECTION[0];
   return (
     <>
@@ -104,31 +101,11 @@ export default async function OrganisationPage() {
         </div>
       </section>
 
-      <section className="section section-sand mp-section" id="equipe-direction">
+      <section className="section section-sand mp-section org-team-section" id="equipe-direction">
         <div className="container">
           <SectionHead eyebrow={t.teamEyebrow} title={t.teamTitle} />
-          <OrgTeam membres={DIRECTION} />
+          <OrgTeam membres={CADRES} />
 
-          <figure className="org-quote reveal">
-            <blockquote>
-              <p>
-                {t.quote[0]}
-                <span className="gold-text-dark">{t.quote[1]}</span>
-                {t.quote[2]}
-              </p>
-              <footer>
-                {presidente.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={presidente.photo} alt="" />
-                )}
-                <div>
-                  {MOT_PRESIDENTE.nom}
-                  <br />
-                  <span>{presidente.poste}</span>
-                </div>
-              </footer>
-            </blockquote>
-          </figure>
         </div>
       </section>
 

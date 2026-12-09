@@ -183,6 +183,95 @@ export const content: LocalContent = {
       ],
     },
   ],
+  CADRES: [
+    {
+      nom: "",
+      poste: "Asistente de dirección",
+      departement: "Dirección General",
+      initiales: "",
+      icon: "clipboard",
+      bio: [
+        "Interlocutor principal de la dirección, el asistente organiza la agenda, prepara las reuniones y hace el seguimiento de los expedientes administrativos.",
+        "Vela por la buena circulación de la información entre la dirección, los polos y los socios.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Contable",
+      departement: "Finanzas y contabilidad",
+      initiales: "",
+      icon: "coins",
+      bio: [
+        "El contable lleva la contabilidad del grupo, controla la tesorería y prepara los estados financieros.",
+        "Este puesto garantiza una gestión rigurosa y transparente, base de la confianza de socios e inversores.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Recepcionista",
+      departement: "Recepción",
+      initiales: "",
+      icon: "phone",
+      bio: [
+        "Primer contacto de visitantes y clientes, el recepcionista acoge, orienta y atiende el teléfono.",
+        "Gestiona el correo y contribuye a diario a la imagen profesional de Maria GROUP.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Jefe de proyecto",
+      departement: "Proyectos",
+      initiales: "",
+      icon: "target",
+      bio: [
+        "El jefe de proyecto dirige los proyectos de principio a fin: planificación, coordinación de equipos, control de costes y plazos.",
+        "Es el enlace entre los clientes, los socios técnicos y la dirección hasta la entrega.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Comercial",
+      departement: "Desarrollo comercial",
+      initiales: "",
+      icon: "handshake",
+      bio: [
+        "El comercial busca nuevos clientes, presenta la oferta de los polos y acompaña cada proyecto hasta la firma.",
+        "Desarrolla relaciones duraderas con clientes, socios e inversores.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Arquitecto de interiores",
+      departement: "Construcción e Inmobiliaria",
+      initiales: "",
+      icon: "ruler",
+      bio: [
+        "El arquitecto de interiores diseña la distribución y la decoración de los espacios: viviendas, oficinas y locales profesionales.",
+        "Acompaña a los clientes desde el concepto hasta la realización, con atención al detalle y a la calidad.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Técnico de construcción",
+      departement: "Construcción e Inmobiliaria",
+      initiales: "",
+      icon: "crane",
+      bio: [
+        "El técnico de construcción sigue las obras sobre el terreno: control de los trabajos, respeto de los planos, de la seguridad y de los plazos.",
+        "Vela por la calidad de las obras en cada etapa de la construcción.",
+      ],
+    },
+    {
+      nom: "Michael KADIO",
+      poste: "Responsable de Informática y Comunicación",
+      departement: "Informática y Comunicación",
+      initiales: "MK",
+      bio: [
+        "Michael KADIO es Responsable de Informática y Comunicación de Maria GROUP desde noviembre de 2026.",
+        "Dirige las herramientas digitales del grupo, su sitio web y sus soportes de comunicación, y vela por la coherencia de su identidad visual ante clientes y socios.",
+      ],
+    },
+  ],
   SERVICES_DIRECTION: ["Informática y Comunicación"],
   EQUIPE: [
     { src: IMG.equipePolos, alt: "El equipo de Maria GROUP con polos de los colores del grupo", pos: "50% 40%" },
