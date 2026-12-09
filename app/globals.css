@@ -843,7 +843,7 @@ p  { margin: 0 0 1em; }
 .field .error-msg { display: none; color: #c0392b; font-size: .82rem; margin-top: 6px; }
 .field.has-error .error-msg { display: block; }
 .field label.form-consent { display: flex; font-family: var(--font-body); font-weight: 400; gap: 10px; align-items: flex-start; font-size: .88rem; color: var(--muted); }
-.form-consent input { margin-top: 5px; accent-color: var(--primary); }
+.form-consent input { margin-top: 4px; accent-color: var(--primary); width: 18px; height: 18px; min-width: 18px; flex: 0 0 18px; padding: 0; }
 .form-status {
   display: none;
   margin-top: 18px;
@@ -2089,3 +2089,8 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 
 /* Adresse e-mail affichée sous la forme hello{at}maria-groupe.com */
 .email-text { white-space: nowrap; }
+
+/* Grand filigrane du logo, en bas à droite d'une section blanche */
+.section-watermark { position: relative; overflow: hidden; isolation: isolate; }
+.watermark.watermark-br { top: auto; right: -4%; bottom: -10%; left: auto; transform: none; width: min(680px, 64vw); opacity: .08; }
+@media (max-width: 760px) { .watermark.watermark-br { width: 80vw; bottom: -6%; right: -12%; } }

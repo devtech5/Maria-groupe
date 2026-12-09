@@ -4,16 +4,19 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon } from "@/components/icons";
 import { FILIALES_CONTACT } from "@/lib/contact";
 
-type Field = "nom" | "email" | "pole" | "message" | "consent";
+type Field = "nom" | "email" | "telephone" | "pole" | "message" | "consent";
 type Status = { kind: "success" | "error"; text: string } | null;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Numéro : chiffres, espaces, points, tirets, parenthèses et « + » ; au moins 8 chiffres.
+const PHONE_RE = /^(?=(?:\D*\d){8,15}\D*$)[+\d\s().-]{8,40}$/;
 
 function findErrors(form: HTMLFormElement): Set<Field> {
   const v = (name: string) => ((form.elements.namedItem(name) as HTMLInputElement | null)?.value ?? "").trim();
   const errors = new Set<Field>();
   if (!v("nom")) errors.add("nom");
   if (!EMAIL_RE.test(v("email"))) errors.add("email");
+  if (!PHONE_RE.test(v("telephone"))) errors.add("telephone");
   if (!v("pole")) errors.add("pole");
   if (v("message").length < 5) errors.add("message");
   if (!(form.elements.namedItem("consent") as HTMLInputElement).checked) errors.add("consent");
@@ -103,9 +106,10 @@ export function ContactForm() {
           <input id="email" name="email" type="email" autoComplete="email" maxLength={200} required aria-invalid={invalid("email")} onBlur={() => onBlur("email")} />
           <span className="error-msg">Veuillez indiquer une adresse e-mail valide.</span>
         </div>
-        <div className="field">
-          <label htmlFor="telephone">Téléphone</label>
-          <input id="telephone" name="telephone" type="tel" autoComplete="tel" maxLength={40} />
+        <div className={fieldClass("telephone")}>
+          <label htmlFor="telephone">Téléphone <span className="req">*</span></label>
+          <input id="telephone" name="telephone" type="tel" inputMode="tel" autoComplete="tel" maxLength={40} required placeholder="+225 07 00 00 00 00" aria-invalid={invalid("telephone")} onBlur={() => onBlur("telephone")} />
+          <span className="error-msg">Veuillez indiquer un numéro de téléphone valide.</span>
         </div>
         <div className={fieldClass("pole", " full")}>
           <label htmlFor="pole">Pôle concerné <span className="req">*</span></label>
@@ -134,7 +138,9 @@ export function ContactForm() {
           <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
         <div className="full">
-          <button className="btn btn-primary btn-sheen" type="submit" disabled={sending}>
+          {/* Le clic n'enlève pas le focus du champ en cours : sa validation (onBlur) ne décale plus
+              le bouton entre l'appui et le relâchement, ce qui faisait échouer le premier clic. */}
+          <button className="btn btn-primary btn-sheen" type="submit" disabled={sending} onMouseDown={(e) => e.preventDefault()}>
             {sending ? "Envoi en cours…" : "Envoyer ma demande"} <Icon name="arrow" />
           </button>
         </div>

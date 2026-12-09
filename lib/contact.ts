@@ -8,6 +8,7 @@ export const FILIALES_CONTACT = [
 ] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^(?=(?:\D*\d){8,15}\D*$)[+\d\s().-]{8,40}$/;
 
 function clean(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -34,6 +35,7 @@ export function validateContact(body: Record<string, unknown>): { data: ContactD
   const errors: string[] = [];
   if (!data.nom) errors.push("nom");
   if (!EMAIL_RE.test(data.email)) errors.push("email");
+  if (!PHONE_RE.test(data.telephone)) errors.push("telephone");
   if (!(FILIALES_CONTACT as readonly string[]).includes(data.filiale)) errors.push("pole");
   if (data.message.length < 5) errors.push("message");
   if (body.consent !== true) errors.push("consent");
