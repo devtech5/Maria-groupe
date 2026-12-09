@@ -61,9 +61,15 @@ export type Pole = {
   imagePos?: string;
   /** Photos de l'événement, affichées en galerie sous l'article. */
   galerie?: string[];
+  /** Corps de l'article (le résumé sert d'introduction). */
+  contenu?: ArticleSection[];
 };
 
+export type ArticleSection = { titre?: string; paragraphes: string[] };
+
 export type Actualite = {
+  /** Adresse de l'article : /actualites/<slug> (identique dans les trois langues). */
+  slug: string;
   date: string;
   dateLabel: string;
   categorie: string;
@@ -73,6 +79,8 @@ export type Actualite = {
   imagePos?: string;
   /** Photos de l'événement, affichées en galerie sous l'article. */
   galerie?: string[];
+  /** Corps de l'article (le résumé sert d'introduction). */
+  contenu?: ArticleSection[];
 };
 
 export type Membre = {

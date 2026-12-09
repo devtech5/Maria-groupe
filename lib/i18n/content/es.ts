@@ -138,6 +138,7 @@ export const content: LocalContent = {
   ],
   ACTUALITES: [
     {
+      slug: "visite-terrain-mondoukou-grand-bassam",
       date: "2026-11-27",
       dateLabel: "27 de noviembre de 2026",
       categorie: "Construcción e Inmobiliaria",
@@ -147,8 +148,14 @@ export const content: LocalContent = {
       image: MONDOUKOU_PHOTOS[0],
       imagePos: "50% 40%",
       galerie: MONDOUKOU_PHOTOS,
+      contenu: [
+        { titre: "Una visita preparada en equipo", paragraphes: ["La jornada comenzó con una reunión preparatoria. Alrededor de la mesa, el equipo repasó los objetivos de la visita, los puntos que verificar sobre el terreno y el papel de cada uno."] },
+        { titre: "Sobre el terreno", paragraphes: ["Con chalecos y cascos de los colores de Maria GROUP, el equipo se desplazó después a Mondoukou. Recorrió el sitio y sus alrededores, a lo largo de la vía asfaltada e iluminada que le da acceso, para observar la configuración del terreno, sus accesos y su entorno inmediato.", "Las observaciones realizadas sobre el terreno permiten valorar las condiciones de ejecución de la futura obra."] },
+        { titre: "Próximos pasos", paragraphes: ["La información recogida durante esta visita servirá para el estudio del proyecto por parte del polo de Construcción e Inmobiliaria. Un enfoque fiel a nuestro método: proyectos bien preparados, para obras sólidas y duraderas."] },
+      ],
     },
     {
+      slug: "visite-promoteur-immobilier-yamoussoukro",
       date: "2026-12",
       dateLabel: "Diciembre de 2026",
       categorie: "Construcción e Inmobiliaria",
@@ -157,6 +164,9 @@ export const content: LocalContent = {
         "En Yamoussoukro, sede del grupo, Maria GROUP visitó el proyecto de un promotor inmobiliario, un paso para desarrollar nuevos proyectos con nuestros socios.",
       image: IMG.villa,
       imagePos: "50% 55%",
+      contenu: [
+        { titre: "Desarrollar nuevos proyectos", paragraphes: ["Esta visita refleja la voluntad del grupo de establecer alianzas sólidas con los actores inmobiliarios y de preparar juntos proyectos creíbles y duraderos."] },
+      ],
     },
   ],
   DIRECTION: [

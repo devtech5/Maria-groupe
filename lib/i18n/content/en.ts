@@ -138,6 +138,7 @@ export const content: LocalContent = {
   ],
   ACTUALITES: [
     {
+      slug: "visite-terrain-mondoukou-grand-bassam",
       date: "2026-11-27",
       dateLabel: "27 November 2026",
       categorie: "Construction & Real Estate",
@@ -147,8 +148,14 @@ export const content: LocalContent = {
       image: MONDOUKOU_PHOTOS[0],
       imagePos: "50% 40%",
       galerie: MONDOUKOU_PHOTOS,
+      contenu: [
+        { titre: "A visit prepared as a team", paragraphes: ["The day began with a preparatory meeting. Around the table, the team reviewed the objectives of the visit, the points to check on site and everyone's role."] },
+        { titre: "On the ground", paragraphes: ["Wearing vests and helmets in Maria GROUP's colours, the team then travelled to Mondoukou. They walked the site and its surroundings, along the paved and lit road that serves it, to observe the layout of the land, its access and its immediate environment.", "The observations made on site help assess the conditions for the future construction works."] },
+        { titre: "Next steps", paragraphes: ["The information gathered during this visit will feed into the project study by the Construction & Real Estate division. An approach true to our method: well-prepared projects, for solid and lasting structures."] },
+      ],
     },
     {
+      slug: "visite-promoteur-immobilier-yamoussoukro",
       date: "2026-12",
       dateLabel: "December 2026",
       categorie: "Construction & Real Estate",
@@ -157,6 +164,9 @@ export const content: LocalContent = {
         "In Yamoussoukro, where the group has its head office, Maria GROUP visited a property developer's site, a step towards new projects with our partners.",
       image: IMG.villa,
       imagePos: "50% 55%",
+      contenu: [
+        { titre: "Developing new projects", paragraphes: ["This visit reflects the group's commitment to building solid partnerships with real estate players and preparing credible, lasting projects together."] },
+      ],
     },
   ],
   DIRECTION: [
