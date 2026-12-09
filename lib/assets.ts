@@ -3,6 +3,9 @@ import type { Filiale } from "@/components/icons";
 import type { Projet, ProjetType } from "@/lib/content";
 
 /** Photos du site (public/assets/img/site/). */
+/** Photos de la visite de terrain à Mondoukou (Grand-Bassam), 27 novembre 2026. */
+export const MONDOUKOU_PHOTOS = Array.from({ length: 16 }, (_, i) => `/assets/img/actus/mondoukou/${String(i + 1).padStart(2, "0")}.jpg`);
+
 export const IMG = {
   toursPlateau: "/assets/img/site/tours-plateau.jpg",
   tourF: "/assets/img/site/tour-f.jpg",

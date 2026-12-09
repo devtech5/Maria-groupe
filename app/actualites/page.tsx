@@ -1,6 +1,7 @@
 import Link from "@/components/LocalLink";
 import { Cta, PageHero } from "@/components/blocks";
 import { Icon } from "@/components/icons";
+import { PhotoGallery } from "@/components/PhotoGallery";
 import { getContent, IMG } from "@/lib/content";
 import { pick } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
@@ -70,6 +71,7 @@ export default async function ActualitesPage() {
                   <p>{une.resume}</p>
                 </div>
               </article>
+              {une.galerie && une.galerie.length > 1 && <PhotoGallery photos={une.galerie} title={une.titre} />}
 
               {autres.length > 0 && (
                 <ul className="actus">
@@ -83,6 +85,7 @@ export default async function ActualitesPage() {
                         </p>
                         <h3>{a.titre}</h3>
                         <p>{a.resume}</p>
+                        {a.galerie && a.galerie.length > 1 && <PhotoGallery photos={a.galerie} title={a.titre} />}
                       </div>
                     </li>
                   ))}

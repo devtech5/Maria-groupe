@@ -1,5 +1,5 @@
 /* Editorial content in English. */
-import { IMG, defaut } from "@/lib/assets";
+import { IMG, MONDOUKOU_PHOTOS, defaut } from "@/lib/assets";
 import type { LocalContent } from "@/lib/content";
 
 export const content: LocalContent = {
@@ -138,14 +138,15 @@ export const content: LocalContent = {
   ],
   ACTUALITES: [
     {
-      date: "2026-12",
-      dateLabel: "December 2026",
+      date: "2026-11-27",
+      dateLabel: "27 November 2026",
       categorie: "Construction & Real Estate",
       titre: "Site visit in Mondoukou, Grand-Bassam",
       resume:
-        "Our teams travelled to Mondoukou, in Grand-Bassam, to scout the location of a future construction site: study of the site, its access and the conditions for the works.",
-      image: IMG.grues,
-      imagePos: "50% 50%",
+        "On 27 November 2026, a Maria GROUP team travelled to Mondoukou, in Grand-Bassam, to scout the location of a future construction site. After a preparatory meeting, the team walked the site to study the land, its access and the conditions for the works.",
+      image: MONDOUKOU_PHOTOS[0],
+      imagePos: "50% 40%",
+      galerie: MONDOUKOU_PHOTOS,
     },
     {
       date: "2026-12",
