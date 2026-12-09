@@ -2604,3 +2604,10 @@ h1 { text-transform: uppercase; }
 .article-body .article-back { display: flex; width: fit-content; margin-inline: auto; }
 @media (max-width: 640px) { .article-cover { min-height: 70svh; } }
 .article-cover-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 24, 40, .7) 0%, rgba(11, 24, 40, 0) 22%); }
+
+/* Actualités : miniatures plus grandes (2 par ligne sur ordinateur et tablette) */
+.actus-band > .container { max-width: 1360px; }
+.actu-cards > .actu-card { flex-basis: calc((100% - clamp(18px, 2.4vw, 32px)) / 2); max-width: 660px; }
+.actu-card-link { aspect-ratio: 4 / 3.6; }
+.actu-card-title { font-size: clamp(1.35rem, 2.1vw, 1.9rem); }
+@media (max-width: 760px) { .actu-cards > .actu-card { flex-basis: 100%; max-width: none; } .actu-card-link { aspect-ratio: 4 / 4.6; } }
