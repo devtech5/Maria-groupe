@@ -163,6 +163,7 @@ export const content: LocalContent = {
   ],
   ACTUALITES: [
     {
+      slug: "visite-terrain-mondoukou-grand-bassam",
       date: "2026-11-27",
       dateLabel: "27 novembre 2026",
       categorie: "Pôle BTP & Immobilier",
@@ -172,8 +173,14 @@ export const content: LocalContent = {
       image: MONDOUKOU_PHOTOS[0],
       imagePos: "50% 40%",
       galerie: MONDOUKOU_PHOTOS,
+      contenu: [
+        { titre: "Une visite préparée en équipe", paragraphes: ["La journée a commencé par une réunion de préparation. Autour de la table, l'équipe a passé en revue les objectifs de la visite, les points à vérifier sur place et le rôle de chacun."] },
+        { titre: "Sur le terrain", paragraphes: ["Équipée de gilets et de casques aux couleurs de Maria GROUP, l'équipe s'est ensuite rendue à Mondoukou. Elle a parcouru le site et ses abords, le long de la voie bitumée et éclairée qui le dessert, pour observer la configuration du terrain, ses accès et son environnement immédiat.", "Les observations faites sur place permettent d'apprécier les conditions de réalisation du futur chantier."] },
+        { titre: "Les prochaines étapes", paragraphes: ["Les informations recueillies lors de cette visite serviront à l'étude du projet par le Pôle BTP & Immobilier. Une démarche fidèle à notre méthode : des projets bien préparés, pour des ouvrages solides et durables."] },
+      ],
     },
     {
+      slug: "visite-promoteur-immobilier-yamoussoukro",
       date: "2026-12",
       dateLabel: "Décembre 2026",
       categorie: "Pôle BTP & Immobilier",
@@ -182,6 +189,9 @@ export const content: LocalContent = {
         "À Yamoussoukro, siège du groupe, Maria GROUP a visité le site d'un promoteur immobilier, une étape pour développer de nouveaux projets avec nos partenaires.",
       image: IMG.villa,
       imagePos: "50% 55%",
+      contenu: [
+        { titre: "Développer de nouveaux projets", paragraphes: ["Cette visite s'inscrit dans la volonté du groupe de nouer des partenariats solides avec les acteurs de l'immobilier et de préparer, ensemble, des projets crédibles et durables."] },
+      ],
     },
   ],
   DIRECTION: [
