@@ -2514,3 +2514,6 @@ h1 { text-transform: uppercase; }
   .org-team-section .org-overlay-role { font-size: .92rem; }
   .org-team-section .org-icon svg { width: 92px; }
 }
+
+/* Ordinateur et tablette : seulement « Prénom NOM » sur la face avant des cartes */
+@media (min-width: 641px) { .org-team-section .org-overlay-role { display: none; } }
