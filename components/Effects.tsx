@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
 import { useLang } from "@/components/LangProvider";
 import { pick } from "@/lib/i18n";
@@ -13,6 +13,42 @@ export function Effects() {
   const topLabel = pick(TOP, useLang());
   const pathname = usePathname();
   const [showTop, setShowTop] = useState(false);
+  const fromHistory = useRef(false);
+
+  // Retour en haut de page à chaque changement de page (sauf retour/avance du navigateur,
+  // qui restaure la position, et liens vers une ancre #section).
+  useEffect(() => {
+    const onPop = () => {
+      fromHistory.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (fromHistory.current) {
+      fromHistory.current = false;
+      return;
+    }
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  // Clic sur un lien vers la page déjà affichée : remonter en haut de cette page.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      const url = new URL(a.href, window.location.href);
+      if (url.origin !== window.location.origin || url.hash) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   useEffect(() => {
     const reveals = document.querySelectorAll<HTMLElement>(".reveal:not(.is-visible)");
