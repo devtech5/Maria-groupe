@@ -15,6 +15,7 @@ export default function MotPresidentePage() {
     <>
       <section className="mp-hero">
         <div className="mp-hero-bg" style={{ backgroundImage: `url('${IMG.presidenteBureau}')` }} aria-hidden="true" />
+        <div className="mp-hero-shade" aria-hidden="true" />
         <div className="container">
           <h1>Le mot de la Présidente</h1>
           <p className="mp-hero-name">
