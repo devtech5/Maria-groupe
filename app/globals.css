@@ -2098,12 +2098,15 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 /* ==========================================================================
    Page « Le mot de la Présidente »
    ========================================================================== */
-.mp-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; background: var(--night); text-align: center; }
-.mp-hero-bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: 50% 45%; animation: kenburns 16s var(--ease) both; }
-.mp-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 24, 40, .72) 0%, rgba(22, 46, 73, .6) 50%, rgba(11, 24, 40, .78) 100%); }
-.mp-hero .container { width: 100%; padding-top: var(--header-h); }
-.mp-hero h1 { display: inline-flex; align-items: center; gap: clamp(14px, 1.6vw, 22px); margin: 0; color: #fff; font-weight: 800; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.1; text-align: left; }
+.mp-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; background: var(--night); }
+.mp-hero-bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: 45% 28%; }
+/* Photo bien visible : voile léger, plus soutenu en bas pour la lisibilité du titre */
+.mp-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 24, 40, .45) 0%, rgba(11, 24, 40, 0) 22%, rgba(11, 24, 40, 0) 50%, rgba(11, 24, 40, .82) 88%, rgba(11, 24, 40, .92) 100%); }
+.mp-hero .container { width: 100%; padding-block: var(--header-h) clamp(48px, 9vh, 96px); }
+.mp-hero h1 { display: inline-flex; align-items: center; gap: clamp(14px, 1.6vw, 22px); margin: 0; color: #fff; font-weight: 800; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.1; text-shadow: 0 4px 24px rgba(0, 0, 0, .35); }
 .mp-hero h1::before { content: ""; flex: 0 0 auto; width: 8px; align-self: stretch; min-height: 1.1em; border-radius: 2px; background: var(--gold-grad); }
+.mp-hero-name { margin: 14px 0 0 calc(8px + clamp(14px, 1.6vw, 22px)); font-family: var(--font-head); font-weight: 700; font-size: clamp(1rem, 1.4vw, 1.2rem); color: #fff; }
+.mp-hero-name span { color: #E3C98F; font-weight: 600; }
 .mp-section { padding-block: clamp(60px, 8vw, 110px); }
 .mp-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
 .mp-text { font-size: 1.04rem; line-height: 1.85; color: #3A4A5C; text-align: justify; hyphens: manual; }
@@ -2120,7 +2123,7 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .mp-signature span:last-child { font-size: .88rem; color: var(--muted); }
 .mp-btn { margin-top: 14px; }
 .mp-portrait { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.mp-photo { width: min(100%, 480px); aspect-ratio: 2 / 3; border-radius: 18px; overflow: hidden; box-shadow: 0 26px 60px rgba(11, 24, 40, .2); }
+.mp-photo { width: min(100%, 460px); aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; box-shadow: 0 26px 60px rgba(11, 24, 40, .2); }
 .mp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mp-portrait figcaption { margin-top: 18px; display: flex; flex-direction: column; gap: 2px; }
 .mp-portrait figcaption strong { font-family: var(--font-head); font-size: 1.1rem; color: var(--primary); }

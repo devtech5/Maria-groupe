@@ -8,6 +8,8 @@ type Props = {
   titre: string;
   photo: string;
   photoPos: string;
+  bioPhoto: string;
+  bioPhotoPos: string;
   salutation: string;
   intro: string;
   axesIntro: string;
@@ -91,7 +93,7 @@ export function MotPresidenteContent(m: Props) {
             </button>
             <div className="org-photo org-dialog-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={m.photo} alt="" style={{ objectPosition: m.photoPos }} />
+              <img src={m.bioPhoto} alt={`${m.nom}, ${m.titre}`} style={{ objectPosition: m.bioPhotoPos }} />
             </div>
             <div className="org-dialog-text">
               <span className="eyebrow">Biographie</span>

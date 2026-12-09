@@ -2,22 +2,13 @@ import { Cta, PageHero, SectionHead } from "@/components/blocks";
 import { DemarcheCards, GoldFrame, PocketGrid, PrincipesMarquee, ValeursGrid, Watermark } from "@/components/da";
 import { Icon } from "@/components/icons";
 import { TeamGallery } from "@/components/TeamGallery";
-import { CONTACT, IMG, LEGAL, PRINCIPES } from "@/lib/content";
+import { IMG, PRINCIPES } from "@/lib/content";
 
 export const metadata = {
   title: "Qui sommes-nous",
   description:
-    "Maria GROUP : né en 2017 sous le nom de Mienssa Services. Trois pôles, sept valeurs fondamentales et une ambition commune.",
+    "Maria GROUP : né en 2017 sous le nom de Mienssa Services. Trois pôles, 7 valeurs fondamentales et une ambition commune.",
 };
-
-const IDENTITE: [string, string][] = [
-  ["Dénomination", LEGAL.denomination],
-  ["Capital social", LEGAL.capital],
-  ["RCCM", LEGAL.rccm],
-  ["Création", LEGAL.creation],
-  ["Siège social", CONTACT.siege],
-  ["Bureaux annexes", CONTACT.annexes],
-];
 
 export default function GroupePage() {
   return (
@@ -104,7 +95,7 @@ export default function GroupePage() {
       <section className="section section-ivory" id="valeurs">
         <Watermark className="watermark watermark-left" />
         <div className="container">
-          <SectionHead eyebrow="Ce qui nous guide" title="Nos sept valeurs fondamentales" />
+          <SectionHead eyebrow="Ce qui nous guide" title="Nos 7 valeurs fondamentales" />
           <ValeursGrid />
         </div>
       </section>
@@ -122,24 +113,6 @@ export default function GroupePage() {
           <SectionHead eyebrow="Notre équipe" title="Grandir étape par étape, ensemble" />
         </div>
         <TeamGallery />
-        </div>
-      </section>
-
-      <section className="section section-ivory" id="identite">
-        <div className="container split">
-          <div className="reveal">
-            <span className="eyebrow">Fiche d&apos;identité</span>
-            <h2>Maria GROUP en bref</h2>
-            <dl className="identite">
-              {IDENTITE.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <GoldFrame src={IMG.equipeAerienne} alt="L'équipe de Maria GROUP réunie devant les bureaux" pos="50% 50%" className="identite-photo reveal reveal-delay-1" />
         </div>
       </section>
 

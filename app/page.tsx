@@ -79,7 +79,7 @@ export default async function HomePage() {
       <section className="section section-ivory" id="valeurs">
         <Watermark className="watermark watermark-left" />
         <div className="container">
-          <SectionHead eyebrow="Ce qui nous guide" title="Nos sept valeurs fondamentales" />
+          <SectionHead eyebrow="Ce qui nous guide" title="Nos 7 valeurs fondamentales" />
           <ValeursGrid />
         </div>
       </section>
