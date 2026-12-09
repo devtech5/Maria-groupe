@@ -148,7 +148,6 @@ export const MOT_PRESIDENTE = {
   photoPos: "50% 22%",
   bioPhoto: IMG.presidenteBio,
   bioPhotoPos: "50% 20%",
-  salutation: "Chers partenaires, chers clients,",
   intro:
     "Créée en 2017 sous le nom de Mienssa Services et aujourd'hui devenue Maria GROUP, notre entreprise est née d'une volonté d'entreprendre, de bâtir une structure solide, de développer des activités capables de créer de la valeur, de générer des opportunités et de contribuer au développement de notre beau pays, la Côte d'Ivoire.",
   axesIntro: "Ses principales activités s'articulent autour de trois (03) grands axes majeurs, à savoir :",
