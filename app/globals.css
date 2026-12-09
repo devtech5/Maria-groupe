@@ -2147,3 +2147,13 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 
 /* Titre du bandeau d'appel à l'action : en majuscules et en grand */
 .cta-da h2 { text-transform: uppercase; font-size: clamp(1.9rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: -.005em; max-width: 22ch; }
+
+/* Mot de bienvenue (accueil) : photo de la Présidente plus grande et plus présente */
+.mot-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+.mot-portrait { padding: 22px; }
+.mot-photo { aspect-ratio: 4 / 5; box-shadow: 0 30px 70px rgba(11, 24, 40, .22); }
+.mot-corner { width: 60px; height: 60px; }
+.mot-plate { margin: -56px 36px 0; padding: 18px 26px; }
+.mot-plate strong { font-size: 1.25rem; }
+@media (min-width: 1500px) { .mot .container.mot-grid { max-width: 1320px; } }
+@media (max-width: 960px) { .mot-portrait { max-width: 520px; } }
