@@ -1,5 +1,5 @@
 /* Contenu éditorial en français (langue de référence). */
-import { IMG, defaut } from "@/lib/assets";
+import { IMG, MONDOUKOU_PHOTOS, defaut } from "@/lib/assets";
 import type { LocalContent } from "@/lib/content";
 
 export const content: LocalContent = {
@@ -163,14 +163,15 @@ export const content: LocalContent = {
   ],
   ACTUALITES: [
     {
-      date: "2026-12",
-      dateLabel: "Décembre 2026",
+      date: "2026-11-27",
+      dateLabel: "27 novembre 2026",
       categorie: "Pôle BTP & Immobilier",
       titre: "Visite de terrain à Mondoukou, Grand-Bassam",
       resume:
-        "Nos équipes se sont rendues à Mondoukou, à Grand-Bassam, pour une visite de repérage en vue d'un futur chantier : étude du site, des accès et des conditions de réalisation.",
-      image: IMG.grues,
-      imagePos: "50% 50%",
+        "Le 27 novembre 2026, une équipe de Maria GROUP s'est rendue à Mondoukou, à Grand-Bassam, pour une visite de repérage en vue d'un futur chantier. Après une réunion de préparation, l'équipe a parcouru le site pour étudier le terrain, ses accès et les conditions de réalisation.",
+      image: MONDOUKOU_PHOTOS[0],
+      imagePos: "50% 40%",
+      galerie: MONDOUKOU_PHOTOS,
     },
     {
       date: "2026-12",

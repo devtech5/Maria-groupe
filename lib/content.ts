@@ -59,6 +59,8 @@ export type Pole = {
   icon: IconName;
   image: string;
   imagePos?: string;
+  /** Photos de l'événement, affichées en galerie sous l'article. */
+  galerie?: string[];
 };
 
 export type Actualite = {
@@ -69,6 +71,8 @@ export type Actualite = {
   resume: string;
   image: string;
   imagePos?: string;
+  /** Photos de l'événement, affichées en galerie sous l'article. */
+  galerie?: string[];
 };
 
 export type Membre = {

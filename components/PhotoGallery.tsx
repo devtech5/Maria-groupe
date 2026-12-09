@@ -1,0 +1,100 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/icons";
+import { useLang } from "@/components/LangProvider";
+import { pick } from "@/lib/i18n";
+
+const UI = {
+  fr: { photos: "Photos", open: "Agrandir la photo", prev: "Photo précédente", next: "Photo suivante", close: "Fermer", of: "sur" },
+  en: { photos: "Photos", open: "Enlarge photo", prev: "Previous photo", next: "Next photo", close: "Close", of: "of" },
+  es: { photos: "Fotos", open: "Ampliar la foto", prev: "Foto anterior", next: "Foto siguiente", close: "Cerrar", of: "de" },
+};
+
+/** Galerie de photos en mosaïque ; chaque photo s'ouvre en grand dans une visionneuse. */
+export function PhotoGallery({ photos, title }: { photos: string[]; title: string }) {
+  const t = pick(UI, useLang());
+  const dialog = useRef<HTMLDialogElement>(null);
+  const touchX = useRef<number | null>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const count = photos.length;
+  const alt = (i: number) => `${title} (${i + 1}/${count})`;
+
+  const show = (dir: 1 | -1) => setOpen((i) => (i === null ? i : (i + dir + count) % count));
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (open !== null && !d.open) {
+      d.showModal();
+      document.documentElement.classList.add("lightbox-open");
+    }
+    if (open === null && d.open) d.close();
+    if (open === null) document.documentElement.classList.remove("lightbox-open");
+  }, [open]);
+
+  return (
+    <div className="photo-gallery">
+      <h3 className="photo-gallery-title">
+        {t.photos} <span>· {count}</span>
+      </h3>
+      <ul className="photo-grid">
+        {photos.map((src, i) => (
+          <li key={src}>
+            <button type="button" onClick={() => setOpen(i)} aria-label={`${t.open} : ${alt(i)}`} aria-haspopup="dialog">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt="" loading="lazy" />
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <dialog
+        ref={dialog}
+        className="lightbox"
+        aria-label={title}
+        onClose={() => setOpen(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains("lightbox-stage")) setOpen(null);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") show(1);
+          if (e.key === "ArrowLeft") show(-1);
+        }}
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 50) show(dx < 0 ? 1 : -1);
+        }}
+      >
+        {open !== null && (
+          <>
+            <div className="lightbox-stage">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img key={photos[open]} src={photos[open]} alt={alt(open)} />
+            </div>
+            <p className="lightbox-caption">
+              <span>{title}</span>
+              <span className="lightbox-count">
+                {open + 1} {t.of} {count}
+              </span>
+            </p>
+            <button type="button" className="lightbox-btn lightbox-close" onClick={() => setOpen(null)} aria-label={t.close}>
+              <Icon name="close" />
+            </button>
+            <button type="button" className="lightbox-btn lightbox-prev" onClick={() => show(-1)} aria-label={t.prev}>
+              <Icon name="arrow" />
+            </button>
+            <button type="button" className="lightbox-btn lightbox-next" onClick={() => show(1)} aria-label={t.next}>
+              <Icon name="arrow" />
+            </button>
+          </>
+        )}
+      </dialog>
+    </div>
+  );
+}
