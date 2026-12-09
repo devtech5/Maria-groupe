@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { CONTACT, IMG, LEGAL, POLES } from "@/lib/content";
+import { Email } from "@/components/Email";
 
 const LIENS = [
   { href: "/", label: "Accueil" },
@@ -42,7 +43,7 @@ export function SiteFooter() {
           </li>
           <li>
             <Icon name="mail" />
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <Email />
           </li>
           <li>
             <Icon name="globe" />

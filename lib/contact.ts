@@ -40,6 +40,28 @@ export function validateContact(body: Record<string, unknown>): { data: ContactD
   return { data, errors };
 }
 
+/*
+ * Filtres anti-robots et anti-hameçonnage, en plus du champ piège « website » :
+ * - temps de remplissage : moins de 3 secondes entre l'affichage du formulaire et l'envoi ;
+ * - liens : plus de 2 liens dans le message, ou un lien dans le nom ou la société ;
+ * - balises HTML ou scripts dans les champs.
+ * Un envoi suspect reçoit une réponse « ok » mais n'est pas enregistré, pour ne pas renseigner le robot.
+ */
+const MIN_FILL_MS = 3000;
+const URL_RE = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(?:ru|cn|xyz|top|click|link|zip|mov|tk|gq|ml)\b)/gi;
+const MARKUP_RE = /<\s*\/?\s*(a|script|iframe|img|form|input|svg|object|embed|style|link|meta)\b|javascript:|data:text\/html/i;
+
+export function looksLikeSpam(body: Record<string, unknown>): boolean {
+  const elapsed = typeof body.elapsed === "number" ? body.elapsed : 0;
+  if (elapsed < MIN_FILL_MS) return true;
+  const text = (key: string) => (typeof body[key] === "string" ? (body[key] as string) : "");
+  const links = text("message").match(URL_RE)?.length ?? 0;
+  if (links > 2) return true;
+  const hasUrl = (value: string) => new RegExp(URL_RE.source, "i").test(value);
+  if (hasUrl(text("nom")) || hasUrl(text("societe"))) return true;
+  return ["nom", "societe", "message", "telephone"].some((k) => MARKUP_RE.test(text(k)));
+}
+
 /* 5 envois par adresse IP toutes les 10 minutes ; 10 000 adresses suivies au maximum. */
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
