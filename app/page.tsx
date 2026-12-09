@@ -42,6 +42,7 @@ const UI = {
     discover: "Découvrir le groupe",
     altTeam: "L'équipe de Maria GROUP en polos aux couleurs du groupe",
     altDesk: "L'accueil de Maria GROUP",
+    altMeeting: "Réunion de travail de l'équipe",
     since: "Depuis 2017",
     sinceText: "Mienssa Services, devenu Maria GROUP",
     polesEyebrow: "Nos pôles d'activité",
@@ -72,6 +73,7 @@ const UI = {
     discover: "Discover the group",
     altTeam: "The Maria GROUP team in polo shirts in the group's colours",
     altDesk: "Maria GROUP reception",
+    altMeeting: "Team working meeting",
     since: "Since 2017",
     sinceText: "Mienssa Services, now Maria GROUP",
     polesEyebrow: "Our business divisions",
@@ -102,6 +104,7 @@ const UI = {
     discover: "Descubrir el grupo",
     altTeam: "El equipo de Maria GROUP con polos de los colores del grupo",
     altDesk: "La recepción de Maria GROUP",
+    altMeeting: "Reunión de trabajo del equipo",
     since: "Desde 2017",
     sinceText: "Mienssa Services, hoy Maria GROUP",
     polesEyebrow: "Nuestros polos de actividad",
@@ -141,7 +144,7 @@ export default async function HomePage() {
 
       <section className="section section-white" id="a-propos">
         <Watermark />
-        <div className="container split split-about">
+        <div className="container split split-about split-about-xl">
           <div className="reveal">
             <span className="eyebrow">{t.aboutEyebrow}</span>
             <h2>
@@ -154,8 +157,9 @@ export default async function HomePage() {
               {t.discover} <Icon name="arrow" />
             </Link>
           </div>
-          <div className="about-da reveal reveal-delay-1">
+          <div className="about-da about-xl reveal reveal-delay-1">
             <GoldFrame src={IMG.equipePolos} alt={t.altTeam} pos="50% 40%" className="about-main" />
+            <GoldFrame src={IMG.reunion} alt={t.altMeeting} pos="55% 40%" className="about-side" />
             <GoldFrame src={IMG.accueil} alt={t.altDesk} pos="50% 30%" className="about-small" />
             <div className="about-tag">
               <strong>{t.since}</strong>
