@@ -196,14 +196,15 @@ export const content: LocalContent = {
       ],
     },
     {
-      nom: "",
+      nom: "Marie-Laure KOUABLE",
       poste: "Accountant",
       departement: "Finance and accounting",
-      initiales: "",
-      icon: "coins",
+      initiales: "MK",
+      photo: IMG.cadreKouable,
+      photoPos: "50% 20%",
       bio: [
-        "The accountant keeps the group's accounts, monitors cash flow and prepares the financial statements.",
-        "This role guarantees rigorous, transparent management, the basis of partners' and investors' trust.",
+        "As Maria GROUP's accountant, Marie-Laure KOUABLE keeps the group's accounts, monitors cash flow and prepares the financial statements.",
+        "Her work guarantees rigorous, transparent management, the basis of partners' and investors' trust.",
       ],
     },
     {
@@ -240,14 +241,15 @@ export const content: LocalContent = {
       ],
     },
     {
-      nom: "",
+      nom: "Stéphane ADJE",
       poste: "Interior architect",
       departement: "Construction & Real Estate",
-      initiales: "",
-      icon: "ruler",
+      initiales: "SA",
+      photo: IMG.cadreAdje,
+      photoPos: "50% 20%",
       bio: [
-        "The interior architect designs the layout and decoration of spaces: homes, offices and business premises.",
-        "They support clients from concept to completion, with great attention to detail and quality.",
+        "As Maria GROUP's interior architect, Stéphane ADJE designs the layout and decoration of spaces: homes, offices and business premises.",
+        "He supports clients from concept to completion, with great attention to detail and quality.",
       ],
     },
     {
