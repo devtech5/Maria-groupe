@@ -2517,3 +2517,24 @@ h1 { text-transform: uppercase; }
 
 /* Ordinateur et tablette : seulement « Prénom NOM » sur la face avant des cartes */
 @media (min-width: 641px) { .org-team-section .org-overlay-role { display: none; } }
+
+/* Accueil « Qui sommes-nous » : collage de 3 photos plus grand */
+.split-about-xl { grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr); }
+.about-da.about-xl { max-width: 700px; aspect-ratio: 1 / 1.02; }
+.about-xl .about-main { inset: 0 30% 18% 0; }
+.about-xl .about-side { position: absolute; top: 7%; right: 0; width: 27%; aspect-ratio: 3 / 4; }
+.about-xl .about-small { width: 52%; aspect-ratio: 4 / 3; }
+.about-xl .about-tag { bottom: 3%; }
+@media (max-width: 960px) {
+  .about-da.about-xl { max-width: 640px; }
+}
+@media (max-width: 640px) {
+  .about-da.about-xl { aspect-ratio: 1 / 1.1; }
+  .about-xl .about-main { inset: 0 0 26% 0; }
+  .about-xl .about-side { top: auto; bottom: 0; left: 0; right: auto; width: 34%; aspect-ratio: 3 / 4; }
+  .about-xl .about-small { width: 58%; }
+  .about-xl .about-tag { left: auto; right: 0; bottom: auto; top: 0; max-width: 62%; }
+}
+
+/* Dimension internationale : 50vh (marges réduites, contenu centré) */
+.horizons { min-height: 50vh; min-height: 50svh; padding-block: clamp(32px, 3.5vw, 48px); }
