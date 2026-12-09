@@ -13,10 +13,13 @@ export default function MotPresidentePage() {
   const bio = DIRECTION.find((d) => d.nom === m.nom)?.bio ?? [];
   return (
     <>
-      <section className="hero mp-hero">
-        <div className="mp-hero-bg" style={{ backgroundImage: `url('${IMG.salleReunion}')` }} aria-hidden="true" />
+      <section className="mp-hero">
+        <div className="mp-hero-bg" style={{ backgroundImage: `url('${IMG.presidenteBureau}')` }} aria-hidden="true" />
         <div className="container">
           <h1>Le mot de la Présidente</h1>
+          <p className="mp-hero-name">
+            {m.nom} · <span>Présidente Directrice Générale</span>
+          </p>
         </div>
       </section>
 
@@ -27,6 +30,8 @@ export default function MotPresidentePage() {
           titre={m.titre}
           photo={m.photo}
           photoPos={m.photoPos}
+          bioPhoto={m.bioPhoto}
+          bioPhotoPos={m.bioPhotoPos}
           salutation={m.salutation}
           intro={m.intro}
           axesIntro={m.axesIntro}

@@ -41,6 +41,9 @@ export const IMG = {
   grues: "/assets/img/site/grues.jpg",
   villa: "/assets/img/site/villa.jpg",
   equipeAerienne: "/assets/img/site/equipe-aerienne.jpg",
+  presidenteBureau: "/assets/img/site/presidente-bureau.jpg",
+  presidentePortrait: "/assets/img/site/presidente-portrait.jpg",
+  presidenteBio: "/assets/img/site/presidente-bio.jpg",
   equipeCostumes: "/assets/img/site/equipe-costumes.jpg",
   equipePolos: "/assets/img/site/equipe-polos.jpg",
   equipePolo: "/assets/img/site/equipe-polo.jpg",
@@ -141,8 +144,10 @@ export const POLES: Pole[] = [
 export const MOT_PRESIDENTE = {
   nom: "Florence KOUAKOU",
   titre: "Présidente Directrice Générale, Maria GROUP",
-  photo: IMG.direction,
-  photoPos: "50% 30%",
+  photo: IMG.presidentePortrait,
+  photoPos: "50% 22%",
+  bioPhoto: IMG.presidenteBio,
+  bioPhotoPos: "50% 20%",
   salutation: "Chers partenaires, chers clients,",
   intro:
     "Créée en 2017 sous le nom de Mienssa Services et aujourd'hui devenue Maria GROUP, notre entreprise est née d'une volonté d'entreprendre, de bâtir une structure solide, de développer des activités capables de créer de la valeur, de générer des opportunités et de contribuer au développement de notre beau pays, la Côte d'Ivoire.",
@@ -236,8 +241,8 @@ export const DIRECTION: Membre[] = [
     poste: "Présidente Directrice Générale",
     departement: "Direction générale",
     initiales: "FK",
-    photo: IMG.direction,
-    photoPos: "50% 28%",
+    photo: IMG.presidenteBio,
+    photoPos: "50% 18%",
     bio: [
       "Fondatrice de Maria GROUP, Florence KOUAKOU a créé l'entreprise en 2017 sous le nom de Mienssa Services, avec la volonté de bâtir une structure solide, capable de créer de la valeur et des opportunités.",
       "Présidente Directrice Générale, elle fixe l'orientation du groupe et conduit le développement de ses trois pôles : le Pôle BTP & Immobilier, le Pôle minier, et la Conception de projet et recherche de partenaire financier.",
