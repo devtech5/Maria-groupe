@@ -221,14 +221,15 @@ export const content: LocalContent = {
       ],
     },
     {
-      nom: "",
+      nom: "Marie-Laure KOUABLE",
       poste: "Comptable",
       departement: "Finances et comptabilité",
-      initiales: "",
-      icon: "coins",
+      initiales: "MK",
+      photo: IMG.cadreKouable,
+      photoPos: "50% 20%",
       bio: [
-        "Le ou la comptable tient la comptabilité du groupe, suit la trésorerie et prépare les états financiers.",
-        "Ce poste garantit la rigueur et la transparence de la gestion, conditions de la confiance des partenaires et des investisseurs.",
+        "Comptable de Maria GROUP, Marie-Laure KOUABLE tient la comptabilité du groupe, suit la trésorerie et prépare les états financiers.",
+        "Son travail garantit la rigueur et la transparence de la gestion, conditions de la confiance des partenaires et des investisseurs.",
       ],
     },
     {
@@ -265,14 +266,15 @@ export const content: LocalContent = {
       ],
     },
     {
-      nom: "",
+      nom: "Stéphane ADJE",
       poste: "Architecte d'intérieur",
       departement: "Pôle BTP & Immobilier",
-      initiales: "",
-      icon: "ruler",
+      initiales: "SA",
+      photo: IMG.cadreAdje,
+      photoPos: "50% 20%",
       bio: [
-        "L'architecte d'intérieur conçoit l'aménagement et la décoration des espaces : logements, bureaux et locaux professionnels.",
-        "Il ou elle accompagne les clients du concept à la réalisation, avec le souci du détail et de la qualité.",
+        "Architecte d'intérieur de Maria GROUP, Stéphane ADJE conçoit l'aménagement et la décoration des espaces : logements, bureaux et locaux professionnels.",
+        "Il accompagne les clients du concept à la réalisation, avec le souci du détail et de la qualité.",
       ],
     },
     {
