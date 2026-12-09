@@ -1,9 +1,7 @@
-import { PageHero } from "@/components/blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/icons";
 import { CONTACT, getContent, IMG } from "@/lib/content";
 import { Email } from "@/components/Email";
-import { Watermark } from "@/components/da";
 import { SocialLinks } from "@/components/Social";
 import { pick } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
@@ -27,6 +25,7 @@ const UI = {
     hours: "Horaires",
     follow: "Suivez-nous",
     form: "Formulaire",
+    write: "Nous écrire",
     formTitle: "Demande de devis ou d'information",
     required: ["Les champs marqués d'un ", " sont obligatoires."],
   },
@@ -48,6 +47,7 @@ const UI = {
     hours: "Opening hours",
     follow: "Follow us",
     form: "Form",
+    write: "Write to us",
     formTitle: "Quote or information request",
     required: ["Fields marked with ", " are required."],
   },
@@ -69,6 +69,7 @@ const UI = {
     hours: "Horario",
     follow: "Síganos",
     form: "Formulario",
+    write: "Escríbanos",
     formTitle: "Solicitud de presupuesto o de información",
     required: ["Los campos marcados con ", " son obligatorios."],
   },
@@ -85,54 +86,46 @@ export default async function ContactPage() {
   const { ADDRESS } = getContent(lang);
   return (
     <>
-      <PageHero
-        eyebrow={t.eyebrow}
-        title={t.heroTitle}
-        lead={t.heroLead}
-        crumbs={[t.eyebrow]}
-        image={IMG.accueil}
-        imagePos="50% 30%"
-      />
-      <section className="section section-white section-watermark">
-        <Watermark className="watermark watermark-br" />
-        <div className="container contact-grid">
-          <aside className="contact-info reveal">
-            <span className="eyebrow">{t.details}</span>
-            <h2>Maria GROUP</h2>
-            <p>{t.intro}</p>
-            <ul className="contact-items">
+      <section className="contact-glass">
+        <div className="contact-glass-bg" style={{ backgroundImage: `url('${IMG.equipeCostumes}')` }} aria-hidden="true" />
+        <div className="container contact-glass-grid">
+          <aside className="glass-panel contact-glass-info reveal">
+            <h1>{t.write}</h1>
+            <p className="contact-glass-lead">{t.heroLead}</p>
+            <ul className="contact-glass-items">
               <li>
-                <div className="icon-box"><Icon name="phone" /></div>
-                <div><strong>{t.mobile}</strong><a href={`tel:${CONTACT.mobileHref}`}>{CONTACT.mobile}</a></div>
+                <Icon name="pin" />
+                <span>
+                  <strong>{t.siege}</strong> · {ADDRESS.siege}
+                </span>
               </li>
               <li>
-                <div className="icon-box"><Icon name="phone" /></div>
-                <div><strong>{t.fixe}</strong><a href={`tel:${CONTACT.fixeHref}`}>{CONTACT.fixe}</a></div>
+                <Icon name="building" />
+                <span>
+                  <strong>{t.annexes}</strong> · {ADDRESS.annexes}
+                </span>
               </li>
               <li>
-                <div className="icon-box"><Icon name="mail" /></div>
-                <div><strong>{t.email}</strong><Email /></div>
+                <Icon name="phone" />
+                <span>
+                  <a href={`tel:${CONTACT.mobileHref}`}>{CONTACT.mobile}</a> · <a href={`tel:${CONTACT.fixeHref}`}>{CONTACT.fixe}</a>
+                </span>
               </li>
               <li>
-                <div className="icon-box"><Icon name="pin" /></div>
-                <div><strong>{t.siege}</strong>{ADDRESS.siege}</div>
+                <Icon name="mail" />
+                <Email />
               </li>
               <li>
-                <div className="icon-box"><Icon name="building" /></div>
-                <div><strong>{t.annexes}</strong>{ADDRESS.annexes}</div>
-              </li>
-              <li>
-                <div className="icon-box"><Icon name="clock" /></div>
-                <div><strong>{t.hours}</strong>{ADDRESS.hours}</div>
+                <Icon name="clock" />
+                <span>{ADDRESS.hours}</span>
               </li>
             </ul>
             <SocialLinks className="contact-social" label={t.follow} />
           </aside>
 
-          <div className="form-card reveal reveal-delay-1">
-            <span className="eyebrow">{t.form}</span>
+          <div className="glass-panel contact-glass-form reveal reveal-delay-1">
             <h2 className="form-title">{t.formTitle}</h2>
-            <p className="muted">
+            <p className="contact-glass-req">
               {t.required[0]}
               <span className="req">*</span>
               {t.required[1]}

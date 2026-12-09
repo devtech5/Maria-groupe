@@ -2611,3 +2611,42 @@ h1 { text-transform: uppercase; }
 .actu-card-link { aspect-ratio: 4 / 3.6; }
 .actu-card-title { font-size: clamp(1.35rem, 2.1vw, 1.9rem); }
 @media (max-width: 760px) { .actu-cards > .actu-card { flex-basis: 100%; max-width: none; } .actu-card-link { aspect-ratio: 4 / 4.6; } }
+
+/* ==========================================================================
+   Contact : photo d'équipe plein écran et panneaux en verre dépoli
+   ========================================================================== */
+.contact-glass { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--header-h) + clamp(24px, 4vw, 48px)) clamp(48px, 6vw, 80px); overflow: hidden; background: var(--night); color: #fff; }
+.contact-glass-bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: 50% 30%; }
+.contact-glass::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 24, 40, .8) 0%, rgba(11, 24, 40, .72) 50%, rgba(11, 24, 40, .86) 100%); }
+.contact-glass-grid { width: 100%; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); align-items: center; }
+.glass-panel { border: 1px solid rgba(255, 255, 255, .22); border-radius: 22px; background: rgba(255, 255, 255, .08); backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%); box-shadow: 0 30px 70px rgba(0, 0, 0, .3); padding: clamp(26px, 3.4vw, 46px); }
+.contact-glass-info { text-align: center; }
+.contact-glass-info h1 { margin: 0 0 12px; color: #fff; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.05; }
+.contact-glass-info h1::after { content: ""; display: block; width: 64px; height: 3px; margin: 16px auto 0; border-radius: 2px; background: var(--gold-grad); }
+.contact-glass-lead { margin: 0 auto 22px; max-width: 44ch; color: rgba(255, 255, 255, .85); line-height: 1.6; }
+.contact-glass-items { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 14px; justify-items: center; max-width: 460px; font-family: var(--font-head); font-weight: 600; font-size: .95rem; }
+.contact-glass-items li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; text-align: left; }
+.contact-glass .field textarea { min-height: 120px; }
+.contact-glass-items svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; color: #E3C98F; }
+.contact-glass-items strong { color: #E3C98F; font-weight: 700; }
+.contact-glass-items a, .contact-glass-items .email-text { color: #fff; }
+.contact-glass-items a:hover { color: #E3C98F; }
+.contact-glass .contact-social { justify-content: center; margin-top: 24px; }
+.contact-glass-form .form-title { margin: 0 0 6px; color: #fff; font-size: clamp(1.3rem, 2vw, 1.7rem); }
+.contact-glass-req { margin: 0 0 20px; color: rgba(255, 255, 255, .7); font-size: .88rem; }
+.contact-glass .req { color: #E3C98F; }
+.contact-glass .field label { color: rgba(255, 255, 255, .9); }
+.contact-glass .field input, .contact-glass .field select, .contact-glass .field textarea { background: rgba(11, 24, 40, .35); border: 1px solid rgba(255, 255, 255, .3); color: #fff; }
+.contact-glass .field input::placeholder, .contact-glass .field textarea::placeholder { color: rgba(255, 255, 255, .55); }
+.contact-glass .field select option { color: var(--text); background: #fff; }
+.contact-glass .field input:focus, .contact-glass .field select:focus, .contact-glass .field textarea:focus { border-color: #E3C98F; background: rgba(11, 24, 40, .5); box-shadow: 0 0 0 3px rgba(227, 201, 143, .25); }
+.contact-glass .field.has-error input, .contact-glass .field.has-error select, .contact-glass .field.has-error textarea { border-color: #ff8a7a; }
+.contact-glass .field .error-msg { color: #ffb4a8; }
+.contact-glass .field label.form-consent { color: rgba(255, 255, 255, .82); }
+.contact-glass .btn-primary { background: var(--gold-grad); color: var(--night); border-color: transparent; }
+.contact-glass .form-status.is-success { background: rgba(30, 107, 58, .85); color: #fff; }
+.contact-glass .form-status.is-error { background: rgba(155, 44, 32, .85); color: #fff; }
+@media (max-width: 960px) {
+  .contact-glass-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-glass { align-items: flex-start; }
+}
