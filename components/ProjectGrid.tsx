@@ -67,7 +67,7 @@ export function ProjectGrid({ projets, filterable = false, label }: { projets: P
           ))}
         </div>
       )}
-      <div className="projects">
+      <div className={filterable ? "projects" : "projects is-preview"}>
         {/* Toutes les cartes restent dans la page (animations d'apparition) ; le filtre les masque. */}
         {projets.map((p) => (
           <ProjectCard key={p.id} projet={p} hidden={!shown(p)} />

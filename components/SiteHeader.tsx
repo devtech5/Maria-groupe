@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
 import { useLang } from "@/components/LangProvider";
 import { getContent } from "@/lib/content";
-import { LANGS, LANG_LABEL, localize, pick, splitLang } from "@/lib/i18n";
+import { pick, splitLang } from "@/lib/i18n";
 
 const UI = {
-  fr: { skip: "Aller au contenu", home: "Maria GROUP — accueil", nav: "Navigation principale", open: "Ouvrir le menu", close: "Fermer le menu", langs: "Choisir la langue" },
-  en: { skip: "Skip to content", home: "Maria GROUP — home", nav: "Main navigation", open: "Open the menu", close: "Close the menu", langs: "Choose a language" },
-  es: { skip: "Ir al contenido", home: "Maria GROUP — inicio", nav: "Navegación principal", open: "Abrir el menú", close: "Cerrar el menú", langs: "Elegir el idioma" },
+  fr: { skip: "Aller au contenu", home: "Maria GROUP — accueil", nav: "Navigation principale", open: "Ouvrir le menu", close: "Fermer le menu" },
+  en: { skip: "Skip to content", home: "Maria GROUP — home", nav: "Main navigation", open: "Open the menu", close: "Close the menu" },
+  es: { skip: "Ir al contenido", home: "Maria GROUP — inicio", nav: "Navegación principal", open: "Abrir el menú", close: "Cerrar el menú" },
 };
 
 const subId = (label: string) => `sub-${label.toLowerCase().replace(/\s+/g, "-")}`;
@@ -139,24 +139,6 @@ export function SiteHeader() {
                   </li>
                 )
               )}
-              <li className="nav-lang">
-                {/* Changement de langue : rechargement complet, tout le contenu change. */}
-                <span className="lang-switch" role="group" aria-label={t.langs}>
-                  {LANGS.map((l) => (
-                    <a
-                      key={l}
-                      href={localize(pathname, l)}
-                      hrefLang={l}
-                      lang={l}
-                      title={LANG_LABEL[l]}
-                      aria-current={l === lang ? "true" : undefined}
-                      className={l === lang ? "is-current" : undefined}
-                    >
-                      {l.toUpperCase()}
-                    </a>
-                  ))}
-                </span>
-              </li>
               <li className="nav-cta">
                 <Link className="btn btn-gold btn-sheen" href="/contact" aria-current={current("/contact")}>
                   Contact
