@@ -141,7 +141,7 @@ export default async function HomePage() {
 
       <section className="section section-white" id="a-propos">
         <Watermark />
-        <div className="container split">
+        <div className="container split split-about">
           <div className="reveal">
             <span className="eyebrow">{t.aboutEyebrow}</span>
             <h2>

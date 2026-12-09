@@ -144,7 +144,7 @@ export default async function GroupePage() {
 
       <section className="section section-white">
         <Watermark />
-        <div className="container split">
+        <div className="container split split-about">
           <div className="reveal">
             <span className="eyebrow">{t.histEyebrow}</span>
             <h2>

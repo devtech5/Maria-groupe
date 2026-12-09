@@ -4,6 +4,7 @@ import { Icon } from "@/components/icons";
 import { CONTACT, getContent, IMG } from "@/lib/content";
 import { Email } from "@/components/Email";
 import { Watermark } from "@/components/da";
+import { SocialLinks } from "@/components/Social";
 import { pick, quote } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 
@@ -24,6 +25,7 @@ const UI = {
     siege: "Siège",
     annexes: "Bureaux annexes",
     hours: "Horaires",
+    follow: "Suivez-nous",
     form: "Formulaire",
     formTitle: "Demande de devis ou d'information",
     required: ["Les champs marqués d'un ", " sont obligatoires."],
@@ -44,6 +46,7 @@ const UI = {
     siege: "Head office",
     annexes: "Branch offices",
     hours: "Opening hours",
+    follow: "Follow us",
     form: "Form",
     formTitle: "Quote or information request",
     required: ["Fields marked with ", " are required."],
@@ -64,6 +67,7 @@ const UI = {
     siege: "Sede",
     annexes: "Oficinas anexas",
     hours: "Horario",
+    follow: "Síganos",
     form: "Formulario",
     formTitle: "Solicitud de presupuesto o de información",
     required: ["Los campos marcados con ", " son obligatorios."],
@@ -122,6 +126,7 @@ export default async function ContactPage() {
                 <div><strong>{t.hours}</strong>{ADDRESS.hours}</div>
               </li>
             </ul>
+            <SocialLinks className="contact-social" label={t.follow} />
             <p className="contact-slogan">{quote(SLOGAN, lang)}</p>
           </aside>
 
