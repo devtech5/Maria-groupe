@@ -29,8 +29,8 @@ export default function MotPresidentePage() {
         <MotPresidenteContent
           nom={m.nom}
           titre={m.titre}
-          photo={m.photo}
-          photoPos={m.photoPos}
+          photo={IMG.direction}
+          photoPos="50% 30%"
           bioPhoto={m.bioPhoto}
           bioPhotoPos={m.bioPhotoPos}
           salutation={m.salutation}
