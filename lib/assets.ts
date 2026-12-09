@@ -17,6 +17,7 @@ export const IMG = {
   equipeAerienne: "/assets/img/site/equipe-aerienne.jpg",
   presidenteBureau: "/assets/img/site/presidente-bureau.jpg",
   equipeOrganisation: "/assets/img/site/equipe-organisation.jpg",
+  collaboratriceBureau: "/assets/img/site/collaboratrice-bureau.jpg",
   cadreKouable: "/assets/img/site/cadre-kouable.jpg",
   cadreAdje: "/assets/img/site/cadre-adje.jpg",
   cadreKoye: "/assets/img/site/cadre-koye.jpg",

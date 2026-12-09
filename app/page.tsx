@@ -41,7 +41,7 @@ const UI = {
       "Trois pôles, une seule ambition : faire grandir Maria GROUP et bâtir une entreprise crédible, bien organisée, performante et durable.",
     discover: "Découvrir le groupe",
     altTeam: "L'équipe de Maria GROUP en polos aux couleurs du groupe",
-    altDesk: "L'accueil de Maria GROUP",
+    altDesk: "Une collaboratrice de Maria GROUP à son bureau",
     altMeeting: "Réunion de travail de l'équipe",
     since: "Depuis 2017",
     sinceText: "Mienssa Services, devenu Maria GROUP",
@@ -72,7 +72,7 @@ const UI = {
       "Three divisions, one ambition: to grow Maria GROUP and build a credible, well-organised, high-performing and lasting company.",
     discover: "Discover the group",
     altTeam: "The Maria GROUP team in polo shirts in the group's colours",
-    altDesk: "Maria GROUP reception",
+    altDesk: "A Maria GROUP staff member at her desk",
     altMeeting: "Team working meeting",
     since: "Since 2017",
     sinceText: "Mienssa Services, now Maria GROUP",
@@ -103,7 +103,7 @@ const UI = {
       "Tres polos, una sola ambición: hacer crecer Maria GROUP y construir una empresa creíble, bien organizada, eficiente y duradera.",
     discover: "Descubrir el grupo",
     altTeam: "El equipo de Maria GROUP con polos de los colores del grupo",
-    altDesk: "La recepción de Maria GROUP",
+    altDesk: "Una colaboradora de Maria GROUP en su escritorio",
     altMeeting: "Reunión de trabajo del equipo",
     since: "Desde 2017",
     sinceText: "Mienssa Services, hoy Maria GROUP",
@@ -160,7 +160,7 @@ export default async function HomePage() {
           <div className="about-da about-xl reveal reveal-delay-1">
             <GoldFrame src={IMG.equipePolos} alt={t.altTeam} pos="50% 40%" className="about-main" />
             <GoldFrame src={IMG.reunion} alt={t.altMeeting} pos="55% 40%" className="about-side" />
-            <GoldFrame src={IMG.accueil} alt={t.altDesk} pos="50% 30%" className="about-small" />
+            <GoldFrame src={IMG.collaboratriceBureau} alt={t.altDesk} pos="50% 30%" className="about-small" />
             <div className="about-tag">
               <strong>{t.since}</strong>
               <span>{t.sinceText}</span>
