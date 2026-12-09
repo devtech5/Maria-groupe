@@ -2159,7 +2159,11 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .mot-plate { margin: -56px 36px 0; padding: 18px 26px; }
 .mot-plate strong { font-size: 1.25rem; }
 @media (min-width: 1500px) { .mot .container.mot-grid { max-width: 1320px; } }
-@media (max-width: 960px) { .mot-portrait { max-width: 520px; } }
+@media (max-width: 960px) {
+  .mot-grid { grid-template-columns: minmax(0, 1fr); }
+  .mot-portrait { max-width: 520px; }
+  .mot-plate { margin: -46px 16px 0; padding: 14px 18px; }
+}
 
 /* Mot de la Présidente : effet rideau (le contenu glisse sur la couverture) + zoom au défilement */
 .mp-hero { position: sticky; top: 0; z-index: 0; }
@@ -2183,3 +2187,9 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
   .main-nav .nav-lang { margin: 18px 0 0; border: 0; justify-content: center; }
   .main-nav .lang-switch a { padding: 10px 16px; font-size: .9rem; }
 }
+
+/* Titres de section en majuscules, pour un rendu homogène sur tout le site */
+h2 { text-transform: uppercase; letter-spacing: .01em; line-height: 1.15; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); overflow-wrap: break-word; }
+@media (max-width: 400px) { h2 { font-size: 1.45rem; } }
+.org-cta h2 { max-width: 14ch; letter-spacing: 0; }
