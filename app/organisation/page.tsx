@@ -1,5 +1,5 @@
 import Link from "@/components/LocalLink";
-import { PageHero, SectionHead } from "@/components/blocks";
+import { SectionHead } from "@/components/blocks";
 import { Watermark } from "@/components/da";
 import { Icon } from "@/components/icons";
 import { OrgChart, OrgTeam } from "@/components/Organisation";
@@ -85,15 +85,26 @@ export default async function OrganisationPage() {
   const presidente = DIRECTION[0];
   return (
     <>
-      <PageHero
-        className="org-hero"
-        eyebrow={t.title}
-        title={t.heroTitle}
-        lead={t.heroLead}
-        crumbs={t.crumbs}
-      />
+      <section className="mp-hero org-cover">
+        <div className="mp-hero-bg" style={{ backgroundImage: `url('${IMG.equipeOrganisation}')` }} aria-hidden="true" />
+        <div className="mp-hero-shade" aria-hidden="true" />
+        <div className="container">
+          <span className="eyebrow">{t.title}</span>
+          <h1>
+            <span>
+              {t.heroTitle.split("\n").map((line, i) => (
+                <span key={i}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
+            </span>
+          </h1>
+          <p className="org-cover-lead">{t.heroLead}</p>
+        </div>
+      </section>
 
-      <section className="section section-sand" id="equipe-direction">
+      <section className="section section-sand mp-section" id="equipe-direction">
         <div className="container">
           <SectionHead eyebrow={t.teamEyebrow} title={t.teamTitle} />
           <OrgTeam membres={DIRECTION} />

@@ -2476,3 +2476,11 @@ h1 { text-transform: uppercase; }
 .org-cta-gold p { max-width: 28ch; }
 .org-cta-gold .org-cta-arrow { width: clamp(84px, 8vw, 130px); z-index: -1; opacity: .45; }
 @media (max-width: 760px) { .org-cta-gold .org-cta-arrow { display: none; } }
+
+/* Organisation : couverture photo plein écran (même effet que la page Mot de la Présidente) */
+.org-cover .mp-hero-bg { background-position: 50% 38%; }
+.org-cover .eyebrow { display: flex; width: fit-content; color: #E3C98F; margin-bottom: 16px; }
+.org-cover-lead { margin: 18px 0 0 calc(8px + clamp(14px, 1.6vw, 22px)); max-width: 58ch; color: rgba(255, 255, 255, .88); font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.6; text-shadow: 0 2px 14px rgba(0, 0, 0, .4); }
+@media (max-width: 760px) { .org-cover-lead { margin-left: 0; } }
+.org-cover .mp-hero-bg::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 24, 40, .6) 0%, rgba(11, 24, 40, .25) 45%, rgba(11, 24, 40, 0) 70%); }
+.org-cover .eyebrow { text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
