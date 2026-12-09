@@ -18,6 +18,8 @@ export const IMG = {
   cadreAdje: "/assets/img/site/cadre-adje.jpg",
   cadreKoye: "/assets/img/site/cadre-koye.jpg",
   cadreBeugre: "/assets/img/site/cadre-beugre.jpg",
+  cadreKadio: "/assets/img/site/cadre-kadio.jpg",
+  cadreAcho: "/assets/img/site/cadre-acho.jpg",
   presidentePortrait: "/assets/img/site/presidente-portrait.jpg",
   presidenteBio: "/assets/img/site/presidente-bio.jpg",
   equipeCostumes: "/assets/img/site/equipe-costumes.jpg",

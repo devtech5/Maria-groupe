@@ -202,6 +202,8 @@ export const content: LocalContent = {
       poste: "Responsable Informatique et Communication",
       departement: "Informatique et Communication",
       initiales: "MK",
+      photo: IMG.cadreKadio,
+      photoPos: "50% 22%",
       bio: [
         "Michael KADIO est Responsable Informatique et Communication de Maria GROUP depuis novembre 2026.",
         "Il pilote les outils numériques du groupe, son site internet et ses supports de communication, et veille à la cohérence de son identité visuelle auprès des clients et des partenaires.",
@@ -257,13 +259,14 @@ export const content: LocalContent = {
       ],
     },
     {
-      nom: "",
+      nom: "Richard ACHO",
       poste: "Commercial",
       departement: "Développement commercial",
-      initiales: "",
-      icon: "handshake",
+      initiales: "RA",
+      photo: IMG.cadreAcho,
+      photoPos: "50% 25%",
       bio: [
-        "Le commercial prospecte de nouveaux clients, présente l'offre des pôles et accompagne chaque projet jusqu'à la signature.",
+        "Commercial de Maria GROUP, Richard ACHO prospecte de nouveaux clients, présente l'offre des pôles et accompagne chaque projet jusqu'à la signature.",
         "Il développe des relations durables avec les clients, les partenaires et les investisseurs.",
       ],
     },
@@ -295,6 +298,8 @@ export const content: LocalContent = {
       poste: "Responsable Informatique et Communication",
       departement: "Informatique et Communication",
       initiales: "MK",
+      photo: IMG.cadreKadio,
+      photoPos: "50% 22%",
       bio: [
         "Michael KADIO est Responsable Informatique et Communication de Maria GROUP depuis novembre 2026.",
         "Il pilote les outils numériques du groupe, son site internet et ses supports de communication, et veille à la cohérence de son identité visuelle auprès des clients et des partenaires.",

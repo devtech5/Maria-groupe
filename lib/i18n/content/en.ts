@@ -177,6 +177,8 @@ export const content: LocalContent = {
       poste: "Head of IT and Communications",
       departement: "IT and Communications",
       initiales: "MK",
+      photo: IMG.cadreKadio,
+      photoPos: "50% 22%",
       bio: [
         "Michael KADIO has been Head of IT and Communications at Maria GROUP since November 2026.",
         "He runs the group's digital tools, its website and its communication materials, and keeps its visual identity consistent for clients and partners.",
@@ -232,14 +234,15 @@ export const content: LocalContent = {
       ],
     },
     {
-      nom: "",
+      nom: "Richard ACHO",
       poste: "Sales representative",
       departement: "Business development",
-      initiales: "",
-      icon: "handshake",
+      initiales: "RA",
+      photo: IMG.cadreAcho,
+      photoPos: "50% 25%",
       bio: [
-        "The sales representative prospects new clients, presents the divisions' offer and supports each project through to signature.",
-        "They build lasting relationships with clients, partners and investors.",
+        "As Maria GROUP's sales representative, Richard ACHO prospects new clients, presents the divisions' offer and supports each project through to signature.",
+        "He builds lasting relationships with clients, partners and investors.",
       ],
     },
     {
@@ -270,6 +273,8 @@ export const content: LocalContent = {
       poste: "Head of IT and Communications",
       departement: "IT and Communications",
       initiales: "MK",
+      photo: IMG.cadreKadio,
+      photoPos: "50% 22%",
       bio: [
         "Michael KADIO has been Head of IT and Communications at Maria GROUP since November 2026.",
         "He runs the group's digital tools, its website and its communication materials, and keeps its visual identity consistent for clients and partners.",
