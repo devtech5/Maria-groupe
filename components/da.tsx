@@ -270,7 +270,6 @@ export function MotPresidente({ full = false }: { full?: boolean }) {
             <span className="gold-text-dark">{full ? "de la Présidente" : "Maria GROUP"}</span>
           </h2>
           <span className="mot-quote-mark" aria-hidden="true">“</span>
-          <p className="mot-salut">{m.salutation}</p>
           <p>{m.intro}</p>
           {full ? (
             <>

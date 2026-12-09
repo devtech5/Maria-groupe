@@ -33,7 +33,6 @@ export default function MotPresidentePage() {
           photoPos="50% 30%"
           bioPhoto={m.bioPhoto}
           bioPhotoPos={m.bioPhotoPos}
-          salutation={m.salutation}
           intro={m.intro}
           axesIntro={m.axesIntro}
           axes={m.axes}

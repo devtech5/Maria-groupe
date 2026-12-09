@@ -10,7 +10,6 @@ type Props = {
   photoPos: string;
   bioPhoto: string;
   bioPhotoPos: string;
-  salutation: string;
   intro: string;
   axesIntro: string;
   axes: string[];
@@ -44,7 +43,6 @@ export function MotPresidenteContent(m: Props) {
     <>
       <div className="container mp-grid">
         <div className="mp-text">
-          <p className="mp-salut">{m.salutation}</p>
           <p>{m.intro}</p>
           <p>{m.axesIntro}</p>
           <ul className="mp-axes">
