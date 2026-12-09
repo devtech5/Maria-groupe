@@ -1,6 +1,13 @@
-import { ProtectedEmail } from "@/components/ProtectedEmail";
+/**
+ * Adresse e-mail de contact, écrite « hello{at}maria-groupe.com » :
+ * lisible par un visiteur, mais sans « @ » ni lien « mailto: » que les robots collecteurs repèrent.
+ */
+export const EMAIL_AFFICHAGE = "hello{at}maria-groupe.com";
 
-/** Adresse e-mail de contact, révélée au clic (voir ProtectedEmail). */
 export function Email({ className }: { className?: string }) {
-  return <ProtectedEmail className={className} />;
+  return (
+    <span className={`email-text${className ? ` ${className}` : ""}`} translate="no">
+      {EMAIL_AFFICHAGE}
+    </span>
+  );
 }

@@ -88,8 +88,6 @@ function makeLimiter(max: number, windowMs: number) {
 
 /** Formulaire : 5 envois par adresse IP toutes les 10 minutes. */
 export const rateLimited = makeLimiter(5, 10 * 60 * 1000);
-/** Affichage de l'adresse e-mail : 10 demandes par adresse IP toutes les 10 minutes. */
-export const emailRateLimited = makeLimiter(10, 10 * 60 * 1000);
 
 /**
  * Adresse du visiteur : dernière valeur de X-Forwarded-For, ajoutée par le proxy Traefik.
