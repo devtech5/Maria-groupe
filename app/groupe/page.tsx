@@ -31,7 +31,7 @@ export async function generateMetadata() {
 const UI = {
   fr: {
     heroEyebrow: "Le groupe",
-    heroTitle: "Qui sommes-nous ?",
+    heroTitle: "Qui sommes-nous ?",
     heroLead: "Une structure sérieuse, crédible et durable, au service du développement de la Côte d'Ivoire.",
     crumbs: ["Le groupe", "Qui sommes-nous"],
     histEyebrow: "Notre histoire",

@@ -76,7 +76,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#162E49" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#162E49" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // Rendu à chaque requête : nécessaire au nonce de la Content-Security-Policy (voir proxy.ts).

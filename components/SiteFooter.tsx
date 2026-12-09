@@ -16,7 +16,6 @@ const UI = {
     links: { mot: "Le mot de la Présidente", about: "Qui sommes-nous", org: "Organisation", news: "Actualités", projects: "Projets", achievements: "Réalisations" },
     siege: "Siège",
     annexes: "Bureaux annexes",
-    contact: "Nous contacter",
     follow: "Suivez-nous",
     rights: "Tous droits réservés",
     legal: "Mentions légales",
@@ -31,7 +30,6 @@ const UI = {
     links: { mot: "A word from the Chairwoman", about: "About us", org: "Organisation", news: "News", projects: "Projects", achievements: "Achievements" },
     siege: "Head office",
     annexes: "Branch offices",
-    contact: "Contact us",
     follow: "Follow us",
     rights: "All rights reserved",
     legal: "Legal notice",
@@ -46,7 +44,6 @@ const UI = {
     links: { mot: "Palabras de la Presidenta", about: "Quiénes somos", org: "Organización", news: "Noticias", projects: "Proyectos", achievements: "Realizaciones" },
     siege: "Sede",
     annexes: "Oficinas anexas",
-    contact: "Contáctenos",
     follow: "Síganos",
     rights: "Todos los derechos reservados",
     legal: "Aviso legal",
@@ -85,9 +82,6 @@ export async function SiteFooter() {
             <img src="/assets/img/logo.png" alt="Maria GROUP" width={451} height={478} loading="lazy" />
           </Link>
           <p className="fv2-slogan">{quote(c.SLOGAN, lang)}</p>
-          <Link href="/contact" className="btn btn-gold btn-sheen">
-            {t.contact} <Icon name="arrow" />
-          </Link>
         </div>
 
         <nav className="fv2-cols" aria-label={t.sitemap}>

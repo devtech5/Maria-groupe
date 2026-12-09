@@ -54,7 +54,7 @@ const CONCEPTION: Record<Lang, PoleContent> = {
       { icon: "globe", title: "Relations internationales", text: "Relier investisseurs internationaux et pays d'Afrique.", bullets: ["Présentation aux investisseurs", "Mises en relation", "Relations durables"] },
     ],
     quote: "Un projet crédible, c'est des objectifs précis, un budget cohérent et une rentabilité clairement établie.",
-    ctaTitle: "Vous portez un projet ou souhaitez investir ?",
+    ctaTitle: "Vous portez un projet ou souhaitez investir ?",
     ctaText: "Porteurs de projets, investisseurs ou bailleurs : parlons de vos objectifs.",
   },
   en: {

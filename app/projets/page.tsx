@@ -12,7 +12,7 @@ const UI = {
     heroTitle: "Nos projets",
     lead: "Découvrez les chantiers et programmes actuellement menés ou préparés par nos pôles.",
     filter: "Filtrer les projets",
-    ctaTitle: "Un projet à nous confier ?",
+    ctaTitle: "Un projet à nous confier ?",
     ctaText: "Présentez-nous votre besoin : nous revenons vers vous avec une proposition adaptée.",
   },
   en: {
