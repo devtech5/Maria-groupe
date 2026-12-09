@@ -19,6 +19,10 @@ function Portrait({ m, className = "" }: { m: Membre; className?: string }) {
       {m.photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={m.photo} alt={`${m.nom}, ${m.poste}`} style={{ objectPosition: m.photoPos }} loading="lazy" />
+      ) : m.icon ? (
+        <span className="org-icon" aria-hidden="true">
+          <Icon name={m.icon} />
+        </span>
       ) : (
         <span className="org-initiales" aria-hidden="true">
           {m.initiales}
@@ -85,13 +89,13 @@ export function OrgTeam({ membres }: { membres: Membre[] }) {
     <>
       <ul className="org-team">
         {membres.map((p, i) => (
-          <li key={p.nom} className={`org-card reveal reveal-delay-${(i % 4) + 1}`}>
+          <li key={p.nom || p.poste} className={`org-card${p.nom ? "" : " is-role"} reveal reveal-delay-${(i % 4) + 1}`}>
             <button type="button" className="org-card-btn" onClick={() => setOpen(i)} aria-haspopup="dialog">
               <span className="org-flip">
                 <span className="org-face org-front">
                   <Portrait m={p} />
                   <span className="org-overlay">
-                    <strong>{p.nom}</strong>
+                    <strong>{p.nom || p.poste}</strong>
                     <span className="org-overlay-more">
                       {t.bio} <Icon name="arrow" />
                     </span>
@@ -128,8 +132,8 @@ export function OrgTeam({ membres }: { membres: Membre[] }) {
             <Portrait m={m} className="org-dialog-photo" />
             <div className="org-dialog-text">
               <span className="eyebrow">{m.departement}</span>
-              <h2 id="org-dialog-title">{m.nom}</h2>
-              <p className="org-poste">{m.poste}</p>
+              <h2 id="org-dialog-title">{m.nom || m.poste}</h2>
+              {m.nom && <p className="org-poste">{m.poste}</p>}
               <span className="gold-rule" />
               {m.bio.map((t) => (
                 <p key={t}>{t}</p>

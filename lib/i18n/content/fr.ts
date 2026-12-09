@@ -208,6 +208,95 @@ export const content: LocalContent = {
       ],
     },
   ],
+  CADRES: [
+    {
+      nom: "",
+      poste: "Assistant(e) de direction",
+      departement: "Direction générale",
+      initiales: "",
+      icon: "clipboard",
+      bio: [
+        "Interlocuteur privilégié de la direction, l'assistant(e) organise l'agenda, prépare les réunions et assure le suivi des dossiers administratifs.",
+        "Il ou elle veille à la bonne circulation de l'information entre la direction, les pôles et les partenaires.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Comptable",
+      departement: "Finances et comptabilité",
+      initiales: "",
+      icon: "coins",
+      bio: [
+        "Le ou la comptable tient la comptabilité du groupe, suit la trésorerie et prépare les états financiers.",
+        "Ce poste garantit la rigueur et la transparence de la gestion, conditions de la confiance des partenaires et des investisseurs.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Réceptionniste",
+      departement: "Accueil",
+      initiales: "",
+      icon: "phone",
+      bio: [
+        "Premier contact des visiteurs et des clients, le ou la réceptionniste accueille, oriente et répond au téléphone.",
+        "Il ou elle gère le courrier et contribue à l'image professionnelle de Maria GROUP au quotidien.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Chef de projet",
+      departement: "Projets",
+      initiales: "",
+      icon: "target",
+      bio: [
+        "Le chef de projet pilote les projets de bout en bout : planification, coordination des équipes, suivi des coûts et des délais.",
+        "Il assure le lien entre les clients, les partenaires techniques et la direction jusqu'à la livraison.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Commercial",
+      departement: "Développement commercial",
+      initiales: "",
+      icon: "handshake",
+      bio: [
+        "Le commercial prospecte de nouveaux clients, présente l'offre des pôles et accompagne chaque projet jusqu'à la signature.",
+        "Il développe des relations durables avec les clients, les partenaires et les investisseurs.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Architecte d'intérieur",
+      departement: "Pôle BTP & Immobilier",
+      initiales: "",
+      icon: "ruler",
+      bio: [
+        "L'architecte d'intérieur conçoit l'aménagement et la décoration des espaces : logements, bureaux et locaux professionnels.",
+        "Il ou elle accompagne les clients du concept à la réalisation, avec le souci du détail et de la qualité.",
+      ],
+    },
+    {
+      nom: "",
+      poste: "Technicien BTP",
+      departement: "Pôle BTP & Immobilier",
+      initiales: "",
+      icon: "crane",
+      bio: [
+        "Le technicien BTP suit les chantiers sur le terrain : contrôle des travaux, respect des plans, de la sécurité et des délais.",
+        "Il veille à la qualité des ouvrages à chaque étape de la construction.",
+      ],
+    },
+    {
+      nom: "Michael KADIO",
+      poste: "Responsable Informatique et Communication",
+      departement: "Informatique et Communication",
+      initiales: "MK",
+      bio: [
+        "Michael KADIO est Responsable Informatique et Communication de Maria GROUP depuis novembre 2026.",
+        "Il pilote les outils numériques du groupe, son site internet et ses supports de communication, et veille à la cohérence de son identité visuelle auprès des clients et des partenaires.",
+      ],
+    },
+  ],
   SERVICES_DIRECTION: ["Informatique et Communication"],
   EQUIPE: [
     {

@@ -78,6 +78,8 @@ export type Membre = {
   initiales: string;
   photo?: string;
   photoPos?: string;
+  /** Pictogramme affiché à la place de la photo ou des initiales (poste sans nom publié). */
+  icon?: IconName;
   bio: string[];
 };
 
@@ -129,6 +131,8 @@ export type LocalContent = {
   DEMARCHE: [IconName, string, string][];
   ACTUALITES: Actualite[];
   DIRECTION: Membre[];
+  /** Cadres présentés sur la page Organisation. */
+  CADRES: Membre[];
   SERVICES_DIRECTION: string[];
   EQUIPE: { src: string; alt: string; pos?: string }[];
   DEFAULT_PROJETS: Projet[];
