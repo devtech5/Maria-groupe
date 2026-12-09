@@ -1,22 +1,49 @@
 /* Blocs de mise en page réutilisés par les pages. */
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import type { CSSProperties, ReactNode } from "react";
 import { Icon, Pattern, type IconName } from "@/components/icons";
 import { GoldArcs } from "@/components/da";
-import { SLOGAN } from "@/lib/content";
+import { getContent } from "@/lib/content";
+import { pick, quote } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
+import { bgStyle } from "@/lib/style";
+
+const UI = {
+  fr: {
+    home: "Accueil",
+    ctaTitle: "Un projet ? Parlons-en.",
+    ctaText:
+      "Construction, immobilier, mines ou recherche de financement : présentez-nous votre projet, nous revenons vers vous rapidement.",
+    contact: "Nous contacter",
+    emblem: "Emblème Maria GROUP",
+  },
+  en: {
+    home: "Home",
+    ctaTitle: "A project in mind? Let's talk.",
+    ctaText: "Construction, real estate, mining or financing: tell us about your project and we will get back to you quickly.",
+    contact: "Contact us",
+    emblem: "Maria GROUP emblem",
+  },
+  es: {
+    home: "Inicio",
+    ctaTitle: "¿Tiene un proyecto? Hablemos.",
+    ctaText:
+      "Construcción, inmobiliaria, minería o búsqueda de financiación: preséntenos su proyecto y le responderemos rápidamente.",
+    contact: "Contactarnos",
+    emblem: "Emblema de Maria GROUP",
+  },
+};
 
 function delay(n: number) {
   return n ? ` reveal-delay-${n}` : "";
 }
 
 /** Style d'une photo de fond facultative (URL déjà validée côté serveur). */
-export function bgStyle(variable: "--card-img" | "--hero-img", url: string | null | undefined): CSSProperties | undefined {
-  return url ? ({ [variable]: `url('${url}')` } as CSSProperties) : undefined;
-}
+export { bgStyle };
 
 type Crumb = string | { href: string; label: string };
 
-export function PageHero({
+export async function PageHero({
   eyebrow,
   title,
   lead,
@@ -33,6 +60,7 @@ export function PageHero({
   imagePos?: string;
   className?: string;
 }) {
+  const t = pick(UI, await getLang());
   const last = crumbs[crumbs.length - 1];
   return (
     <section className={`hero page-hero${image ? " has-photo" : ""}${className ? ` ${className}` : ""}`}>
@@ -50,7 +78,7 @@ export function PageHero({
       <div className="container">
         <div className="hero-content">
           <ol className="breadcrumb">
-            <li><Link href="/">Accueil</Link></li>
+            <li><Link href="/">{t.home}</Link></li>
             {crumbs.slice(0, -1).map((c) =>
               typeof c === "string" ? (
                 <li key={c}>{c}</li>
@@ -69,24 +97,20 @@ export function PageHero({
   );
 }
 
-export function Cta({
-  title = "Un projet ? Parlons-en.",
-  text = "Construction, immobilier, mines ou recherche de financement : présentez-nous votre projet, nous revenons vers vous rapidement.",
-}: {
-  title?: string;
-  text?: string;
-}) {
+export async function Cta({ title, text }: { title?: string; text?: string }) {
+  const lang = await getLang();
+  const t = pick(UI, lang);
   return (
     <section className="cta-band cta-da">
       <GoldArcs id="cta-arcs" className="gold-arcs gold-arcs-top" />
       <div className="container">
         <div className="reveal">
-          <h2>{title}</h2>
-          <p>{text}</p>
-          <p className="cta-slogan">« {SLOGAN} »</p>
+          <h2>{title ?? t.ctaTitle}</h2>
+          <p>{text ?? t.ctaText}</p>
+          <p className="cta-slogan">{quote(getContent(lang).SLOGAN, lang)}</p>
         </div>
         <Link className="btn btn-gold btn-sheen reveal reveal-delay-1" href="/contact">
-          Nous contacter <Icon name="arrow" />
+          {t.contact} <Icon name="arrow" />
         </Link>
       </div>
     </section>
@@ -190,14 +214,15 @@ export function SectionHeadRow({
   );
 }
 
-export function AboutFrame({ badge, children }: { badge: ReactNode; children?: ReactNode }) {
+export async function AboutFrame({ badge, children }: { badge: ReactNode; children?: ReactNode }) {
+  const t = pick(UI, await getLang());
   return (
     <div className="about-visual reveal reveal-delay-1">
       {children ?? (
         <div className="frame">
           <Pattern className="pattern" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/img/logo-mark-white.png" alt="Emblème Maria GROUP" width={297} height={302} loading="lazy" />
+          <img src="/assets/img/logo-mark-white.png" alt={t.emblem} width={297} height={302} loading="lazy" />
         </div>
       )}
       <div className="frame-border" />

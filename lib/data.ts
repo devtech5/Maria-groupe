@@ -4,14 +4,8 @@
  * Les résultats sont gardés en mémoire 60 secondes pour limiter les requêtes.
  */
 import type { Filiale } from "@/components/icons";
-import {
-  DEFAULT_CHIFFRES,
-  DEFAULT_PROJETS,
-  DEFAULT_REALISATIONS,
-  type ChiffreCle,
-  type Projet,
-  type ProjetType,
-} from "@/lib/content";
+import { getContent, type ChiffreCle, type Projet, type ProjetType } from "@/lib/content";
+import { DEFAULT_LANG, type Lang } from "@/lib/i18n";
 import { ensureSchema, getPool } from "@/lib/db";
 import { photo } from "@/lib/photos";
 
@@ -70,8 +64,8 @@ function toProjet(row: ProjetRow): Projet {
   };
 }
 
-export async function getProjets(type: ProjetType): Promise<Projet[]> {
-  return cached(`projets:${type}`, async () => {
+export async function getProjets(type: ProjetType, lang: Lang = DEFAULT_LANG): Promise<Projet[]> {
+  return cached(`projets:${type}:${lang}`, async () => {
     const rows = await query<ProjetRow>(
       `SELECT id, type, filiale, categorie, statut, titre, description, lieu, annee, image_url
          FROM projets
@@ -81,12 +75,15 @@ export async function getProjets(type: ProjetType): Promise<Projet[]> {
     );
     if (rows && rows.length) return rows.map(toProjet);
     // Contenu par défaut : photos facultatives projet-N.jpg / realisation-N.jpg
-    const defaults = type === "projet" ? DEFAULT_PROJETS : DEFAULT_REALISATIONS;
+    const c = getContent(lang);
+    const defaults = type === "projet" ? c.DEFAULT_PROJETS : c.DEFAULT_REALISATIONS;
     return defaults.map((p, i) => ({ ...p, imageUrl: photo(`${type}-${i + 1}.jpg`) }));
   });
 }
 
-export async function getChiffresCles(): Promise<ChiffreCle[]> {
+export async function getChiffresCles(lang: Lang = DEFAULT_LANG): Promise<ChiffreCle[]> {
+  // Les libellés enregistrés en base sont en français : en anglais et en espagnol, les chiffres traduits par défaut.
+  if (lang !== DEFAULT_LANG) return getContent(lang).DEFAULT_CHIFFRES;
   return cached("chiffres", async () => {
     const rows = await query<ChiffreCle>(
       // Le capital et le RCCM restent sur la page « Qui sommes-nous ? », jamais sur l'accueil.
@@ -94,7 +91,7 @@ export async function getChiffresCles(): Promise<ChiffreCle[]> {
         WHERE publie AND libelle !~* '(capital|rccm|registre)'
         ORDER BY ordre, id LIMIT 4`
     );
-    return rows && rows.length ? rows : DEFAULT_CHIFFRES;
+    return rows && rows.length ? rows : getContent(DEFAULT_LANG).DEFAULT_CHIFFRES;
   });
 }
 

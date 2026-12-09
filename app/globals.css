@@ -2069,7 +2069,7 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 @media (min-width: 961px) {
   .main-nav > ul > li > a, .main-nav .sub-toggle { white-space: nowrap; }
 }
-@media (min-width: 961px) and (max-width: 1280px) {
+@media (min-width: 961px) and (max-width: 1540px) {
   .main-nav > ul > li > a, .main-nav .sub-toggle { font-size: .8rem; letter-spacing: .05em; padding-inline: 9px; }
   .main-nav .nav-cta { margin-left: 6px; }
   .main-nav .nav-cta a { padding: 12px 20px; }
@@ -2081,8 +2081,11 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
   .main-nav > ul > li > a, .main-nav .sub-toggle { font-size: .74rem; letter-spacing: .03em; padding-inline: 7px; }
   .brand-text { display: none; }
 }
+@media (min-width: 1061px) and (max-width: 1160px) {
+  .brand-text { display: none; }
+}
 .main-nav .sub-toggle svg { flex-shrink: 0; }
-@media (min-width: 1281px) {
+@media (min-width: 1541px) {
   .main-nav > ul > li > a, .main-nav .sub-toggle { padding-inline: 12px; }
   .main-nav .nav-cta { margin-left: 8px; }
 }
@@ -2166,3 +2169,17 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .mp-section ~ * { position: relative; z-index: 1; }
 .mp-photo img { transform-origin: 50% 30%; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .mp-hero { position: relative; } }
+
+/* ==========================================================================
+   Sélecteur de langue (FR · EN · ES)
+   ========================================================================== */
+.main-nav .nav-lang { display: flex; align-items: center; margin-left: 6px; }
+.lang-switch { display: inline-flex; align-items: center; padding: 3px; border: 1px solid rgba(227, 201, 143, .45); border-radius: 999px; }
+.main-nav .lang-switch a { padding: 5px 8px; border-radius: 999px; font-family: var(--font-head); font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: rgba(255, 255, 255, .8); line-height: 1; text-transform: uppercase; }
+.main-nav .lang-switch a::after { display: none; }
+.main-nav .lang-switch a:hover { color: #E3C98F; }
+.main-nav .lang-switch a.is-current { background: var(--gold-grad); color: var(--night); }
+@media (max-width: 960px) {
+  .main-nav .nav-lang { margin: 18px 0 0; border: 0; justify-content: center; }
+  .main-nav .lang-switch a { padding: 10px 16px; font-size: .9rem; }
+}

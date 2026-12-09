@@ -1,10 +1,33 @@
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { CheckList, Cta, PageHero, SectionHead, SectionHeadRow, Services, type ServiceDef } from "@/components/blocks";
 import { GoldFrame, PocketCard, Watermark } from "@/components/da";
 import { Icon, type Filiale } from "@/components/icons";
 import { ProjectGrid } from "@/components/ProjectGrid";
-import { POLES, type PoleKey } from "@/lib/content";
+import { getContent, type PoleKey } from "@/lib/content";
 import { getProjets } from "@/lib/data";
+import { pick, quote, type Lang } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
+
+const UI = {
+  fr: {
+    crumb: "Nos pôles", pole: "Pôle", present: "Présenter un projet", tag: "Un pôle Maria GROUP",
+    servEyebrow: "Nos domaines d'intervention", servTitle: "Ce que nous faisons pour vous",
+    projEyebrow: "Projets", projTitle: (n: string) => `Projets du ${n}`, projAll: "Voir tous les projets",
+    otherEyebrow: "Nos autres pôles", otherTitle: "Trois pôles, une seule ambition",
+  },
+  en: {
+    crumb: "Our divisions", pole: "Division", present: "Submit a project", tag: "A Maria GROUP division",
+    servEyebrow: "Our areas of expertise", servTitle: "What we do for you",
+    projEyebrow: "Projects", projTitle: (n: string) => `${n} projects`, projAll: "See all projects",
+    otherEyebrow: "Our other divisions", otherTitle: "Three divisions, one ambition",
+  },
+  es: {
+    crumb: "Nuestros polos", pole: "Polo", present: "Presentar un proyecto", tag: "Un polo de Maria GROUP",
+    servEyebrow: "Nuestros ámbitos de intervención", servTitle: "Lo que hacemos por usted",
+    projEyebrow: "Proyectos", projTitle: (n: string) => `Proyectos del ${n}`, projAll: "Ver todos los proyectos",
+    otherEyebrow: "Nuestros otros polos", otherTitle: "Tres polos, una sola ambición",
+  },
+};
 
 export type PoleContent = {
   key: PoleKey;
@@ -27,9 +50,13 @@ export type PoleContent = {
 };
 
 /** Gabarit commun des pages des trois pôles. */
-export async function PolePage({ c }: { c: PoleContent }) {
+export async function PolePage({ byLang }: { byLang: Record<Lang, PoleContent> }) {
+  const lang = await getLang();
+  const c = byLang[lang];
+  const t = pick(UI, lang);
+  const { POLES } = getContent(lang);
   const pole = POLES.find((p) => p.key === c.key)!;
-  const projets = c.dbKey ? (await getProjets("projet")).filter((p) => p.filiale === c.dbKey) : [];
+  const projets = c.dbKey ? (await getProjets("projet", lang)).filter((p) => p.filiale === c.dbKey) : [];
   const autres = POLES.filter((p) => p.key !== c.key);
 
   return (
@@ -40,20 +67,20 @@ export async function PolePage({ c }: { c: PoleContent }) {
         lead={c.lead}
         image={c.heroImage}
         imagePos={c.heroPos}
-        crumbs={["Nos pôles", pole.name]}
+        crumbs={[t.crumb, pole.name]}
       />
 
       <section className="section section-ivory">
         <Watermark />
         <div className="container split">
           <div className="reveal">
-            <span className="eyebrow">Pôle {pole.num}</span>
+            <span className="eyebrow">{t.pole} {pole.num}</span>
             <h2>{c.introTitle}</h2>
             <p className="lead">{c.intro}</p>
             <p className="muted">{c.intro2}</p>
             <CheckList items={c.checks} />
             <Link className="btn btn-primary btn-sheen" href="/contact">
-              Présenter un projet <Icon name="arrow" />
+              {t.present} <Icon name="arrow" />
             </Link>
           </div>
           <div className="about-da reveal reveal-delay-1">
@@ -61,7 +88,7 @@ export async function PolePage({ c }: { c: PoleContent }) {
             {c.photos[1] && <GoldFrame src={c.photos[1][0]} alt={c.photos[1][1]} pos={c.photos[1][2]} className="about-small" />}
             <div className="about-tag">
               <strong>{pole.num}</strong>
-              <span>Un pôle Maria GROUP</span>
+              <span>{t.tag}</span>
             </div>
           </div>
         </div>
@@ -69,7 +96,7 @@ export async function PolePage({ c }: { c: PoleContent }) {
 
       <section className="section section-soft">
         <div className="container">
-          <SectionHead eyebrow="Nos domaines d'intervention" title="Ce que nous faisons pour vous" />
+          <SectionHead eyebrow={t.servEyebrow} title={t.servTitle} />
           <Services items={c.services} />
         </div>
       </section>
@@ -77,7 +104,7 @@ export async function PolePage({ c }: { c: PoleContent }) {
       {c.quote && (
         <section className="quote-band">
           <div className="container reveal">
-            <p>« {c.quote} »</p>
+            <p>{quote(c.quote, lang)}</p>
           </div>
         </section>
       )}
@@ -85,7 +112,7 @@ export async function PolePage({ c }: { c: PoleContent }) {
       {projets.length > 0 && (
         <section className="section">
           <div className="container">
-            <SectionHeadRow eyebrow="Projets" title={`Projets du ${pole.name}`} href="/projets" label="Voir tous les projets" />
+            <SectionHeadRow eyebrow={t.projEyebrow} title={t.projTitle(pole.name)} href="/projets" label={t.projAll} />
             <ProjectGrid projets={projets.slice(0, 6)} />
           </div>
         </section>
@@ -93,7 +120,7 @@ export async function PolePage({ c }: { c: PoleContent }) {
 
       <section className="section section-night">
         <div className="container">
-          <SectionHead eyebrow="Nos autres pôles" title="Trois pôles, une seule ambition" />
+          <SectionHead eyebrow={t.otherEyebrow} title={t.otherTitle} />
           <div className="pocket-grid cols-2">
             {autres.map((p, i) => (
               <PocketCard key={p.key} pole={p} d={i} />

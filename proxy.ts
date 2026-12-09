@@ -5,6 +5,16 @@ import { NextResponse, type NextRequest } from "next/server";
  * Le nonce (aléatoire à chaque requête) autorise uniquement les scripts générés par Next.js.
  */
 export function proxy(request: NextRequest) {
+  // Langue : /en/… et /es/… sont servis par les mêmes pages, avec l'en-tête x-lang.
+  const { pathname, search } = request.nextUrl;
+  if (pathname === "/fr" || pathname.startsWith("/fr/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(3) || "/";
+    return NextResponse.redirect(url, 308);
+  }
+  const langMatch = pathname.match(/^\/(en|es)(?=\/|$)(.*)$/);
+  const lang = langMatch ? langMatch[1] : "fr";
+
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
 
@@ -24,9 +34,14 @@ export function proxy(request: NextRequest) {
 
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("x-lang", lang);
+  requestHeaders.set("x-path", langMatch ? langMatch[2] || "/" : pathname);
   requestHeaders.set("Content-Security-Policy", csp);
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  const response = langMatch
+    ? NextResponse.rewrite(new URL(`${langMatch[2] || "/"}${search}`, request.url), { request: { headers: requestHeaders } })
+    : NextResponse.next({ request: { headers: requestHeaders } });
+  response.headers.set("Content-Language", lang);
   response.headers.set("Content-Security-Policy", csp);
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-Frame-Options", "SAMEORIGIN");
@@ -43,12 +58,9 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     {
-      // Toutes les routes sauf les fichiers statiques de Next.js et les ressources du dossier public/assets.
+      // Toutes les routes sauf les fichiers statiques de Next.js et les ressources du dossier public/assets
+      // (préchargements compris : ils doivent aussi recevoir la langue).
       source: "/((?!_next/static|_next/image|assets/|favicon.ico).*)",
-      missing: [
-        { type: "header", key: "next-router-prefetch" },
-        { type: "header", key: "purpose", value: "prefetch" },
-      ],
     },
   ],
 };

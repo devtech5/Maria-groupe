@@ -2,6 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
+import { useLang } from "@/components/LangProvider";
+import { pick, quote } from "@/lib/i18n";
+
+const UI = {
+  fr: { more: "Lire la suite", less: "Réduire", bio: "Lire la biographie", close: "Fermer", bioTitle: "Biographie" },
+  en: { more: "Read more", less: "Show less", bio: "Read the biography", close: "Close", bioTitle: "Biography" },
+  es: { more: "Leer más", less: "Mostrar menos", bio: "Leer la biografía", close: "Cerrar", bioTitle: "Biografía" },
+};
 
 type Props = {
   nom: string;
@@ -23,6 +31,8 @@ type Props = {
  * texte à gauche avec « Lire la suite », portrait à droite avec « Lire la biographie ».
  */
 export function MotPresidenteContent(m: Props) {
+  const lang = useLang();
+  const t = pick(UI, lang);
   const [open, setOpen] = useState(false);
   const [bio, setBio] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -55,7 +65,7 @@ export function MotPresidenteContent(m: Props) {
             {m.suite.map((t) => (
               <p key={t}>{t}</p>
             ))}
-            <blockquote className="mp-citation">« {m.citation} »</blockquote>
+            <blockquote className="mp-citation">{quote(m.citation, lang)}</blockquote>
             <div className="mp-signature">
               <span className="gold-rule" />
               <strong>{m.nom}</strong>
@@ -64,7 +74,7 @@ export function MotPresidenteContent(m: Props) {
           </div>
 
           <button type="button" className="btn btn-gold mp-btn" aria-expanded={open} aria-controls="mp-suite" onClick={() => setOpen((v) => !v)}>
-            {open ? "Réduire" : "Lire la suite"} <Icon name={open ? "up" : "arrow"} />
+            {open ? t.less : t.more} <Icon name={open ? "up" : "arrow"} />
           </button>
         </div>
 
@@ -78,7 +88,7 @@ export function MotPresidenteContent(m: Props) {
             <span>{m.titre}</span>
           </figcaption>
           <button type="button" className="btn btn-primary mp-btn" onClick={() => setBio(true)} aria-haspopup="dialog">
-            Lire la biographie <Icon name="arrow" />
+            {t.bio} <Icon name="arrow" />
           </button>
         </figure>
       </div>
@@ -86,7 +96,7 @@ export function MotPresidenteContent(m: Props) {
       <dialog ref={dialog} className="org-dialog" aria-labelledby="mp-bio-title" onClose={() => setBio(false)} onClick={(e) => e.target === e.currentTarget && setBio(false)}>
         {bio && (
           <div className="org-dialog-inner">
-            <button type="button" className="org-dialog-close" onClick={() => setBio(false)} aria-label="Fermer">
+            <button type="button" className="org-dialog-close" onClick={() => setBio(false)} aria-label={t.close}>
               <Icon name="close" />
             </button>
             <div className="org-photo org-dialog-photo">
@@ -94,7 +104,7 @@ export function MotPresidenteContent(m: Props) {
               <img src={m.bioPhoto} alt={`${m.nom}, ${m.titre}`} style={{ objectPosition: m.bioPhotoPos }} />
             </div>
             <div className="org-dialog-text">
-              <span className="eyebrow">Biographie</span>
+              <span className="eyebrow">{t.bioTitle}</span>
               <h2 id="mp-bio-title">{m.nom}</h2>
               <p className="org-poste">{m.titre}</p>
               <span className="gold-rule" />
