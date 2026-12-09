@@ -72,7 +72,7 @@ export async function PolePage({ byLang }: { byLang: Record<Lang, PoleContent> }
 
       <section className="section section-ivory">
         <Watermark />
-        <div className="container split">
+        <div className="container split split-about">
           <div className="reveal">
             <span className="eyebrow">{t.pole} {pole.num}</span>
             <h2>{c.introTitle}</h2>

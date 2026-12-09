@@ -144,7 +144,6 @@ export async function HeroDA() {
       <div className="container hero-da-inner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="hero-da-logo" src="/assets/img/logo-white.png" alt="Maria GROUP" width={150} height={159} />
-        <p className="hero-da-poles">{c.POLES.map((p) => p.name).join(" · ")}</p>
         <h1>
           {t.heroTitle}
           <span className="gold-text">{t.heroGold}</span>

@@ -20,6 +20,19 @@ export const CONTACT = {
   site: "www.maria-groupe.com",
 };
 
+export type SocialKey = "linkedin" | "x" | "facebook" | "instagram";
+
+/**
+ * Réseaux sociaux du groupe (pied de page et page Contact).
+ * Renseigner l'adresse complète de chaque page ; une icône sans adresse n'est pas affichée.
+ */
+export const SOCIAL: { key: SocialKey; label: string; href: string }[] = [
+  { key: "linkedin", label: "LinkedIn", href: "" },
+  { key: "x", label: "X", href: "" },
+  { key: "facebook", label: "Facebook", href: "" },
+  { key: "instagram", label: "Instagram", href: "" },
+];
+
 export const LEGAL = {
   denomination: "Maria GROUP SARL",
   forme: "SARL",
