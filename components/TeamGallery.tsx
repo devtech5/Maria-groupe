@@ -2,10 +2,21 @@
 
 import { useRef } from "react";
 import { Icon } from "@/components/icons";
-import { EQUIPE } from "@/lib/content";
+import { useLang } from "@/components/LangProvider";
+import { getContent } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+
+const UI = {
+  fr: { photos: "Photos de l'équipe Maria GROUP", prev: "Photo précédente", next: "Photo suivante" },
+  en: { photos: "Photos of the Maria GROUP team", prev: "Previous photo", next: "Next photo" },
+  es: { photos: "Fotos del equipo de Maria GROUP", prev: "Foto anterior", next: "Foto siguiente" },
+};
 
 /** Galerie horizontale des photos de l'équipe (défilement natif, boutons et flèches du clavier). */
 export function TeamGallery() {
+  const lang = useLang();
+  const t = pick(UI, lang);
+  const { EQUIPE } = getContent(lang);
   const track = useRef<HTMLDivElement>(null);
 
   const go = (dir: 1 | -1) => {
@@ -22,7 +33,7 @@ export function TeamGallery() {
         className="team-track"
         ref={track}
         tabIndex={0}
-        aria-label="Photos de l'équipe Maria GROUP"
+        aria-label={t.photos}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") {
             e.preventDefault();
@@ -42,10 +53,10 @@ export function TeamGallery() {
         ))}
       </div>
       <div className="team-nav">
-        <button type="button" onClick={() => go(-1)} aria-label="Photo précédente">
+        <button type="button" onClick={() => go(-1)} aria-label={t.prev}>
           <Icon name="arrow" />
         </button>
-        <button type="button" onClick={() => go(1)} aria-label="Photo suivante">
+        <button type="button" onClick={() => go(1)} aria-label={t.next}>
           <Icon name="arrow" />
         </button>
       </div>

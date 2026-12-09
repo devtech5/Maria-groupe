@@ -2,10 +2,19 @@
 
 import { useState } from "react";
 import { Illustration, type Filiale } from "@/components/icons";
-import { FILIALE_LABEL, type Projet } from "@/lib/content";
-import { bgStyle } from "@/components/blocks";
+import { useLang } from "@/components/LangProvider";
+import { getContent, type Projet } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+
+const UI = {
+  fr: { all: "Tous", empty: "Aucun élément pour le moment." },
+  en: { all: "All", empty: "Nothing to show yet." },
+  es: { all: "Todos", empty: "Aún no hay elementos." },
+};
+import { bgStyle } from "@/lib/style";
 
 export function ProjectCard({ projet, hidden = false }: { projet: Projet; hidden?: boolean }) {
+  const { FILIALE_LABEL } = getContent(useLang());
   const isProjet = projet.type === "projet";
   const meta = [projet.lieu, projet.annee].filter(Boolean).join(" · ");
   return (
@@ -27,14 +36,17 @@ export function ProjectCard({ projet, hidden = false }: { projet: Projet; hidden
 
 type Filter = "all" | Filiale;
 
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: "all", label: "Tous" },
-  { value: "btp", label: "Pôle BTP & Immobilier" },
-  { value: "gold", label: "Pôle minier" },
-];
 
 /** Grille de projets, avec filtre par filiale si `filterable`. */
 export function ProjectGrid({ projets, filterable = false, label }: { projets: Projet[]; filterable?: boolean; label?: string }) {
+  const lang = useLang();
+  const t = pick(UI, lang);
+  const { FILIALE_LABEL } = getContent(lang);
+  const FILTERS: { value: Filter; label: string }[] = [
+    { value: "all", label: t.all },
+    { value: "btp", label: FILIALE_LABEL.btp },
+    { value: "gold", label: FILIALE_LABEL.gold },
+  ];
   const [filter, setFilter] = useState<Filter>("all");
   const shown = (p: Projet) => filter === "all" || p.filiale === filter;
 
@@ -61,7 +73,7 @@ export function ProjectGrid({ projets, filterable = false, label }: { projets: P
           <ProjectCard key={p.id} projet={p} hidden={!shown(p)} />
         ))}
       </div>
-      {!projets.some(shown) && <p className="muted empty-state">Aucun élément pour le moment.</p>}
+      {!projets.some(shown) && <p className="muted empty-state">{t.empty}</p>}
     </>
   );
 }

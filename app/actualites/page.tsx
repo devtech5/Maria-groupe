@@ -1,22 +1,56 @@
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { Cta, PageHero } from "@/components/blocks";
 import { Icon } from "@/components/icons";
-import { ACTUALITES, IMG } from "@/lib/content";
+import { getContent, IMG } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
 
-export const metadata = {
-  title: "Actualités",
-  description: "Actualités de Maria GROUP : vie du groupe, chantiers, projets et partenariats.",
+const UI = {
+  fr: {
+    title: "Actualités",
+    description: "Actualités de Maria GROUP : vie du groupe, chantiers, projets et partenariats.",
+    heroTitle: "Nos actualités",
+    lead: "Vie du groupe, chantiers, projets et partenariats : suivez l'actualité de Maria GROUP.",
+    empty: "Les premières actualités arrivent bientôt.",
+    press: "Journalistes, partenaires : une information à nous demander ?",
+    write: "Écrivez-nous",
+  },
+  en: {
+    title: "News",
+    description: "Maria GROUP news: life of the group, sites, projects and partnerships.",
+    heroTitle: "Our news",
+    lead: "Life of the group, sites, projects and partnerships: follow Maria GROUP's news.",
+    empty: "Our first news items are coming soon.",
+    press: "Journalists, partners: would you like some information?",
+    write: "Write to us",
+  },
+  es: {
+    title: "Actualidad",
+    description: "Actualidad de Maria GROUP: vida del grupo, obras, proyectos y alianzas.",
+    heroTitle: "Nuestra actualidad",
+    lead: "Vida del grupo, obras, proyectos y alianzas: siga la actualidad de Maria GROUP.",
+    empty: "Las primeras noticias llegarán pronto.",
+    press: "Periodistas, socios: ¿necesitan alguna información?",
+    write: "Escríbanos",
+  },
 };
 
-export default function ActualitesPage() {
-  const [une, ...autres] = ACTUALITES;
+export async function generateMetadata() {
+  const { title, description } = pick(UI, await getLang());
+  return { title, description };
+}
+
+export default async function ActualitesPage() {
+  const lang = await getLang();
+  const t = pick(UI, lang);
+  const [une, ...autres] = getContent(lang).ACTUALITES;
   return (
     <>
       <PageHero
-        eyebrow="Actualités"
-        title="Nos actualités"
-        lead="Vie du groupe, chantiers, projets et partenariats : suivez l'actualité de Maria GROUP."
-        crumbs={["Actualités"]}
+        eyebrow={t.title}
+        title={t.heroTitle}
+        lead={t.lead}
+        crumbs={[t.title]}
         image={IMG.equipeAerienne}
         imagePos="50% 50%"
       />
@@ -56,13 +90,13 @@ export default function ActualitesPage() {
               )}
             </>
           ) : (
-            <p className="muted empty-state">Les premières actualités arrivent bientôt.</p>
+            <p className="muted empty-state">{t.empty}</p>
           )}
 
           <p className="actu-contact reveal">
-            Journalistes, partenaires : une information à nous demander ?{" "}
+            {t.press}{" "}
             <Link href="/contact">
-              Écrivez-nous <Icon name="arrow" />
+              {t.write} <Icon name="arrow" />
             </Link>
           </p>
         </div>

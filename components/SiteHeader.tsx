@@ -1,15 +1,27 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { NAV } from "@/lib/content";
+import { useLang } from "@/components/LangProvider";
+import { getContent } from "@/lib/content";
+import { LANGS, LANG_LABEL, localize, pick, splitLang } from "@/lib/i18n";
+
+const UI = {
+  fr: { skip: "Aller au contenu", home: "Maria GROUP — accueil", nav: "Navigation principale", open: "Ouvrir le menu", close: "Fermer le menu", langs: "Choisir la langue" },
+  en: { skip: "Skip to content", home: "Maria GROUP — home", nav: "Main navigation", open: "Open the menu", close: "Close the menu", langs: "Choose a language" },
+  es: { skip: "Ir al contenido", home: "Maria GROUP — inicio", nav: "Navegación principal", open: "Abrir el menú", close: "Cerrar el menú", langs: "Elegir el idioma" },
+};
 
 const subId = (label: string) => `sub-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  const lang = useLang();
+  const t = pick(UI, lang);
+  const { NAV } = getContent(lang);
+  // Chemin sans le préfixe de langue (/en/groupe → /groupe) pour repérer la page active.
+  const { path: pathname } = splitLang(usePathname());
   const [navOpen, setNavOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -65,7 +77,7 @@ export function SiteHeader() {
   return (
     <>
       <a className="skip-link" href="#contenu">
-        Aller au contenu
+        {t.skip}
       </a>
 
       <header
@@ -73,7 +85,7 @@ export function SiteHeader() {
         className={`site-header${scrolled ? " is-scrolled" : ""}`}
       >
         <div className="container">
-          <Link className="brand" href="/" aria-label="Maria GROUP — accueil">
+          <Link className="brand" href="/" aria-label={t.home}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/img/logo-mark-white.png" alt="" width={52} height={53} />
             <span className="brand-text">
@@ -82,7 +94,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav className="main-nav" id="main-nav" aria-label="Navigation principale">
+          <nav className="main-nav" id="main-nav" aria-label={t.nav}>
             <ul>
               {NAV.map((item) =>
                 "children" in item ? (
@@ -127,6 +139,24 @@ export function SiteHeader() {
                   </li>
                 )
               )}
+              <li className="nav-lang">
+                {/* Changement de langue : rechargement complet, tout le contenu change. */}
+                <span className="lang-switch" role="group" aria-label={t.langs}>
+                  {LANGS.map((l) => (
+                    <a
+                      key={l}
+                      href={localize(pathname, l)}
+                      hrefLang={l}
+                      lang={l}
+                      title={LANG_LABEL[l]}
+                      aria-current={l === lang ? "true" : undefined}
+                      className={l === lang ? "is-current" : undefined}
+                    >
+                      {l.toUpperCase()}
+                    </a>
+                  ))}
+                </span>
+              </li>
               <li className="nav-cta">
                 <Link className="btn btn-gold btn-sheen" href="/contact" aria-current={current("/contact")}>
                   Contact
@@ -140,7 +170,7 @@ export function SiteHeader() {
             type="button"
             aria-controls="main-nav"
             aria-expanded={navOpen}
-            aria-label={navOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={navOpen ? t.close : t.open}
             onClick={() => setNavOpen(!navOpen)}
           >
             <span />

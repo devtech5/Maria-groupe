@@ -1,38 +1,109 @@
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { PageHero, SectionHead } from "@/components/blocks";
 import { Watermark } from "@/components/da";
 import { Icon } from "@/components/icons";
 import { OrgChart, OrgTeam } from "@/components/Organisation";
-import { DIRECTION, IMG, MOT_PRESIDENTE, POLES, SERVICES_DIRECTION } from "@/lib/content";
+import { getContent, IMG } from "@/lib/content";
+import { pick } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
 
-export const metadata = {
-  title: "Organisation",
-  description:
-    "L'équipe de direction de Maria GROUP, la Direction générale et l'organisation du groupe autour de ses trois pôles d'activité.",
+const UI = {
+  fr: {
+    title: "Organisation",
+    description:
+      "L'équipe de direction de Maria GROUP, la Direction générale et l'organisation du groupe autour de ses trois pôles d'activité.",
+    heroTitle: "Ouvrir les horizons,\nbâtir ensemble",
+    heroLead:
+      "Une équipe engagée, déterminée à relever les défis d'un continent en pleine transformation, avec professionnalisme, rigueur et transparence.",
+    crumbs: ["Le groupe", "Organisation"],
+    teamEyebrow: "Équipe de direction",
+    teamTitle: "Celles et ceux qui conduisent le groupe",
+    quote: ["« Maria GROUP, c'est notre vision, notre engagement et ", "notre ambition commune.", " »"],
+    chartEyebrow: "Organigramme",
+    chartTitle: "Une organisation claire",
+    chartText: "La Direction générale donne l'orientation du groupe et coordonne ses trois pôles d'activité.",
+    q: "Une question ?",
+    qText: "Construction, immobilier, mines ou recherche de financement : parlons de votre projet.",
+    qBtn: "Nous contacter",
+    join: "Rejoindre Maria GROUP",
+    joinText: "Sérieux, respect, honnêteté et esprit d'équipe : envoyez-nous votre candidature.",
+    joinBtn: "Candidater",
+  },
+  en: {
+    title: "Organisation",
+    description:
+      "Maria GROUP's management team, the General Management and how the group is organised around its three business divisions.",
+    heroTitle: "Opening horizons,\nbuilding together",
+    heroLead:
+      "A committed team, determined to take on the challenges of a continent in full transformation, with professionalism, rigour and transparency.",
+    crumbs: ["The group", "Organisation"],
+    teamEyebrow: "Management team",
+    teamTitle: "The people who lead the group",
+    quote: ["“Maria GROUP is our vision, our commitment and ", "our shared ambition.", "”"],
+    chartEyebrow: "Organisation chart",
+    chartTitle: "A clear organisation",
+    chartText: "The General Management sets the group's direction and coordinates its three business divisions.",
+    q: "A question?",
+    qText: "Construction, real estate, mining or financing: let's talk about your project.",
+    qBtn: "Contact us",
+    join: "Join Maria GROUP",
+    joinText: "Seriousness, respect, honesty and team spirit: send us your application.",
+    joinBtn: "Apply",
+  },
+  es: {
+    title: "Organización",
+    description:
+      "El equipo directivo de Maria GROUP, la Dirección General y la organización del grupo en torno a sus tres polos de actividad.",
+    heroTitle: "Abrir horizontes,\nconstruir juntos",
+    heroLead:
+      "Un equipo comprometido, decidido a afrontar los retos de un continente en plena transformación, con profesionalidad, rigor y transparencia.",
+    crumbs: ["El grupo", "Organización"],
+    teamEyebrow: "Equipo directivo",
+    teamTitle: "Quienes dirigen el grupo",
+    quote: ["«Maria GROUP es nuestra visión, nuestro compromiso y ", "nuestra ambición común.", "»"],
+    chartEyebrow: "Organigrama",
+    chartTitle: "Una organización clara",
+    chartText: "La Dirección General orienta el grupo y coordina sus tres polos de actividad.",
+    q: "¿Una pregunta?",
+    qText: "Construcción, inmobiliaria, minería o búsqueda de financiación: hablemos de su proyecto.",
+    qBtn: "Contáctenos",
+    join: "Únase a Maria GROUP",
+    joinText: "Seriedad, respeto, honestidad y espíritu de equipo: envíenos su candidatura.",
+    joinBtn: "Postular",
+  },
 };
 
-export default function OrganisationPage() {
+export async function generateMetadata() {
+  const { title, description } = pick(UI, await getLang());
+  return { title, description };
+}
+
+export default async function OrganisationPage() {
+  const lang = await getLang();
+  const t = pick(UI, lang);
+  const { DIRECTION, MOT_PRESIDENTE, POLES, SERVICES_DIRECTION } = getContent(lang);
   const presidente = DIRECTION[0];
   return (
     <>
       <PageHero
         className="org-hero"
-        eyebrow="Organisation"
-        title={"Ouvrir les horizons,\nbâtir ensemble"}
-        lead="Une équipe engagée, déterminée à relever les défis d'un continent en pleine transformation, avec professionnalisme, rigueur et transparence."
-        crumbs={["Le groupe", "Organisation"]}
+        eyebrow={t.title}
+        title={t.heroTitle}
+        lead={t.heroLead}
+        crumbs={t.crumbs}
       />
 
       <section className="section section-sand" id="equipe-direction">
         <div className="container">
-          <SectionHead eyebrow="Équipe de direction" title="Celles et ceux qui conduisent le groupe" />
+          <SectionHead eyebrow={t.teamEyebrow} title={t.teamTitle} />
           <OrgTeam membres={DIRECTION} />
 
           <figure className="org-quote reveal">
             <blockquote>
               <p>
-                « Maria GROUP, c&apos;est notre vision, notre engagement et{" "}
-                <span className="gold-text-dark">notre ambition commune.</span> »
+                {t.quote[0]}
+                <span className="gold-text-dark">{t.quote[1]}</span>
+                {t.quote[2]}
               </p>
               <footer>
                 {presidente.photo && (
@@ -54,9 +125,9 @@ export default function OrganisationPage() {
         <Watermark className="watermark watermark-left" />
         <div className="container">
           <SectionHead
-            eyebrow="Organigramme"
-            title="Une organisation claire"
-            text="La Direction générale donne l'orientation du groupe et coordonne ses trois pôles d'activité."
+            eyebrow={t.chartEyebrow}
+            title={t.chartTitle}
+            text={t.chartText}
           />
           <OrgChart lead={presidente} services={SERVICES_DIRECTION} poles={POLES} />
         </div>
@@ -68,20 +139,20 @@ export default function OrganisationPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={IMG.equipeCostumes} alt="" loading="lazy" />
             <div>
-              <h2>Une question ?</h2>
-              <p>Construction, immobilier, mines ou recherche de financement : parlons de votre projet.</p>
+              <h2>{t.q}</h2>
+              <p>{t.qText}</p>
             </div>
             <span className="btn btn-gold">
-              Nous contacter <Icon name="arrow" />
+              {t.qBtn} <Icon name="arrow" />
             </span>
           </Link>
           <Link href="/contact" className="org-cta org-cta-gold">
             <div>
-              <h2>Rejoindre Maria GROUP</h2>
-              <p>Sérieux, respect, honnêteté et esprit d&apos;équipe : envoyez-nous votre candidature.</p>
+              <h2>{t.join}</h2>
+              <p>{t.joinText}</p>
             </div>
             <span className="btn">
-              Candidater <Icon name="arrow" />
+              {t.joinBtn} <Icon name="arrow" />
             </span>
             <svg className="org-cta-arrow" viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <path d="M44 8h68v68h-15V33.6L23.3 107.3 12.7 96.7 86.4 23H44z" />

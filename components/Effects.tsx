@@ -3,9 +3,14 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
+import { useLang } from "@/components/LangProvider";
+import { pick } from "@/lib/i18n";
+
+const TOP = { fr: "Retour en haut", en: "Back to top", es: "Volver arriba" };
 
 /* Animations d'apparition, compteurs animés et bouton « retour en haut ». */
 export function Effects() {
+  const topLabel = pick(TOP, useLang());
   const pathname = usePathname();
   const [showTop, setShowTop] = useState(false);
 
@@ -74,7 +79,7 @@ export function Effects() {
     <button
       className={`to-top${showTop ? " is-visible" : ""}`}
       type="button"
-      aria-label="Retour en haut"
+      aria-label={topLabel}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >
       <Icon name="up" />

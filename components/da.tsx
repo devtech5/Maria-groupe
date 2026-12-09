@@ -3,10 +3,92 @@
  * et le dossier de présentation) : photo composée sous dégradé bleu nuit,
  * filets et courbes or, cartes « poche » à angle coupé, filigrane de l'emblème.
  */
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/icons";
-import { DEMARCHE, HERO_VIDEO, IMG, MOT_PRESIDENTE, POLES, PRINCIPES, SIGNATURE, SLOGAN, VALEURS, type ChiffreCle, type Pole } from "@/lib/content";
+import { HERO_VIDEO, IMG, getContent, type ChiffreCle, type Pole } from "@/lib/content";
+import { pick, quote } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n/server";
+
+const UI = {
+  fr: {
+    heroTitle: "Investir dans des projets",
+    heroGold: " qui bâtissent l'avenir",
+    discover: "Découvrir nos pôles",
+    present: "Présenter un projet",
+    scrollLabel: "Descendre vers la suite de la page",
+    scroll: "Défiler",
+    stats: "Maria GROUP en chiffres",
+    more: "en savoir plus",
+    discoverPole: "Découvrir le pôle",
+    principles: "Nos principes",
+    intlEyebrow: "Dimension internationale",
+    intlTitle: "De la Côte d'Ivoire",
+    intlGold: "vers l'Afrique et le monde",
+    intlText:
+      "Maria GROUP relie investisseurs internationaux et pays d'Afrique : des projets crédibles, aux objectifs précis, au budget cohérent et à la rentabilité clairement établie.",
+    intlBtn: "Notre pôle conception de projet",
+    pdg: "Présidente Directrice Générale",
+    eyebrowFull: "Le mot de la Présidente",
+    eyebrowShort: "Mot de bienvenue",
+    titleFull: ["Message ", "de la Présidente"],
+    titleShort: ["Bienvenue chez ", "Maria GROUP"],
+    readFull: "Lire le message complet",
+  },
+  en: {
+    heroTitle: "Investing in projects",
+    heroGold: " that build the future",
+    discover: "Discover our divisions",
+    present: "Submit a project",
+    scrollLabel: "Scroll down to the rest of the page",
+    scroll: "Scroll",
+    stats: "Maria GROUP in figures",
+    more: "learn more",
+    discoverPole: "Discover the division",
+    principles: "Our principles",
+    intlEyebrow: "International reach",
+    intlTitle: "From Côte d'Ivoire",
+    intlGold: "to Africa and the world",
+    intlText:
+      "Maria GROUP connects international investors with African countries: credible projects with clear objectives, a consistent budget and clearly established profitability.",
+    intlBtn: "Our project design division",
+    pdg: "Chairwoman and Chief Executive Officer",
+    eyebrowFull: "A word from the Chairwoman",
+    eyebrowShort: "Welcome message",
+    titleFull: ["Message ", "from the Chairwoman"],
+    titleShort: ["Welcome to ", "Maria GROUP"],
+    readFull: "Read the full message",
+  },
+  es: {
+    heroTitle: "Invertir en proyectos",
+    heroGold: " que construyen el futuro",
+    discover: "Descubrir nuestros polos",
+    present: "Presentar un proyecto",
+    scrollLabel: "Bajar al resto de la página",
+    scroll: "Desplazar",
+    stats: "Maria GROUP en cifras",
+    more: "más información",
+    discoverPole: "Descubrir la división",
+    principles: "Nuestros principios",
+    intlEyebrow: "Dimensión internacional",
+    intlTitle: "De Costa de Marfil",
+    intlGold: "a África y al mundo",
+    intlText:
+      "Maria GROUP conecta a los inversores internacionales con los países de África: proyectos creíbles, con objetivos precisos, un presupuesto coherente y una rentabilidad claramente establecida.",
+    intlBtn: "Nuestra división de diseño de proyectos",
+    pdg: "Presidenta Directora General",
+    eyebrowFull: "Mensaje de la Presidenta",
+    eyebrowShort: "Mensaje de bienvenida",
+    titleFull: ["Mensaje ", "de la Presidenta"],
+    titleShort: ["Bienvenido a ", "Maria GROUP"],
+    readFull: "Leer el mensaje completo",
+  },
+};
+
+async function ui() {
+  const lang = await getLang();
+  return { lang, t: pick(UI, lang), c: getContent(lang) };
+}
 
 /** Courbes or animées (tracé puis reflet lumineux). */
 export function GoldArcs({ id, className = "gold-arcs" }: { id: string; className?: string }) {
@@ -35,7 +117,8 @@ export function Watermark({ className = "watermark" }: { className?: string }) {
 }
 
 /** Ouverture de l'accueil : photo composée (tours du Plateau, Tour F, site minier). */
-export function HeroDA() {
+export async function HeroDA() {
+  const { lang, t, c } = await ui();
   return (
     <section className="hero-da">
       <div className="hero-da-photos" aria-hidden="true">
@@ -61,33 +144,34 @@ export function HeroDA() {
       <div className="container hero-da-inner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="hero-da-logo" src="/assets/img/logo-white.png" alt="Maria GROUP" width={150} height={159} />
-        <p className="hero-da-poles">{POLES.map((p) => p.name).join(" · ")}</p>
+        <p className="hero-da-poles">{c.POLES.map((p) => p.name).join(" · ")}</p>
         <h1>
-          Investir dans des projets
-          <span className="gold-text"> qui bâtissent l&apos;avenir</span>
+          {t.heroTitle}
+          <span className="gold-text">{t.heroGold}</span>
         </h1>
-        <p className="hero-da-slogan">« {SLOGAN} »</p>
+        <p className="hero-da-slogan">{quote(c.SLOGAN, lang)}</p>
         <div className="hero-actions">
           <a className="btn btn-gold btn-sheen" href="#poles">
-            Découvrir nos pôles <Icon name="arrow" />
+            {t.discover} <Icon name="arrow" />
           </a>
           <Link className="btn btn-outline" href="/contact">
-            Présenter un projet
+            {t.present}
           </Link>
         </div>
       </div>
-      <a className="hero-da-scroll" href="#mot-bienvenue" aria-label="Descendre vers la suite de la page">
+      <a className="hero-da-scroll" href="#mot-bienvenue" aria-label={t.scrollLabel}>
         <span aria-hidden="true" />
-        Défiler
+        {t.scroll}
       </a>
     </section>
   );
 }
 
 /** Bandeau des chiffres clés (placé après la section « Qui sommes-nous » de l'accueil). */
-export function StatsBand({ chiffres }: { chiffres: ChiffreCle[] }) {
+export async function StatsBand({ chiffres }: { chiffres: ChiffreCle[] }) {
+  const { t } = await ui();
   return (
-    <section className="stats-band" aria-label="Maria GROUP en chiffres">
+    <section className="stats-band" aria-label={t.stats}>
       <div className="stats-band-bg" style={{ backgroundImage: `url('${IMG.toursPlateau}')` }} aria-hidden="true" />
       <GoldArcs id="stats-arcs" className="gold-arcs gold-arcs-top" />
       <div className="container">
@@ -108,10 +192,11 @@ export function StatsBand({ chiffres }: { chiffres: ChiffreCle[] }) {
 }
 
 /** Carte d'un pôle, au dessin de la poche de la chemise (angle coupé, liseré or). */
-export function PocketCard({ pole, d = 0 }: { pole: Pole; d?: number }) {
+export async function PocketCard({ pole, d = 0 }: { pole: Pole; d?: number }) {
+  const { t } = await ui();
   return (
     <article className="pocket" data-delay={d}>
-      <Link href={pole.href} className="pocket-inner" aria-label={`${pole.name} : en savoir plus`}>
+      <Link href={pole.href} className="pocket-inner" aria-label={`${pole.name} : ${t.more}`}>
         <div className="pocket-photo" style={{ "--img": `url('${pole.image}')`, "--pos": pole.imagePos ?? "50% 50%" } as CSSProperties} />
         <div className="pocket-body">
           <span className="pocket-num">{pole.num}</span>
@@ -126,7 +211,7 @@ export function PocketCard({ pole, d = 0 }: { pole: Pole; d?: number }) {
             ))}
           </ul>
           <span className="pocket-more">
-            Découvrir le pôle <Icon name="arrow" />
+            {t.discoverPole} <Icon name="arrow" />
           </span>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -136,10 +221,11 @@ export function PocketCard({ pole, d = 0 }: { pole: Pole; d?: number }) {
   );
 }
 
-export function PocketGrid() {
+export async function PocketGrid() {
+  const { c } = await ui();
   return (
     <div className="pocket-grid">
-      {POLES.map((p, i) => (
+      {c.POLES.map((p, i) => (
         <PocketCard key={p.key} pole={p} d={i} />
       ))}
     </div>
@@ -147,10 +233,12 @@ export function PocketGrid() {
 }
 
 /** Bandeau défilant des principes. */
-export function PrincipesMarquee() {
-  const row = [...PRINCIPES, SIGNATURE];
+export async function PrincipesMarquee() {
+  const { t, c } = await ui();
+  const SIGNATURE = c.SIGNATURE;
+  const row = [...c.PRINCIPES, SIGNATURE];
   return (
-    <div className="marquee" aria-label={`Nos principes : ${PRINCIPES.join(", ")}`}>
+    <div className="marquee" aria-label={`${t.principles} : ${c.PRINCIPES.join(", ")}`}>
       <div className="marquee-track" aria-hidden="true">
         {[0, 1].map((k) => (
           <div className="marquee-row" key={k}>
@@ -166,10 +254,11 @@ export function PrincipesMarquee() {
   );
 }
 
-export function DemarcheCards() {
+export async function DemarcheCards() {
+  const { c } = await ui();
   return (
     <div className="demarche">
-      {DEMARCHE.map(([icon, t, p], i) => (
+      {c.DEMARCHE.map(([icon, t, p], i) => (
         <article key={t} className="demarche-card">
           <div className="ring-icon">
             <Icon name={icon} />
@@ -182,10 +271,11 @@ export function DemarcheCards() {
   );
 }
 
-export function ValeursGrid() {
+export async function ValeursGrid() {
+  const { lang, c } = await ui();
   return (
     <ol className="valeurs">
-      {VALEURS.map(([t, p], i) => (
+      {c.VALEURS.map(([t, p], i) => (
         <li key={t} className="valeur">
           <span className="valeur-num">{String(i + 1).padStart(2, "0")}</span>
           <h3>{t}</h3>
@@ -193,7 +283,7 @@ export function ValeursGrid() {
         </li>
       ))}
       <li className="valeur valeur-sign">
-        <p>« {SIGNATURE} »</p>
+        <p>{quote(c.SIGNATURE, lang)}</p>
       </li>
     </ol>
   );
@@ -210,22 +300,20 @@ export function GoldFrame({ src, alt, pos, className = "" }: { src: string; alt:
 }
 
 /** Bande internationale : de la Côte d'Ivoire vers l'Afrique et le monde. */
-export function Horizons() {
+export async function Horizons() {
+  const { t } = await ui();
   return (
     <section className="horizons">
       <div className="horizons-bg" style={{ backgroundImage: `url('${IMG.equipeAerienne}')` }} aria-hidden="true" />
       <GoldArcs id="horizons-arcs" className="gold-arcs gold-arcs-top" />
       <div className="container horizons-inner reveal">
-        <span className="eyebrow">Dimension internationale</span>
+        <span className="eyebrow">{t.intlEyebrow}</span>
         <h2>
-          De la Côte d&apos;Ivoire <span className="gold-text">vers l&apos;Afrique et le monde</span>
+          {t.intlTitle} <span className="gold-text">{t.intlGold}</span>
         </h2>
-        <p>
-          Maria GROUP relie investisseurs internationaux et pays d&apos;Afrique : des projets crédibles, aux objectifs
-          précis, au budget cohérent et à la rentabilité clairement établie.
-        </p>
+        <p>{t.intlText}</p>
         <Link className="btn btn-gold btn-sheen" href="/conception">
-          Notre pôle conception de projet <Icon name="arrow" />
+          {t.intlBtn} <Icon name="arrow" />
         </Link>
       </div>
     </section>
@@ -233,8 +321,9 @@ export function Horizons() {
 }
 
 /** Mot de bienvenue de la Présidente : version courte (accueil) ou complète (page groupe). */
-export function MotPresidente({ full = false }: { full?: boolean }) {
-  const m = MOT_PRESIDENTE;
+export async function MotPresidente({ full = false }: { full?: boolean }) {
+  const { lang, t, c } = await ui();
+  const m = c.MOT_PRESIDENTE;
   return (
     <section className="section section-ivory mot" id={full ? "mot-presidente" : "mot-bienvenue"}>
       <Watermark className="watermark watermark-left" />
@@ -250,7 +339,7 @@ export function MotPresidente({ full = false }: { full?: boolean }) {
           </div>
           <figcaption className="mot-plate">
             <strong>{m.nom}</strong>
-            <span>Présidente Directrice Générale</span>
+            <span>{t.pdg}</span>
           </figcaption>
           {full && (
             <ul className="mot-engagements">
@@ -264,10 +353,10 @@ export function MotPresidente({ full = false }: { full?: boolean }) {
           )}
         </figure>
         <div className="mot-text">
-          <span className="eyebrow">{full ? "Le mot de la Présidente" : "Mot de bienvenue"}</span>
+          <span className="eyebrow">{full ? t.eyebrowFull : t.eyebrowShort}</span>
           <h2>
-            {full ? "Message " : "Bienvenue chez "}
-            <span className="gold-text-dark">{full ? "de la Présidente" : "Maria GROUP"}</span>
+            {(full ? t.titleFull : t.titleShort)[0]}
+            <span className="gold-text-dark">{(full ? t.titleFull : t.titleShort)[1]}</span>
           </h2>
           <span className="mot-quote-mark" aria-hidden="true">“</span>
           <p>{m.intro}</p>
@@ -286,7 +375,7 @@ export function MotPresidente({ full = false }: { full?: boolean }) {
           ) : (
             <p>{m.suite[1]}</p>
           )}
-          <blockquote className="mot-citation">« {m.citation} »</blockquote>
+          <blockquote className="mot-citation">{quote(m.citation, lang)}</blockquote>
           <div className="mot-signature">
             <span className="gold-rule" />
             <strong>{m.nom}</strong>
@@ -294,7 +383,7 @@ export function MotPresidente({ full = false }: { full?: boolean }) {
           </div>
           {!full && (
             <Link className="btn btn-primary btn-sheen" href="/mot-de-la-presidente">
-              Lire le message complet <Icon name="arrow" />
+              {t.readFull} <Icon name="arrow" />
             </Link>
           )}
         </div>
