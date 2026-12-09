@@ -2193,3 +2193,47 @@ h2 { text-transform: uppercase; letter-spacing: .01em; line-height: 1.15; }
 h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); overflow-wrap: break-word; }
 @media (max-width: 400px) { h2 { font-size: 1.45rem; } }
 .org-cta h2 { max-width: 14ch; letter-spacing: 0; }
+
+/* ==========================================================================
+   Drapeau flottant de langue (bas à gauche)
+   ========================================================================== */
+.lang-flag { position: fixed; left: 22px; bottom: 22px; z-index: 90; }
+.lang-flag-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 12px 4px 4px; border: 1px solid rgba(227, 201, 143, .7); border-radius: 999px;
+  background: rgba(11, 24, 40, .88); color: #fff; cursor: pointer;
+  box-shadow: 0 10px 28px rgba(11, 24, 40, .28);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: transform .25s, border-color .25s;
+}
+.lang-flag-btn:hover, .lang-flag.is-open .lang-flag-btn { transform: translateY(-2px); border-color: #E3C98F; }
+.lang-flag-btn:focus-visible { outline: 2px solid #E3C98F; outline-offset: 3px; }
+.lang-flag-disc {
+  display: block; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 2px #BFA169, inset 0 0 0 1px rgba(0, 0, 0, .08);
+}
+.lang-flag-disc svg { display: block; width: 100%; height: 100%; }
+.lang-flag-code { font-family: var(--font-head); font-size: .78rem; font-weight: 800; letter-spacing: .1em; }
+.lang-flag-menu {
+  position: absolute; left: 0; bottom: calc(100% + 10px); min-width: 180px; margin: 0; padding: 8px; list-style: none;
+  background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(11, 24, 40, .25);
+  border-top: 3px solid #BFA169;
+  animation: lang-flag-in .2s ease-out;
+}
+.lang-flag-menu[hidden] { display: none; }
+.lang-flag-menu a {
+  display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px;
+  color: var(--primary); font-family: var(--font-head); font-size: .88rem; font-weight: 700; text-decoration: none;
+}
+.lang-flag-menu .lang-flag-disc { width: 28px; height: 28px; }
+.lang-flag-menu a:hover { background: #F6F1E6; }
+.lang-flag-menu a.is-current { background: #F6F1E6; color: #7A6532; }
+.lang-flag-menu a.is-current::after { content: "✓"; margin-left: auto; color: #BFA169; }
+@keyframes lang-flag-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 600px) {
+  .lang-flag-btn { padding: 3px; }
+  .lang-flag-btn > .lang-flag-disc { width: 38px; height: 38px; }
+  .lang-flag-code { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lang-flag-menu { animation: none; } .lang-flag-btn { transition: none; } }
+@media print { .lang-flag { display: none; } }

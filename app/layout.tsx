@@ -6,6 +6,7 @@ import { Effects } from "@/components/Effects";
 import { Motion } from "@/components/Motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LangProvider } from "@/components/LangProvider";
+import { LangFlag } from "@/components/LangFlag";
 import { SiteHeader } from "@/components/SiteHeader";
 import { LANGS, LANG_LOCALE, localize, pick, type Lang } from "@/lib/i18n";
 import { getLang, getPath } from "@/lib/i18n/server";
@@ -89,6 +90,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <main id="contenu">{children}</main>
           <SiteFooter />
           <Effects />
+          <LangFlag />
           <Motion />
         </LangProvider>
       </body>
