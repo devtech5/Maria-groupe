@@ -5,7 +5,7 @@ import { CONTACT, getContent, IMG } from "@/lib/content";
 import { Email } from "@/components/Email";
 import { Watermark } from "@/components/da";
 import { SocialLinks } from "@/components/Social";
-import { pick, quote } from "@/lib/i18n";
+import { pick } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 
 const UI = {
@@ -82,7 +82,7 @@ export async function generateMetadata() {
 export default async function ContactPage() {
   const lang = await getLang();
   const t = pick(UI, lang);
-  const { ADDRESS, SLOGAN } = getContent(lang);
+  const { ADDRESS } = getContent(lang);
   return (
     <>
       <PageHero
@@ -127,7 +127,6 @@ export default async function ContactPage() {
               </li>
             </ul>
             <SocialLinks className="contact-social" label={t.follow} />
-            <p className="contact-slogan">{quote(SLOGAN, lang)}</p>
           </aside>
 
           <div className="form-card reveal reveal-delay-1">
