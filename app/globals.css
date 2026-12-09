@@ -2536,5 +2536,5 @@ h1 { text-transform: uppercase; }
   .about-xl .about-tag { left: auto; right: 0; bottom: auto; top: 0; max-width: 62%; }
 }
 
-/* Dimension internationale : 50vh (marges réduites, contenu centré) */
-.horizons { min-height: 50vh; min-height: 50svh; padding-block: clamp(32px, 3.5vw, 48px); }
+/* Dimension internationale : 70vh, contenu centré */
+.horizons { min-height: 70vh; min-height: 70svh; padding-block: clamp(32px, 3.5vw, 48px); }
