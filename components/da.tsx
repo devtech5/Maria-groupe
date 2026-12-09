@@ -294,7 +294,7 @@ export function MotPresidente({ full = false }: { full?: boolean }) {
             <span>{m.titre}</span>
           </div>
           {!full && (
-            <Link className="btn btn-primary btn-sheen" href="/groupe#mot-presidente">
+            <Link className="btn btn-primary btn-sheen" href="/mot-de-la-presidente">
               Lire le message complet <Icon name="arrow" />
             </Link>
           )}
