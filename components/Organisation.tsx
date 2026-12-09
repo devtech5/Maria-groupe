@@ -96,6 +96,7 @@ export function OrgTeam({ membres }: { membres: Membre[] }) {
                   <Portrait m={p} />
                   <span className="org-overlay">
                     <strong>{p.nom || p.poste}</strong>
+                    <span className="org-overlay-role">{p.nom ? p.poste : p.departement}</span>
                     <span className="org-overlay-more">
                       {t.bio} <Icon name="arrow" />
                     </span>
