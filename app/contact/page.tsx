@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/icons";
 import { CONTACT, IMG, SLOGAN } from "@/lib/content";
 import { Email } from "@/components/Email";
+import { Watermark } from "@/components/da";
 
 export const metadata = {
   title: "Contacts",
@@ -21,7 +22,8 @@ export default function ContactPage() {
         image={IMG.accueil}
         imagePos="50% 30%"
       />
-      <section className="section">
+      <section className="section section-white section-watermark">
+        <Watermark className="watermark watermark-br" />
         <div className="container contact-grid">
           <aside className="contact-info reveal">
             <span className="eyebrow">Coordonnées</span>
