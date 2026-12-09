@@ -62,33 +62,34 @@ export function looksLikeSpam(body: Record<string, unknown>): boolean {
   return ["nom", "societe", "message", "telephone"].some((k) => MARKUP_RE.test(text(k)));
 }
 
-/* 5 envois par adresse IP toutes les 10 minutes ; 10 000 adresses suivies au maximum. */
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_MAX = 5;
+/* Limite de requêtes par adresse IP, en mémoire ; 10 000 adresses suivies au maximum par limiteur. */
 const RATE_MAX_TRACKED = 10_000;
-const hits = new Map<string, { count: number; reset: number }>();
 
-function purgeExpired(now: number) {
-  for (const [ip, entry] of hits) if (entry.reset < now) hits.delete(ip);
-}
-
-export function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const entry = hits.get(ip);
-  if (!entry || entry.reset < now) {
-    if (!entry && hits.size >= RATE_MAX_TRACKED) {
-      purgeExpired(now);
-      if (hits.size >= RATE_MAX_TRACKED) {
-        const oldest = hits.keys().next().value;
-        if (oldest !== undefined) hits.delete(oldest);
+function makeLimiter(max: number, windowMs: number) {
+  const hits = new Map<string, { count: number; reset: number }>();
+  return (ip: string): boolean => {
+    const now = Date.now();
+    const entry = hits.get(ip);
+    if (!entry || entry.reset < now) {
+      if (!entry && hits.size >= RATE_MAX_TRACKED) {
+        for (const [key, e] of hits) if (e.reset < now) hits.delete(key);
+        if (hits.size >= RATE_MAX_TRACKED) {
+          const oldest = hits.keys().next().value;
+          if (oldest !== undefined) hits.delete(oldest);
+        }
       }
+      hits.set(ip, { count: 1, reset: now + windowMs });
+      return false;
     }
-    hits.set(ip, { count: 1, reset: now + RATE_WINDOW_MS });
-    return false;
-  }
-  entry.count += 1;
-  return entry.count > RATE_MAX;
+    entry.count += 1;
+    return entry.count > max;
+  };
 }
+
+/** Formulaire : 5 envois par adresse IP toutes les 10 minutes. */
+export const rateLimited = makeLimiter(5, 10 * 60 * 1000);
+/** Affichage de l'adresse e-mail : 10 demandes par adresse IP toutes les 10 minutes. */
+export const emailRateLimited = makeLimiter(10, 10 * 60 * 1000);
 
 /**
  * Adresse du visiteur : dernière valeur de X-Forwarded-For, ajoutée par le proxy Traefik.

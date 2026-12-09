@@ -38,7 +38,8 @@ export default function MentionsLegalesPage() {
           <p>
             Les informations transmises via le formulaire de contact sont enregistrées dans notre base de données,
             utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers. Vous disposez
-            d&apos;un droit d&apos;accès, de rectification et de suppression de vos données en écrivant à{" "}
+            d&apos;un droit d&apos;accès, de rectification et de suppression de vos données en nous écrivant via le
+            formulaire de contact ou à l&apos;adresse suivante :{" "}
             <Email />.
           </p>
 
