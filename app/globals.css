@@ -2087,15 +2087,5 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
   .main-nav .nav-cta { margin-left: 8px; }
 }
 
-/* ==========================================================================
-   Adresse e-mail protégée (affichée au clic, dessinée en image)
-   ========================================================================== */
-.email-reveal { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: rgba(191, 161, 105, .8); text-underline-offset: 3px; cursor: pointer; }
-.email-reveal:hover { color: #BFA169; }
-.email-reveal:disabled { opacity: .7; cursor: progress; }
-.email-shown { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; vertical-align: middle; }
-.email-canvas { display: inline-block; vertical-align: middle; user-select: none; -webkit-user-select: none; }
-.email-actions { display: inline-flex; gap: 6px; }
-.email-actions button { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border: 1px solid rgba(191, 161, 105, .7); border-radius: 999px; background: transparent; font: 600 .74rem/1.4 var(--font-head); color: inherit; cursor: pointer; transition: background .2s, color .2s; }
-.email-actions button:hover { background: #BFA169; color: #0B1828; }
-.email-actions svg { width: 13px; height: 13px; }
+/* Adresse e-mail affichée sous la forme hello{at}maria-groupe.com */
+.email-text { white-space: nowrap; }
