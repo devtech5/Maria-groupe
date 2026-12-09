@@ -2650,3 +2650,8 @@ h1 { text-transform: uppercase; }
   .contact-glass-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-glass { align-items: flex-start; }
 }
+
+/* Contact : les deux panneaux ont la même hauteur (contenu de gauche centré verticalement) */
+.contact-glass-grid { align-items: stretch; }
+.contact-glass-info { display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 960px) { .contact-glass-grid { align-items: start; } }
