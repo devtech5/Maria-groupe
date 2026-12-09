@@ -2157,3 +2157,12 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .mot-plate strong { font-size: 1.25rem; }
 @media (min-width: 1500px) { .mot .container.mot-grid { max-width: 1320px; } }
 @media (max-width: 960px) { .mot-portrait { max-width: 520px; } }
+
+/* Mot de la Présidente : effet rideau (le contenu glisse sur la couverture) + zoom au défilement */
+.mp-hero { position: sticky; top: 0; z-index: 0; }
+.mp-hero-bg { transform-origin: 50% 35%; will-change: transform; }
+.mp-hero-shade { position: absolute; inset: 0; z-index: -1; background: #0B1828; opacity: 0; pointer-events: none; }
+.mp-section { position: relative; z-index: 1; box-shadow: 0 -30px 60px rgba(11, 24, 40, .25); }
+.mp-section ~ * { position: relative; z-index: 1; }
+.mp-photo img { transform-origin: 50% 30%; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .mp-hero { position: relative; } }

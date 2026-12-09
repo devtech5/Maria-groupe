@@ -59,6 +59,29 @@ export function Motion() {
           gsap.to(".page-hero .hero-content", { y: 70, autoAlpha: 0.2, ease: "none", scrollTrigger: st });
         }
 
+        /* Page « Le mot de la Présidente » : la couverture reste en place (position sticky,
+           voir globals.css) pendant que le contenu monte par-dessus ; la photo zoome
+           et le titre s'éloigne au défilement. Puis le portrait se resserre en entrant. */
+        const mpHero = document.querySelector(".mp-hero");
+        if (mpHero) {
+          const st = { trigger: mpHero, start: "top top", end: "bottom top", scrub: true };
+          gsap.fromTo(".mp-hero-bg", { scale: 1 }, { scale: 1.22, ease: "none", scrollTrigger: st });
+          gsap.to(".mp-hero .container", { yPercent: -40, autoAlpha: 0, ease: "none", scrollTrigger: { ...st, end: "60% top" } });
+          gsap.fromTo(".mp-hero-shade", { opacity: 0 }, { opacity: 0.55, ease: "none", scrollTrigger: st });
+          q(".mp-photo img").forEach((img) =>
+            gsap.fromTo(
+              img,
+              { scale: 1.25, yPercent: -6 },
+              {
+                scale: 1,
+                yPercent: 0,
+                ease: "none",
+                scrollTrigger: { trigger: img.closest(".mp-photo") ?? img, start: "top bottom", end: "center center", scrub: true },
+              }
+            )
+          );
+        }
+
         /* Titres de section : dévoilement par masque */
         q(".section-head h2, .split h2, .horizons h2, .cta-da h2").forEach((h) => {
           gsap.fromTo(
