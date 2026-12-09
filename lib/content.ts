@@ -58,7 +58,7 @@ export const NAV: NavItem[] = [
   {
     label: "Le groupe",
     children: [
-      { href: "/groupe#mot-presidente", label: "Le mot de la Présidente" },
+      { href: "/mot-de-la-presidente", label: "Le mot de la Présidente" },
       { href: "/groupe", label: "Qui sommes-nous" },
       { href: "/organisation", label: "Organisation" },
     ],

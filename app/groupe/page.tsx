@@ -1,5 +1,5 @@
 import { Cta, PageHero, SectionHead } from "@/components/blocks";
-import { DemarcheCards, GoldFrame, MotPresidente, PocketGrid, PrincipesMarquee, ValeursGrid, Watermark } from "@/components/da";
+import { DemarcheCards, GoldFrame, PocketGrid, PrincipesMarquee, ValeursGrid, Watermark } from "@/components/da";
 import { Icon } from "@/components/icons";
 import { TeamGallery } from "@/components/TeamGallery";
 import { CONTACT, IMG, LEGAL, PRINCIPES } from "@/lib/content";
@@ -30,8 +30,6 @@ export default function GroupePage() {
         image={IMG.equipeCostumes}
         imagePos="50% 28%"
       />
-
-      <MotPresidente full />
 
       <section className="section section-white">
         <Watermark />

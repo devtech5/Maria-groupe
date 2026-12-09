@@ -2094,3 +2094,53 @@ h1, h2 { font-weight: 800; letter-spacing: -.01em; }
 .section-watermark { position: relative; overflow: hidden; isolation: isolate; }
 .watermark.watermark-br { top: auto; right: -4%; bottom: -10%; left: auto; transform: none; width: min(680px, 64vw); opacity: .08; }
 @media (max-width: 760px) { .watermark.watermark-br { width: 80vw; bottom: -6%; right: -12%; } }
+
+/* ==========================================================================
+   Page « Le mot de la Présidente »
+   ========================================================================== */
+.mp-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; background: var(--night); text-align: center; }
+.mp-hero-bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: 50% 45%; animation: kenburns 16s var(--ease) both; }
+.mp-hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 24, 40, .72) 0%, rgba(22, 46, 73, .6) 50%, rgba(11, 24, 40, .78) 100%); }
+.mp-hero .container { width: 100%; padding-top: var(--header-h); }
+.mp-hero h1 { display: inline-flex; align-items: center; gap: clamp(14px, 1.6vw, 22px); margin: 0; color: #fff; font-weight: 800; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.1; text-align: left; }
+.mp-hero h1::before { content: ""; flex: 0 0 auto; width: 8px; align-self: stretch; min-height: 1.1em; border-radius: 2px; background: var(--gold-grad); }
+.mp-section { padding-block: clamp(60px, 8vw, 110px); }
+.mp-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(40px, 7vw, 110px); align-items: center; }
+.mp-text { font-size: 1.04rem; line-height: 1.85; color: #3A4A5C; text-align: justify; hyphens: manual; }
+.mp-text p { margin: 0 0 .9em; }
+.mp-salut { font-family: var(--font-head); font-weight: 800; color: var(--primary); text-align: left; }
+.mp-axes { margin: 0 0 1em; padding: 0; list-style: none; display: grid; gap: 4px; text-align: left; }
+.mp-axes li { position: relative; padding-left: 22px; }
+.mp-axes li::before { content: ""; position: absolute; left: 3px; top: .8em; width: 7px; height: 7px; background: #BFA169; transform: rotate(45deg); }
+.mp-suite:focus { outline: none; }
+.mp-citation { margin: 1.2em 0; padding: 16px 22px; border-left: 4px solid #BFA169; background: linear-gradient(90deg, #F3EBD8, rgba(251, 249, 244, 0)); font-family: var(--font-head); font-style: italic; font-weight: 700; font-size: 1.1rem; line-height: 1.5; color: var(--primary); text-align: left; }
+.mp-signature { display: flex; flex-direction: column; align-items: flex-end; text-align: right; margin-bottom: 8px; line-height: 1.5; }
+.mp-signature .gold-rule { width: 60px; margin: 0 0 10px; }
+.mp-signature strong { font-family: var(--font-head); color: var(--primary); }
+.mp-signature span:last-child { font-size: .88rem; color: var(--muted); }
+.mp-btn { margin-top: 14px; }
+.mp-portrait { margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mp-photo { width: min(100%, 480px); aspect-ratio: 2 / 3; border-radius: 18px; overflow: hidden; box-shadow: 0 26px 60px rgba(11, 24, 40, .2); }
+.mp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mp-portrait figcaption { margin-top: 18px; display: flex; flex-direction: column; gap: 2px; }
+.mp-portrait figcaption strong { font-family: var(--font-head); font-size: 1.1rem; color: var(--primary); }
+.mp-portrait figcaption span { font-size: .88rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .mp-grid { grid-template-columns: minmax(0, 1fr); }
+  .mp-portrait { order: -1; }
+  .mp-photo { width: min(100%, 380px); }
+  .mp-text { text-align: left; }
+}
+
+/* Domaines d'intervention : quatre cartes plus aérées (grille élargie au-delà du conteneur) */
+.services.cols-4 { gap: clamp(20px, 2vw, 32px); }
+.services.cols-4 .service { padding: clamp(32px, 2.8vw, 44px) clamp(26px, 2.4vw, 38px); }
+@media (min-width: 1201px) {
+  .services.cols-4 { --wide: min(1640px, calc(100vw - 64px)); width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2); }
+}
+@media (min-width: 601px) and (max-width: 1200px) {
+  .services.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Titre du bandeau d'appel à l'action : en majuscules et en grand */
+.cta-da h2 { text-transform: uppercase; font-size: clamp(1.9rem, 4vw, 3.5rem); line-height: 1.08; letter-spacing: -.005em; max-width: 22ch; }
