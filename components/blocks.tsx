@@ -11,7 +11,7 @@ import { bgStyle } from "@/lib/style";
 const UI = {
   fr: {
     home: "Accueil",
-    ctaTitle: "Un projet ? Parlons-en.",
+    ctaTitle: "Un projet ? Parlons-en.",
     ctaText:
       "Construction, immobilier, mines ou recherche de financement : présentez-nous votre projet, nous revenons vers vous rapidement.",
     contact: "Nous contacter",

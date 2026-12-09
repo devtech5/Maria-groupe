@@ -52,7 +52,7 @@ const MINIER: Record<Lang, PoleContent> = {
       { icon: "clipboard", title: "Permis et opportunités", text: "Identifier les permis et les projets à fort potentiel.", bullets: ["Identification de permis", "Études préalables", "Cadre légal"] },
       { icon: "handshake", title: "Partenariats", text: "Rechercher des partenariats et faciliter les mises en relation.", bullets: ["Partenaires fiables", "Mises en relation", "Suivi des accords"] },
     ],
-    ctaTitle: "Un projet minier à étudier ?",
+    ctaTitle: "Un projet minier à étudier ?",
     ctaText: "Permis, exploitation ou partenariat : échangeons sur votre projet, dans le respect du cadre légal.",
   },
   en: {

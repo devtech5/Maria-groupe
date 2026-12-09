@@ -16,7 +16,7 @@ const UI = {
     eyebrow: "Contact",
     heroTitle: "Parlons de votre projet",
     heroLead:
-      "Une question, une demande de devis, un projet à financer ou un partenariat ? Notre équipe vous répond dans les meilleurs délais.",
+      "Une question, une demande de devis, un projet à financer ou un partenariat ? Notre équipe vous répond dans les meilleurs délais.",
     details: "Coordonnées",
     intro: "Nos équipes sont à votre écoute pour étudier vos projets de construction, d'immobilier, de mines et de financement.",
     mobile: "Mobile",

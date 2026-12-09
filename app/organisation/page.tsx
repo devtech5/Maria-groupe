@@ -22,7 +22,7 @@ const UI = {
     chartEyebrow: "Organigramme",
     chartTitle: "Une organisation claire",
     chartText: "La Direction générale donne l'orientation du groupe et coordonne ses trois pôles d'activité.",
-    q: "Une question ?",
+    q: "Une question ?",
     qText: "Construction, immobilier, mines ou recherche de financement : parlons de votre projet.",
     qBtn: "Nous contacter",
     join: "Rejoindre Maria GROUP",

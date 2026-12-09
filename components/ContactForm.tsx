@@ -12,7 +12,7 @@ const UI = {
     poles: FILIALES_CONTACT as readonly string[],
     incomplete: "Merci de compléter correctement les champs obligatoires.",
     tooMany: "Trop de demandes envoyées. Merci de réessayer dans quelques minutes.",
-    sent: "Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement.",
+    sent: "Merci ! Votre message a bien été envoyé. Nous vous répondrons rapidement.",
     failed: "Une erreur est survenue. Veuillez réessayer ou nous écrire directement par e-mail.",
     nom: "Nom & prénom", nomErr: "Veuillez indiquer votre nom.",
     societe: "Société",

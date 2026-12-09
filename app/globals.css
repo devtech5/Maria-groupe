@@ -2432,11 +2432,10 @@ html.lightbox-open { overflow: hidden; }
   .fv2-cols { gap: 32px 20px; }
   .fv2-bottom { flex-direction: column; text-align: center; padding-bottom: 84px; }
 }
-@media (max-width: 480px) {
-  .fv2-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
-  .fv2-col:nth-child(n + 3) { grid-column: 1 / -1; }
-  .fv2-col a { font-size: .88rem; }
-  .fv2-col ul { gap: 9px; }
+@media (max-width: 600px) {
+  /* Téléphone : une seule colonne, tout aligné à gauche */
+  .fv2-cols { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .fv2-col ul { gap: 10px; }
 }
 .contact-social { margin-top: 26px; }
 .contact-social a, .contact-social .social-soon { border-color: rgba(227, 201, 143, .6); }
@@ -2455,3 +2454,15 @@ html.lightbox-open { overflow: hidden; }
   .hero-da .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
   .hero-da .hero-actions .btn.btn { width: min(100%, 320px); min-width: 0; margin-inline: 0; padding-block: 0; height: 58px; }
 }
+
+/* Pied de page : plein écran sur ordinateur, logo et slogan centrés */
+.fv2-top { flex-direction: column; justify-content: center; text-align: center; gap: 18px; }
+.fv2-slogan { flex: none; max-width: 760px; }
+@media (min-width: 961px) and (min-height: 641px) {
+  .footer-v2 { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .footer-v2 > .container { width: 100%; }
+}
+
+/* Titres de page (h1) en majuscules, comme les titres de section */
+h1 { text-transform: uppercase; }
+.fv2-col .fv2-social { margin-top: 24px; }

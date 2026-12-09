@@ -12,7 +12,7 @@ const UI = {
     heroTitle: "Nos actualités",
     lead: "Vie du groupe, chantiers, projets et partenariats : suivez l'actualité de Maria GROUP.",
     empty: "Les premières actualités arrivent bientôt.",
-    press: "Journalistes, partenaires : une information à nous demander ?",
+    press: "Journalistes, partenaires : une information à nous demander ?",
     write: "Écrivez-nous",
   },
   en: {
