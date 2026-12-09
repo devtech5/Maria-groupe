@@ -2495,3 +2495,22 @@ h1 { text-transform: uppercase; }
 .org-card.is-role .org-overlay strong { font-size: clamp(1rem, 1.45vw, 1.3rem); }
 .org-dialog-photo .org-icon { padding-bottom: 0; }
 @media (max-width: 860px) { .org-team-section .org-team { --cols: 2; } }
+
+/* Cartes de l'équipe : grandes et aérées (4 par ligne sur ordinateur, 1 par ligne sur téléphone) */
+.org-team-section .org-flip { aspect-ratio: 3 / 4; }
+.org-team-section .org-overlay { gap: 6px; padding: 22px 18px clamp(24px, 2.8vw, 36px); background: linear-gradient(180deg, rgba(11, 24, 40, 0) 0%, rgba(11, 24, 40, .55) 100%); }
+.org-team-section .org-card .org-overlay strong { font-size: clamp(1.15rem, 1.7vw, 1.55rem); }
+.org-overlay-role { font-size: .84rem; line-height: 1.35; color: rgba(255, 255, 255, .78); }
+.org-team-section .org-back-poste { font-size: clamp(1.3rem, 2vw, 1.75rem); }
+.org-team-section .org-back-btn { padding: 12px 26px; font-size: .86rem; }
+@media (hover: none) {
+  .org-team-section .org-overlay-more { margin-top: 8px; padding: 10px 22px; border-radius: 999px; background: #fff; color: var(--primary); font-size: .78rem; letter-spacing: .06em; }
+}
+@media (max-width: 640px) {
+  .org-team-section .org-team { --cols: 1; --gap: 18px; }
+  .org-team-section .org-card { flex-basis: 100%; max-width: 460px; }
+  .org-team-section .org-flip { aspect-ratio: 4 / 5; }
+  .org-team-section .org-card .org-overlay strong { font-size: 1.6rem; }
+  .org-team-section .org-overlay-role { font-size: .92rem; }
+  .org-team-section .org-icon svg { width: 92px; }
+}
