@@ -2466,3 +2466,13 @@ html.lightbox-open { overflow: hidden; }
 /* Titres de page (h1) en majuscules, comme les titres de section */
 h1 { text-transform: uppercase; }
 .fv2-col .fv2-social { margin-top: 24px; }
+
+/* Organisation : bloc des deux cartes à 60vh, cartes à 40vh */
+@media (min-width: 761px) {
+  .org-ctas { min-height: 60vh; min-height: 60svh; display: flex; align-items: center; padding-block: clamp(36px, 5vw, 56px); }
+  .org-ctas > .container { width: 100%; }
+  .org-cta { min-height: 40vh; min-height: 40svh; }
+}
+.org-cta-gold p { max-width: 28ch; }
+.org-cta-gold .org-cta-arrow { width: clamp(84px, 8vw, 130px); z-index: -1; opacity: .45; }
+@media (max-width: 760px) { .org-cta-gold .org-cta-arrow { display: none; } }

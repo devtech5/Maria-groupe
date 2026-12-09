@@ -25,9 +25,9 @@ const UI = {
     q: "Une question ?",
     qText: "Construction, immobilier, mines ou recherche de financement : parlons de votre projet.",
     qBtn: "Nous contacter",
-    join: "Rejoindre Maria GROUP",
-    joinText: "Sérieux, respect, honnêteté et esprit d'équipe : envoyez-nous votre candidature.",
-    joinBtn: "Candidater",
+    join: "Devenir partenaire",
+    joinText: "Investisseurs, bailleurs ou porteurs de projets : bâtissons ensemble des projets crédibles et durables.",
+    joinBtn: "Investir avec nous",
   },
   en: {
     title: "Organisation",
@@ -46,9 +46,9 @@ const UI = {
     q: "A question?",
     qText: "Construction, real estate, mining or financing: let's talk about your project.",
     qBtn: "Contact us",
-    join: "Join Maria GROUP",
-    joinText: "Seriousness, respect, honesty and team spirit: send us your application.",
-    joinBtn: "Apply",
+    join: "Become a partner",
+    joinText: "Investors, funders or project owners: let's build credible, lasting projects together.",
+    joinBtn: "Invest with us",
   },
   es: {
     title: "Organización",
@@ -67,9 +67,9 @@ const UI = {
     q: "¿Una pregunta?",
     qText: "Construcción, inmobiliaria, minería o búsqueda de financiación: hablemos de su proyecto.",
     qBtn: "Contáctenos",
-    join: "Únase a Maria GROUP",
-    joinText: "Seriedad, respeto, honestidad y espíritu de equipo: envíenos su candidatura.",
-    joinBtn: "Postular",
+    join: "Hágase socio",
+    joinText: "Inversores, financiadores o promotores de proyectos: construyamos juntos proyectos creíbles y duraderos.",
+    joinBtn: "Invierta con nosotros",
   },
 };
 
@@ -146,7 +146,7 @@ export default async function OrganisationPage() {
               {t.qBtn} <Icon name="arrow" />
             </span>
           </Link>
-          <Link href="/contact" className="org-cta org-cta-gold">
+          <Link href="/conception" className="org-cta org-cta-gold">
             <div>
               <h2>{t.join}</h2>
               <p>{t.joinText}</p>
