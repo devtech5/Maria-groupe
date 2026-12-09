@@ -2,6 +2,7 @@ import { PageHero } from "@/components/blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/icons";
 import { CONTACT, IMG, SLOGAN } from "@/lib/content";
+import { Email } from "@/components/Email";
 
 export const metadata = {
   title: "Contacts",
@@ -37,7 +38,7 @@ export default function ContactPage() {
               </li>
               <li>
                 <div className="icon-box"><Icon name="mail" /></div>
-                <div><strong>E-mail</strong><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div>
+                <div><strong>E-mail</strong><Email /></div>
               </li>
               <li>
                 <div className="icon-box"><Icon name="pin" /></div>

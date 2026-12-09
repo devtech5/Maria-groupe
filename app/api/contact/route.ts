@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { clientIp, rateLimited, validateContact } from "@/lib/contact";
+import { clientIp, looksLikeSpam, rateLimited, validateContact } from "@/lib/contact";
 import { ensureSchema, getPool } from "@/lib/db";
 
 const MAX_BODY_BYTES = 20 * 1024;
@@ -28,8 +28,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: "Requête invalide." }, { status: 400 });
   }
 
-  // Champ piège anti-robot : réponse « ok » sans rien enregistrer.
-  if (body.website) return NextResponse.json({ ok: true });
+  // Champ piège, envoi trop rapide, liens ou balises suspects : réponse « ok » sans rien enregistrer.
+  if (body.website || looksLikeSpam(body)) return NextResponse.json({ ok: true });
 
   if (rateLimited(clientIp(request.headers))) {
     return NextResponse.json({ ok: false, error: "Trop de demandes, réessayez plus tard." }, { status: 429 });

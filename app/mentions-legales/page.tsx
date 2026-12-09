@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/blocks";
 import { CONTACT, LEGAL } from "@/lib/content";
+import { Email } from "@/components/Email";
 
 export const metadata = { title: "Mentions légales", description: "Mentions légales du site Maria GROUP." };
 
@@ -19,7 +20,7 @@ export default function MentionsLegalesPage() {
             <br />
             Téléphone : {CONTACT.mobile} · {CONTACT.fixe}
             <br />
-            E-mail : <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            E-mail : <Email />
           </p>
           <p>Directrice de la publication : {LEGAL.dirigeante}.</p>
 
@@ -38,7 +39,7 @@ export default function MentionsLegalesPage() {
             Les informations transmises via le formulaire de contact sont enregistrées dans notre base de données,
             utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers. Vous disposez
             d&apos;un droit d&apos;accès, de rectification et de suppression de vos données en écrivant à{" "}
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+            <Email />.
           </p>
 
           <h2>Cookies</h2>

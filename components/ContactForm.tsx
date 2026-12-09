@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon } from "@/components/icons";
 import { FILIALES_CONTACT } from "@/lib/contact";
 
@@ -22,6 +22,11 @@ function findErrors(form: HTMLFormElement): Set<Field> {
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  // Heure d'affichage du formulaire : un envoi en moins de 3 secondes trahit un robot.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
   const [errors, setErrors] = useState<Set<Field>>(new Set());
   const [status, setStatus] = useState<Status>(null);
   const [sending, setSending] = useState(false);
@@ -45,6 +50,7 @@ export function ContactForm() {
 
     const payload: Record<string, unknown> = Object.fromEntries(new FormData(form).entries());
     payload.consent = true;
+    payload.elapsed = shownAt.current ? Date.now() - shownAt.current : 0;
 
     setSending(true);
     try {

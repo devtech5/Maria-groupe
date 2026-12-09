@@ -14,7 +14,10 @@ export const CONTACT = {
   mobileHref: "+2250704617474",
   fixe: "+225 27 22 42 63 98",
   fixeHref: "+2252722426398",
-  email: "hello@maria-groupe.com",
+  // Adresse découpée en deux : elle n'apparaît jamais en entier dans le code envoyé au navigateur
+  // (protection contre les robots collecteurs d'adresses). Affichage : composant <Email />.
+  emailUser: "hello",
+  emailDomain: "maria-groupe.com",
   site: "www.maria-groupe.com",
   siege: "Yamoussoukro, quartier Kami CAFOP",
   annexes: "Abidjan, Cocody Angré 7ème tranche",
