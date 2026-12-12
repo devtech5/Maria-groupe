@@ -178,8 +178,9 @@ export async function StatsBand({ chiffres }: { chiffres: ChiffreCle[] }) {
           {chiffres.map((c) => (
             <div key={c.libelle}>
               <dt>{c.libelle}</dt>
-              <dd data-count={c.valeur} data-suffix={c.suffixe}>
-                {c.valeur}
+              <dd data-count={c.valeur} data-prefix={c.prefixe ?? ""} data-suffix={c.suffixe}>
+                {c.prefixe}
+                {String(c.valeur).padStart(2, "0")}
                 {c.suffixe}
               </dd>
             </div>
