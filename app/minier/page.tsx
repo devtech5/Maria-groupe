@@ -7,17 +7,17 @@ const META: Record<Lang, { title: string; description: string }> = {
   fr: {
     title: "Pôle minier",
     description:
-      "Pôle minier de Maria GROUP : exploitation minière structurée et sécurisée, identification de permis et d'opportunités, partenariats dans le respect du cadre légal.",
+      "Pôle minier de Maria GROUP : recherche de permis et d'opportunités, exploration et exploitation minière structurée et sécurisée, développement de partenariats, dans le respect du Code minier.",
   },
   en: {
     title: "Mining",
     description:
-      "Maria GROUP's Mining division: structured and safe mining operations, identification of permits and opportunities, partnerships within the legal framework.",
+      "Maria GROUP's Mining division: seeking permits and opportunities, structured and safe exploration and mining, developing partnerships, in compliance with the Mining Code.",
   },
   es: {
     title: "Minería",
     description:
-      "Polo de Minería de Maria GROUP: explotación minera estructurada y segura, identificación de permisos y oportunidades, alianzas dentro del marco legal.",
+      "Polo de Minería de Maria GROUP: búsqueda de permisos y oportunidades, exploración y explotación minera estructurada y segura, desarrollo de alianzas, respetando el Código Minero.",
   },
 };
 
@@ -48,9 +48,10 @@ const MINIER: Record<Lang, PoleContent> = {
       [IMG.mine, "Engins et camions sur un site minier", "50% 50%"],
     ],
     services: [
-      { icon: "excavator", title: "Exploitation minière", text: "Des projets bien préparés, structurés et économiquement fiables.", bullets: ["Préparation technique", "Sécurité", "Environnement"] },
-      { icon: "clipboard", title: "Permis et opportunités", text: "Identifier les permis et les projets à fort potentiel.", bullets: ["Identification de permis", "Études préalables", "Cadre légal"] },
-      { icon: "handshake", title: "Partenariats", text: "Rechercher des partenariats et faciliter les mises en relation.", bullets: ["Partenaires fiables", "Mises en relation", "Suivi des accords"] },
+      { icon: "clipboard", title: "Recherche de permis et opportunités", text: "Identifier les permis et les projets à fort potentiel.", bullets: ["Recherche de permis", "Études préalables", "Opportunités"] },
+      { icon: "excavator", title: "Exploration et exploitation", text: "Une exploitation minière structurée et sécurisée.", bullets: ["Exploration", "Exploitation", "Sécurité"] },
+      { icon: "handshake", title: "Développement de partenariats", text: "Rechercher des partenaires fiables et faciliter les mises en relation.", bullets: ["Partenaires fiables", "Mises en relation", "Suivi des accords"] },
+      { icon: "shield", title: "Respect du Code minier", text: "Chaque démarche menée dans le cadre légal.", bullets: ["Code minier", "Environnement", "Sécurité"] },
     ],
     ctaTitle: "Un projet minier à étudier ?",
     ctaText: "Permis, exploitation ou partenariat : échangeons sur votre projet, dans le respect du cadre légal.",
@@ -75,9 +76,10 @@ const MINIER: Record<Lang, PoleContent> = {
       [IMG.mine, "Machinery and trucks on a mining site", "50% 50%"],
     ],
     services: [
-      { icon: "excavator", title: "Mining operations", text: "Well-prepared, structured and economically sound projects.", bullets: ["Technical preparation", "Safety", "Environment"] },
-      { icon: "clipboard", title: "Permits and opportunities", text: "Identifying permits and high-potential projects.", bullets: ["Permit identification", "Preliminary studies", "Legal framework"] },
-      { icon: "handshake", title: "Partnerships", text: "Seeking partnerships and facilitating introductions.", bullets: ["Reliable partners", "Introductions", "Agreement follow-up"] },
+      { icon: "clipboard", title: "Seeking permits and opportunities", text: "Identifying permits and high-potential projects.", bullets: ["Permit search", "Preliminary studies", "Opportunities"] },
+      { icon: "excavator", title: "Exploration and mining", text: "Structured and safe mining operations.", bullets: ["Exploration", "Mining", "Safety"] },
+      { icon: "handshake", title: "Developing partnerships", text: "Seeking reliable partners and facilitating introductions.", bullets: ["Reliable partners", "Introductions", "Agreement follow-up"] },
+      { icon: "shield", title: "Compliance with the Mining Code", text: "Every step taken within the legal framework.", bullets: ["Mining Code", "Environment", "Safety"] },
     ],
     ctaTitle: "A mining project to assess?",
     ctaText: "Permit, operations or partnership: let's discuss your project, within the legal framework.",
@@ -102,9 +104,10 @@ const MINIER: Record<Lang, PoleContent> = {
       [IMG.mine, "Maquinaria y camiones en un sitio minero", "50% 50%"],
     ],
     services: [
-      { icon: "excavator", title: "Explotación minera", text: "Proyectos bien preparados, estructurados y económicamente fiables.", bullets: ["Preparación técnica", "Seguridad", "Medio ambiente"] },
-      { icon: "clipboard", title: "Permisos y oportunidades", text: "Identificar permisos y proyectos de alto potencial.", bullets: ["Identificación de permisos", "Estudios previos", "Marco legal"] },
-      { icon: "handshake", title: "Alianzas", text: "Buscar alianzas y facilitar los contactos.", bullets: ["Socios fiables", "Puesta en contacto", "Seguimiento de acuerdos"] },
+      { icon: "clipboard", title: "Búsqueda de permisos y oportunidades", text: "Identificar permisos y proyectos de alto potencial.", bullets: ["Búsqueda de permisos", "Estudios previos", "Oportunidades"] },
+      { icon: "excavator", title: "Exploración y explotación", text: "Una explotación minera estructurada y segura.", bullets: ["Exploración", "Explotación", "Seguridad"] },
+      { icon: "handshake", title: "Desarrollo de alianzas", text: "Buscar socios fiables y facilitar los contactos.", bullets: ["Socios fiables", "Puesta en contacto", "Seguimiento de acuerdos"] },
+      { icon: "shield", title: "Respeto del Código Minero", text: "Cada gestión dentro del marco legal.", bullets: ["Código Minero", "Medio ambiente", "Seguridad"] },
     ],
     ctaTitle: "¿Un proyecto minero que estudiar?",
     ctaText: "Permiso, explotación o alianza: hablemos de su proyecto, dentro del marco legal.",

@@ -110,7 +110,8 @@ export type Projet = {
   imageUrl: string | null;
 };
 
-export type ChiffreCle = { valeur: number; suffixe: string; libelle: string };
+/** Chiffre clé : `prefixe` (ex. « + ») s'affiche avant la valeur ; les valeurs < 10 s'écrivent sur deux chiffres (« 09 »). */
+export type ChiffreCle = { valeur: number; suffixe: string; libelle: string; prefixe?: string };
 
 /** Texte du mot de la Présidente. */
 export type MotPresidente = {

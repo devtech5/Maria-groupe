@@ -7,17 +7,17 @@ const META: Record<Lang, { title: string; description: string }> = {
   fr: {
     title: "Conception de projet et recherche de partenaire financier",
     description:
-      "Maria GROUP conçoit des projets solides, prépare les dossiers techniques et financiers et recherche partenaires financiers et investisseurs, entre investisseurs internationaux et pays d'Afrique.",
+      "Maria GROUP conçoit des projets durables, en assure la gestion stratégique et financière et réunit constructeurs, partenaires financiers et promoteurs, entre investisseurs internationaux et pays d'Afrique.",
   },
   en: {
     title: "Project design and financial partner sourcing",
     description:
-      "Maria GROUP designs solid projects, prepares technical and financial files and seeks financial partners and investors, linking international investors and African countries.",
+      "Maria GROUP designs sustainable projects, provides their strategic and financial management and brings together builders, financial partners and developers, linking international investors and African countries.",
   },
   es: {
     title: "Diseño de proyectos y búsqueda de socios financieros",
     description:
-      "Maria GROUP diseña proyectos sólidos, prepara los expedientes técnicos y financieros y busca socios financieros e inversores, entre inversores internacionales y países de África.",
+      "Maria GROUP diseña proyectos sostenibles, asegura su gestión estratégica y financiera y reúne a constructores, socios financieros y promotores, entre inversores internacionales y países de África.",
   },
 };
 
@@ -32,7 +32,7 @@ const CONCEPTION: Record<Lang, PoleContent> = {
     ...BASE,
     eyebrow: "Pôle 03",
     title: "Conception de projet et recherche de partenaire financier",
-    lead: "Concevoir des projets solides, identifier les financements adaptés et relier investisseurs internationaux et pays d'Afrique.",
+    lead: "Concevoir des projets durables, en assurer la gestion stratégique et financière et réunir constructeurs, financiers et promoteurs, entre investisseurs internationaux et pays d'Afrique.",
     introTitle: "Des projets crédibles, présentés aux bons partenaires",
     intro:
       "Nous concevons des projets solides, préparons les dossiers techniques et financiers et les présentons aux investisseurs et bailleurs.",
@@ -48,9 +48,9 @@ const CONCEPTION: Record<Lang, PoleContent> = {
       [IMG.direction, "La direction de Maria GROUP", "50% 35%"],
     ],
     services: [
-      { icon: "ruler", title: "Conception de projets", text: "Des projets solides, structurés et réalistes.", bullets: ["Étude du projet", "Objectifs", "Planification"] },
-      { icon: "clipboard", title: "Dossiers techniques et financiers", text: "Des dossiers complets, prêts à être présentés.", bullets: ["Dossier technique", "Plan de financement", "Rentabilité"] },
-      { icon: "coins", title: "Recherche de financements", text: "Identifier les financements adaptés à chaque projet.", bullets: ["Partenaires financiers", "Investisseurs", "Bailleurs"] },
+      { icon: "ruler", title: "Conception de projets durables", text: "Des projets solides, structurés et durables.", bullets: ["Étude du projet", "Objectifs", "Planification"] },
+      { icon: "clipboard", title: "Gestion stratégique et financière", text: "Piloter chaque projet avec méthode et rigueur.", bullets: ["Stratégie", "Plan de financement", "Suivi budgétaire"] },
+      { icon: "handshake", title: "Partenariats constructeurs, financiers et promoteurs", text: "Réunir les bons partenaires autour de chaque projet.", bullets: ["Constructeurs", "Partenaires financiers", "Promoteurs"] },
       { icon: "globe", title: "Relations internationales", text: "Relier investisseurs internationaux et pays d'Afrique.", bullets: ["Présentation aux investisseurs", "Mises en relation", "Relations durables"] },
     ],
     quote: "Un projet crédible, c'est des objectifs précis, un budget cohérent et une rentabilité clairement établie.",
@@ -61,7 +61,7 @@ const CONCEPTION: Record<Lang, PoleContent> = {
     ...BASE,
     eyebrow: "Division 03",
     title: "Project design and financial partner sourcing",
-    lead: "Designing solid projects, finding the right financing and connecting international investors with African countries.",
+    lead: "Designing sustainable projects, managing them strategically and financially and bringing together builders, financiers and developers, between international investors and African countries.",
     introTitle: "Credible projects, presented to the right partners",
     intro:
       "We design solid projects, prepare the technical and financial files and present them to investors and funders.",
@@ -77,9 +77,9 @@ const CONCEPTION: Record<Lang, PoleContent> = {
       [IMG.direction, "Maria GROUP management", "50% 35%"],
     ],
     services: [
-      { icon: "ruler", title: "Project design", text: "Solid, structured and realistic projects.", bullets: ["Project study", "Objectives", "Planning"] },
-      { icon: "clipboard", title: "Technical and financial files", text: "Complete files, ready to present.", bullets: ["Technical file", "Financing plan", "Profitability"] },
-      { icon: "coins", title: "Financing search", text: "Finding the right financing for each project.", bullets: ["Financial partners", "Investors", "Funders"] },
+      { icon: "ruler", title: "Designing sustainable projects", text: "Solid, structured and sustainable projects.", bullets: ["Project study", "Objectives", "Planning"] },
+      { icon: "clipboard", title: "Strategic and financial management", text: "Steering each project with method and rigour.", bullets: ["Strategy", "Financing plan", "Budget monitoring"] },
+      { icon: "handshake", title: "Partnerships with builders, financiers and developers", text: "Bringing the right partners together around each project.", bullets: ["Builders", "Financial partners", "Developers"] },
       { icon: "globe", title: "International relations", text: "Connecting international investors with African countries.", bullets: ["Investor presentations", "Introductions", "Lasting relationships"] },
     ],
     quote: "A credible project means clear objectives, a consistent budget and clearly established profitability.",
@@ -90,7 +90,7 @@ const CONCEPTION: Record<Lang, PoleContent> = {
     ...BASE,
     eyebrow: "Polo 03",
     title: "Diseño de proyectos y búsqueda de socios financieros",
-    lead: "Diseñar proyectos sólidos, identificar la financiación adecuada y conectar a inversores internacionales con países de África.",
+    lead: "Diseñar proyectos sostenibles, asegurar su gestión estratégica y financiera y reunir a constructores, financiadores y promotores, entre inversores internacionales y países de África.",
     introTitle: "Proyectos creíbles, presentados a los socios adecuados",
     intro:
       "Diseñamos proyectos sólidos, preparamos los expedientes técnicos y financieros y los presentamos a inversores y financiadores.",
@@ -106,9 +106,9 @@ const CONCEPTION: Record<Lang, PoleContent> = {
       [IMG.direction, "La dirección de Maria GROUP", "50% 35%"],
     ],
     services: [
-      { icon: "ruler", title: "Diseño de proyectos", text: "Proyectos sólidos, estructurados y realistas.", bullets: ["Estudio del proyecto", "Objetivos", "Planificación"] },
-      { icon: "clipboard", title: "Expedientes técnicos y financieros", text: "Expedientes completos, listos para presentar.", bullets: ["Expediente técnico", "Plan de financiación", "Rentabilidad"] },
-      { icon: "coins", title: "Búsqueda de financiación", text: "Identificar la financiación adecuada para cada proyecto.", bullets: ["Socios financieros", "Inversores", "Financiadores"] },
+      { icon: "ruler", title: "Diseño de proyectos sostenibles", text: "Proyectos sólidos, estructurados y sostenibles.", bullets: ["Estudio del proyecto", "Objetivos", "Planificación"] },
+      { icon: "clipboard", title: "Gestión estratégica y financiera", text: "Dirigir cada proyecto con método y rigor.", bullets: ["Estrategia", "Plan de financiación", "Seguimiento presupuestario"] },
+      { icon: "handshake", title: "Alianzas con constructores, financiadores y promotores", text: "Reunir a los socios adecuados en torno a cada proyecto.", bullets: ["Constructores", "Socios financieros", "Promotores"] },
       { icon: "globe", title: "Relaciones internacionales", text: "Conectar a inversores internacionales con países de África.", bullets: ["Presentación a inversores", "Puesta en contacto", "Relaciones duraderas"] },
     ],
     quote: "Un proyecto creíble significa objetivos precisos, un presupuesto coherente y una rentabilidad claramente establecida.",

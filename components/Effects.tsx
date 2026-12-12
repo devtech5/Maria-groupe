@@ -75,12 +75,13 @@ export function Effects() {
     const animate = (el: HTMLElement) => {
       const target = Number(el.dataset.count);
       const suffix = el.dataset.suffix ?? "";
+      const prefix = el.dataset.prefix ?? "";
       const duration = 1600;
       let start: number | null = null;
       const step = (ts: number) => {
         if (start === null) start = ts;
         const p = Math.min((ts - start) / duration, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+        el.textContent = prefix + String(Math.round(target * (1 - Math.pow(1 - p, 3)))).padStart(2, "0") + suffix;
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);

@@ -2,9 +2,9 @@
 
 Site de **Maria GROUP** et de ses trois pôles d'activité :
 
-1. **Pôle BTP & Immobilier** (`/btp`) : bâtiment, construction, travaux publics, aménagement et infrastructures, agence immobilière (location, vente, gestion) ;
-2. **Pôle minier** (`/minier`, l'ancienne adresse `/gold` y est redirigée) : exploitation minière, permis et opportunités, partenariats ;
-3. **Conception de projet et recherche de partenaire financier** (`/conception`).
+1. **Pôle BTP & Immobilier** (`/btp`) : bâtiment et travaux publics, VRD (voirie et réseaux divers), promotion immobilière et lotissement, agence immobilière (location, vente, gestion) ;
+2. **Pôle minier** (`/minier`, l'ancienne adresse `/gold` y est redirigée) : recherche de permis et opportunités, exploration et exploitation minière structurée et sécurisée, développement de partenariats, respect du Code minier ;
+3. **Conception de projet et recherche de partenaire financier** (`/conception`) : conception de projets durables, gestion stratégique et financière, partenariats constructeurs, financiers et promoteurs.
 
 Slogan : « Ouvrir les horizons, bâtir avec puissance et détermination ».
 

@@ -10,17 +10,17 @@ const META = {
   fr: {
     title: "Qui sommes-nous",
     description:
-      "Maria GROUP : né en 2017 sous le nom de Mienssa Services. Trois pôles, 7 valeurs fondamentales et une ambition commune.",
+      "Maria GROUP : créée en 2017 sous le nom de Miensah Services. Plus de 09 ans d'expérience, trois pôles d'activité et un réseau relationnel dans plus de 10 pays.",
   },
   en: {
     title: "About us",
     description:
-      "Maria GROUP: founded in 2017 as Mienssa Services. Three divisions, 7 core values and a shared ambition.",
+      "Maria GROUP: founded in 2017 as Miensah Services. More than 9 years of experience, three business divisions and a network of relationships in more than 10 countries.",
   },
   es: {
     title: "Quiénes somos",
     description:
-      "Maria GROUP: nacido en 2017 con el nombre de Mienssa Services. Tres polos, 7 valores fundamentales y una ambición común.",
+      "Maria GROUP: creada en 2017 con el nombre de Miensah Services. Más de 9 años de experiencia, tres polos de actividad y una red de relaciones en más de 10 países.",
   },
 };
 
@@ -35,11 +35,11 @@ const UI = {
     heroLead: "Une structure sérieuse, crédible et durable, au service du développement de la Côte d'Ivoire.",
     crumbs: ["Le groupe", "Qui sommes-nous"],
     histEyebrow: "Notre histoire",
-    histTitle: ["De Mienssa Services ", "à Maria GROUP"],
+    histTitle: ["De Miensah Services ", "à Maria GROUP"],
     histLead:
-      "Né en 2017 sous le nom de Mienssa Services, aujourd'hui devenu Maria GROUP, notre groupe est le fruit d'une volonté d'entreprendre et de bâtir des activités qui créent de la valeur et des opportunités.",
+      "Créée en 2017 sous la dénomination de Miensah Services, devenue aujourd'hui Maria GROUP, l'entreprise compte plus de 09 années d'expérience. Elle s'est progressivement développée pour affirmer ses ambitions et dispose d'un riche réseau relationnel, diversifié dans plus de 10 pays à travers le monde.",
     histText:
-      "Il s'est structuré autour de trois pôles complémentaires : le Pôle BTP & Immobilier, le Pôle minier, et la Conception de projet et recherche de partenaire financier. Trois pôles, une seule ambition : faire grandir Maria GROUP et bâtir une entreprise crédible, bien organisée, performante et durable.",
+      "Maria GROUP s'est construite grâce à l'engagement de collaborateurs hautement qualifiés, qui possèdent une parfaite connaissance de l'évolution du marché international. L'entreprise s'organise autour de trois (03) activités principales : le Pôle BTP & Immobilier, le Pôle minier, et la Conception de projet et recherche de partenaire financier.",
     altTeam: "L'équipe de Maria GROUP en polos aux couleurs du groupe",
     altMeeting: "Réunion de travail",
     founded: "Année de création",
@@ -67,11 +67,11 @@ const UI = {
     heroLead: "A serious, credible and lasting organisation, serving the development of Côte d'Ivoire.",
     crumbs: ["The group", "About us"],
     histEyebrow: "Our story",
-    histTitle: ["From Mienssa Services ", "to Maria GROUP"],
+    histTitle: ["From Miensah Services ", "to Maria GROUP"],
     histLead:
-      "Founded in 2017 as Mienssa Services and now Maria GROUP, our group grew out of a drive to do business and build activities that create value and opportunities.",
+      "Founded in 2017 as Miensah Services and now Maria GROUP, the company has more than 9 years of experience. It has grown steadily to fulfil its ambitions and has a rich, diversified network of relationships in more than 10 countries around the world.",
     histText:
-      "It is built around three complementary divisions: Construction & Real Estate, Mining, and Project design and financial partner sourcing. Three divisions, one ambition: to grow Maria GROUP and build a credible, well-organised, high-performing and lasting company.",
+      "Maria GROUP was built on the commitment of highly qualified staff with a thorough understanding of how the international market is evolving. The company is organised around three (03) main activities: Construction & Real Estate, Mining, and Project design and financial partner sourcing.",
     altTeam: "The Maria GROUP team in polo shirts in the group's colours",
     altMeeting: "Working meeting",
     founded: "Year founded",
@@ -99,11 +99,11 @@ const UI = {
     heroLead: "Una estructura seria, creíble y duradera, al servicio del desarrollo de Costa de Marfil.",
     crumbs: ["El grupo", "Quiénes somos"],
     histEyebrow: "Nuestra historia",
-    histTitle: ["De Mienssa Services ", "a Maria GROUP"],
+    histTitle: ["De Miensah Services ", "a Maria GROUP"],
     histLead:
-      "Nacido en 2017 con el nombre de Mienssa Services y hoy convertido en Maria GROUP, nuestro grupo es fruto de la voluntad de emprender y de desarrollar actividades que crean valor y oportunidades.",
+      "Creada en 2017 con la denominación de Miensah Services y hoy convertida en Maria GROUP, la empresa cuenta con más de 9 años de experiencia. Se ha desarrollado progresivamente para afirmar sus ambiciones y dispone de una rica red de relaciones, diversificada en más de 10 países de todo el mundo.",
     histText:
-      "Se ha estructurado en torno a tres polos complementarios: Construcción e Inmobiliaria, Minería, y Diseño de proyectos y búsqueda de socios financieros. Tres polos, una sola ambición: hacer crecer Maria GROUP y construir una empresa creíble, bien organizada, eficiente y duradera.",
+      "Maria GROUP se ha construido gracias al compromiso de colaboradores altamente cualificados, que conocen a la perfección la evolución del mercado internacional. La empresa se organiza en torno a tres (03) actividades principales: Construcción e Inmobiliaria, Minería, y Diseño de proyectos y búsqueda de socios financieros.",
     altTeam: "El equipo de Maria GROUP con polos de los colores del grupo",
     altMeeting: "Reunión de trabajo",
     founded: "Año de creación",
