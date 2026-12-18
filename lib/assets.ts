@@ -14,6 +14,7 @@ export const IMG = {
   chantier: "/assets/img/site/chantier-ouvriers.jpg",
   grues: "/assets/img/site/grues.jpg",
   villa: "/assets/img/site/villa.jpg",
+  villaModerne: "/assets/img/site/villa-moderne.jpg",
   equipeAerienne: "/assets/img/site/equipe-aerienne.jpg",
   presidenteBureau: "/assets/img/site/presidente-bureau.jpg",
   equipeOrganisation: "/assets/img/site/equipe-organisation.jpg",
