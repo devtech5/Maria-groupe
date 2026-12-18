@@ -275,7 +275,8 @@ export const content: LocalContent = {
       poste: "Construction technician",
       departement: "Construction & Real Estate",
       initiales: "",
-      icon: "crane",
+      photo: IMG.cadreTechnicien,
+      photoPos: "50% 22%",
       bio: [
         "The construction technician follows sites in the field: checking the works, compliance with plans, safety and deadlines.",
         "They ensure the quality of the structures at every stage of construction.",

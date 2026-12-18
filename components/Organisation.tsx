@@ -18,7 +18,7 @@ function Portrait({ m, className = "" }: { m: Membre; className?: string }) {
     <div className={`org-photo ${className}`}>
       {m.photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={m.photo} alt={`${m.nom}, ${m.poste}`} style={{ objectPosition: m.photoPos }} loading="lazy" />
+        <img src={m.photo} alt={m.nom ? `${m.nom}, ${m.poste}` : m.poste} style={{ objectPosition: m.photoPos }} loading="lazy" />
       ) : m.icon ? (
         <span className="org-icon" aria-hidden="true">
           <Icon name={m.icon} />

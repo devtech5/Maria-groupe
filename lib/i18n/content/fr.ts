@@ -300,7 +300,8 @@ export const content: LocalContent = {
       poste: "Technicien BTP",
       departement: "Pôle BTP & Immobilier",
       initiales: "",
-      icon: "crane",
+      photo: IMG.cadreTechnicien,
+      photoPos: "50% 22%",
       bio: [
         "Le technicien BTP suit les chantiers sur le terrain : contrôle des travaux, respect des plans, de la sécurité et des délais.",
         "Il veille à la qualité des ouvrages à chaque étape de la construction.",
