@@ -24,6 +24,7 @@ export const IMG = {
   cadreBeugre: "/assets/img/site/cadre-beugre.jpg",
   cadreKadio: "/assets/img/site/cadre-kadio.jpg",
   cadreAcho: "/assets/img/site/cadre-acho.jpg",
+  cadreTechnicien: "/assets/img/site/cadre-technicien-btp.jpg",
   presidentePortrait: "/assets/img/site/presidente-portrait.jpg",
   presidenteBio: "/assets/img/site/presidente-bio.jpg",
   equipeCostumes: "/assets/img/site/equipe-costumes.jpg",

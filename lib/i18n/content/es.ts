@@ -275,7 +275,8 @@ export const content: LocalContent = {
       poste: "Técnico de construcción",
       departement: "Construcción e Inmobiliaria",
       initiales: "",
-      icon: "crane",
+      photo: IMG.cadreTechnicien,
+      photoPos: "50% 22%",
       bio: [
         "El técnico de construcción sigue las obras sobre el terreno: control de los trabajos, respeto de los planos, de la seguridad y de los plazos.",
         "Vela por la calidad de las obras en cada etapa de la construcción.",
