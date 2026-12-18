@@ -56,8 +56,8 @@ export const content: LocalContent = {
       ],
       tags: ["Bâtiment", "VRD", "Promotion immobilière", "Lotissement"],
       icon: "building",
-      image: IMG.chantier,
-      imagePos: "50% 35%",
+      image: IMG.villaModerne,
+      imagePos: "50% 60%",
     },
     {
       key: "minier",

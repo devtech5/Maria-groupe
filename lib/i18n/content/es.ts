@@ -53,8 +53,8 @@ export const content: LocalContent = {
       ],
       tags: ["Edificación", "Redes viales", "Promoción inmobiliaria", "Parcelación"],
       icon: "building",
-      image: IMG.chantier,
-      imagePos: "50% 35%",
+      image: IMG.villaModerne,
+      imagePos: "50% 60%",
     },
     {
       key: "minier",
