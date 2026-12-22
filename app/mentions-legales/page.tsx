@@ -1,6 +1,7 @@
 import { PageHero } from "@/components/blocks";
 import { CONTACT, getContent, LEGAL } from "@/lib/content";
 import { Email } from "@/components/Email";
+import { ConsentLink } from "@/components/Tracking";
 import { pick } from "@/lib/i18n";
 import { getLang } from "@/lib/i18n/server";
 
@@ -27,7 +28,8 @@ const UI = {
       "Les informations transmises via le formulaire de contact sont enregistrées dans notre base de données, utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers. Vous disposez d'un droit d'accès, de rectification et de suppression de vos données en nous écrivant via le formulaire de contact ou à l'adresse suivante : ",
     cookies: "Cookies",
     cookiesText:
-      "Ce site n'utilise aucun cookie et ne fait appel à aucun service tiers de suivi : toutes ses ressources, y compris les polices de caractères, sont hébergées sur nos serveurs.",
+      "Ce site n'utilise aucun cookie sans votre accord. Si vous l'acceptez dans le bandeau prévu à cet effet, des outils de mesure d'audience (Google Tag Manager / Google Analytics, pixel Meta) peuvent déposer des cookies afin de mesurer la fréquentation et l'efficacité de nos communications. Vous pouvez modifier votre choix à tout moment.",
+    manage: "Gérer les cookies",
   },
   en: {
     title: "Legal notice",
@@ -51,7 +53,8 @@ const UI = {
       "Information sent through the contact form is stored in our database, used only to answer your request and never passed on to third parties. You have the right to access, correct and delete your data by writing to us through the contact form or at the following address: ",
     cookies: "Cookies",
     cookiesText:
-      "This website uses no cookies and no third-party tracking service: all its resources, including fonts, are hosted on our own servers.",
+      "This website sets no cookies without your consent. If you accept them in the banner, audience measurement tools (Google Tag Manager / Google Analytics, Meta pixel) may set cookies to measure traffic and the effectiveness of our communications. You can change your choice at any time.",
+    manage: "Manage cookies",
   },
   es: {
     title: "Aviso legal",
@@ -75,7 +78,8 @@ const UI = {
       "La información enviada a través del formulario de contacto se registra en nuestra base de datos, se utiliza únicamente para responder a su solicitud y nunca se cede a terceros. Tiene derecho a acceder, rectificar y suprimir sus datos escribiéndonos a través del formulario de contacto o a la siguiente dirección: ",
     cookies: "Cookies",
     cookiesText:
-      "Este sitio no utiliza cookies ni ningún servicio de seguimiento de terceros: todos sus recursos, incluidas las tipografías, están alojados en nuestros servidores.",
+      "Este sitio no instala cookies sin su consentimiento. Si las acepta en el banner, herramientas de medición de audiencia (Google Tag Manager / Google Analytics, píxel de Meta) pueden instalar cookies para medir el tráfico y la eficacia de nuestras comunicaciones. Puede cambiar su elección en cualquier momento.",
+    manage: "Gestionar las cookies",
   },
 };
 
@@ -121,8 +125,10 @@ export default async function MentionsLegalesPage() {
             <Email />.
           </p>
 
-          <h2>{t.cookies}</h2>
-          <p>{t.cookiesText}</p>
+          <h2 id="cookies">{t.cookies}</h2>
+          <p>
+            {t.cookiesText} <ConsentLink label={t.manage} />
+          </p>
         </div>
       </section>
     </>

@@ -113,6 +113,18 @@ UPDATE contact_messages SET traite = true WHERE id = 1;
 | `DATABASE_URL` | Chaîne de connexion PostgreSQL, ex. `postgresql://maria:motdepasse@hote:5432/maria` |
 | `SITE_URL` | URL publique du site (métadonnées), défaut `https://maria-groupe.com` |
 | `PORT` | Port d'écoute, défaut `3000` |
+| `GTM_ID` | Facultatif. Identifiant Google Tag Manager (`GTM-XXXXXXX`). Lu côté serveur ; chargé seulement après accord du visiteur |
+| `META_PIXEL_ID` | Facultatif. Identifiant du pixel Meta (chiffres). Lu côté serveur ; chargé seulement après accord du visiteur |
+| `GOOGLE_SITE_VERIFICATION` | Facultatif. Code de validation Google Search Console (balise meta) |
+| `META_DOMAIN_VERIFICATION` | Facultatif. Code de validation du domaine dans Meta Business Suite |
+
+Sans `GTM_ID` ni `META_PIXEL_ID`, aucun bandeau cookies ni script tiers n'est chargé. Quand l'un est défini, la Content-Security-Policy autorise automatiquement les domaines de Google ou de Meta concernés.
+
+## Référencement
+
+- `/sitemap.xml` (toutes les pages et actualités, avec leurs versions EN/ES) et `/robots.txt` générés par `app/sitemap.ts` et `app/robots.ts` : ajouter toute nouvelle page à la liste `PAGES` de `app/sitemap.ts`.
+- Données structurées schema.org `Organization` (JSON-LD) dans chaque page, balises Open Graph et Twitter, liens `hreflang`.
+- `/manifest.webmanifest` et `/.well-known/security.txt`.
 
 ## Développement local
 
@@ -134,9 +146,10 @@ Format conseillé : JPG, 1600 px de large maximum, moins de 400 Ko.
 
 ## Sécurité
 
-- `Content-Security-Policy` avec nonce unique par requête (seuls les scripts du site s'exécutent, aucune ressource externe), `Strict-Transport-Security` en HTTPS, `Permissions-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`.
+- `Content-Security-Policy` avec nonce unique par requête (seuls les scripts du site s'exécutent ; Google et Meta autorisés seulement si configurés), `Strict-Transport-Security` en HTTPS, `Permissions-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`.
 - Requêtes SQL paramétrées ; la connexion à la base n'existe que côté serveur.
-- Aucune ressource tierce : polices hébergées localement, pas de cookie ni de traceur.
+- Polices hébergées localement ; aucun cookie ni traceur sans l'accord du visiteur (voir `GTM_ID` / `META_PIXEL_ID`).
+- Dépendances vérifiées avec `npm audit` (Next.js 16.5.3, aucune vulnérabilité connue au 22/12/2026).
 - Conteneur exécuté avec un utilisateur non administrateur.
 - Ne publiez pas de port pour l'application dans Dokploy (passez uniquement par **Domains** / Traefik), sinon l'adresse IP utilisée pour la limite d'envois peut être falsifiée.
 
