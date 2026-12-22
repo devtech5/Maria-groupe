@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { trackingCsp } from "@/lib/tracking";
 
 /*
  * En-têtes de sécurité appliqués à chaque page.
@@ -18,14 +19,18 @@ export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
 
+  // Domaines de Google Tag Manager / Meta, ajoutés seulement si leurs identifiants sont configurés.
+  const t = trackingCsp();
+  const extra = (list: string[]) => (list.length ? ` ${list.join(" ")}` : "");
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
     // 'unsafe-inline' : attributs style (variables CSS des photos optionnelles)
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data:",
+    `img-src 'self' blob: data:${extra(t.img)}`,
     "font-src 'self'",
-    `connect-src 'self'${isDev ? " ws:" : ""}`,
+    `connect-src 'self'${extra(t.connect)}${isDev ? " ws:" : ""}`,
+    ...(t.frame.length ? [`frame-src${extra(t.frame)}`] : []),
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

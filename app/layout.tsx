@@ -8,6 +8,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { LangProvider } from "@/components/LangProvider";
 import { LangFlag } from "@/components/LangFlag";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Tracking } from "@/components/Tracking";
+import { getTrackingIds, trackingEnabled } from "@/lib/tracking";
+import { SOCIAL } from "@/lib/content";
 import { LANGS, LANG_LOCALE, localize, pick, type Lang } from "@/lib/i18n";
 import { getLang, getPath } from "@/lib/i18n/server";
 import "./globals.css";
@@ -73,6 +76,12 @@ export async function generateMetadata(): Promise<Metadata> {
       alternateLocale: LANGS.filter((l) => l !== lang).map((l) => LANG_LOCALE[l]),
       images: ["/assets/img/site/equipe-costumes.jpg"],
     },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: ["/assets/img/site/equipe-costumes.jpg"] },
+    // Codes de validation Google Search Console et Meta (domaine), lus côté serveur.
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+      other: process.env.META_DOMAIN_VERIFICATION ? { "facebook-domain-verification": process.env.META_DOMAIN_VERIFICATION } : undefined,
+    },
   };
 }
 
@@ -82,9 +91,25 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   // Rendu à chaque requête : nécessaire au nonce de la Content-Security-Policy (voir proxy.ts).
   await connection();
   const lang = await getLang();
+  // Identifiants lus côté serveur uniquement : rien n'est envoyé au navigateur s'ils ne sont pas définis.
+  const tracking = getTrackingIds();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Maria GROUP",
+    legalName: "Maria GROUP SARL",
+    url: SITE_URL,
+    logo: `${SITE_URL}/assets/img/logo.png`,
+    slogan: "Ouvrir les horizons, bâtir avec puissance et détermination",
+    address: { "@type": "PostalAddress", addressLocality: "Yamoussoukro", addressCountry: "CI" },
+    areaServed: ["Côte d'Ivoire", "Afrique", "International"],
+    knowsAbout: ["BTP", "Immobilier", "Mines", "Conception de projet", "Recherche de partenaire financier"],
+    sameAs: SOCIAL.map((s) => s.href).filter(Boolean),
+  };
   return (
     <html lang={lang} className={`${montserrat.variable} ${openSans.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         <LangProvider lang={lang}>
           <SiteHeader />
           <main id="contenu">{children}</main>
@@ -92,6 +117,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <Effects />
           <LangFlag />
           <Motion />
+          {trackingEnabled(tracking) && <Tracking gtm={tracking.gtm} pixel={tracking.pixel} />}
         </LangProvider>
       </body>
     </html>
