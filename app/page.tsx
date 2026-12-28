@@ -13,17 +13,17 @@ const META = {
   fr: {
     title: { absolute: "Maria GROUP — BTP & Immobilier, Mines, Conception de projet" },
     description:
-      "Maria GROUP : Pôle BTP & Immobilier, Pôle minier, Conception de projet et recherche de partenaire financier. Ouvrir les horizons, bâtir avec puissance et détermination.",
+      "Maria GROUP : Pôle BTP & Immobilier, Pôle minier, Conception de projet multisectoriel. Ouvrir les horizons, bâtir avec puissance et détermination.",
   },
   en: {
     title: { absolute: "Maria GROUP — Construction & Real Estate, Mining, Project design" },
     description:
-      "Maria GROUP: Construction & Real Estate, Mining, Project design and financial partner sourcing. Opening horizons, building with strength and determination.",
+      "Maria GROUP: Construction & Real Estate, Mining, Multisector project design. Opening horizons, building with strength and determination.",
   },
   es: {
     title: { absolute: "Maria GROUP — Construcción e Inmobiliaria, Minería, Diseño de proyectos" },
     description:
-      "Maria GROUP: Construcción e Inmobiliaria, Minería, Diseño de proyectos y búsqueda de socios financieros. Abrir horizontes, construir con fuerza y determinación.",
+      "Maria GROUP: Construcción e Inmobiliaria, Minería, Diseño de proyectos multisectoriales. Abrir horizontes, construir con fuerza y determinación.",
   },
 };
 
@@ -38,7 +38,7 @@ const UI = {
     aboutLead:
       "Créée en 2017 sous la dénomination de Miensah Services, devenue aujourd'hui Maria GROUP, l'entreprise compte plus de 09 années d'expérience. Elle s'est progressivement développée pour affirmer ses ambitions et dispose d'un riche réseau relationnel, diversifié dans plus de 10 pays à travers le monde.",
     aboutText:
-      "Maria GROUP s'est construite grâce à l'engagement de collaborateurs hautement qualifiés, qui possèdent une parfaite connaissance de l'évolution du marché international. L'entreprise s'organise autour de trois (03) activités principales : le Pôle BTP & Immobilier, le Pôle minier, et la Conception de projet et recherche de partenaire financier.",
+      "Maria GROUP s'est construite grâce à l'engagement de collaborateurs hautement qualifiés, qui possèdent une parfaite connaissance de l'évolution du marché international. L'entreprise s'organise autour de trois (03) activités principales : le Pôle BTP & Immobilier, le Pôle minier, et la Conception de projet multisectoriel.",
     discover: "Découvrir le groupe",
     altTeam: "L'équipe de Maria GROUP en polos aux couleurs du groupe",
     altDesk: "Une collaboratrice de Maria GROUP à son bureau",
@@ -69,7 +69,7 @@ const UI = {
     aboutLead:
       "Founded in 2017 as Miensah Services and now Maria GROUP, the company has more than 9 years of experience. It has grown steadily to fulfil its ambitions and has a rich, diversified network of relationships in more than 10 countries around the world.",
     aboutText:
-      "Maria GROUP was built on the commitment of highly qualified staff with a thorough understanding of how the international market is evolving. The company is organised around three (03) main activities: Construction & Real Estate, Mining, and Project design and financial partner sourcing.",
+      "Maria GROUP was built on the commitment of highly qualified staff with a thorough understanding of how the international market is evolving. The company is organised around three (03) main activities: Construction & Real Estate, Mining, and Multisector project design.",
     discover: "Discover the group",
     altTeam: "The Maria GROUP team in polo shirts in the group's colours",
     altDesk: "A Maria GROUP staff member at her desk",
@@ -100,7 +100,7 @@ const UI = {
     aboutLead:
       "Creada en 2017 con la denominación de Miensah Services y hoy convertida en Maria GROUP, la empresa cuenta con más de 9 años de experiencia. Se ha desarrollado progresivamente para afirmar sus ambiciones y dispone de una rica red de relaciones, diversificada en más de 10 países de todo el mundo.",
     aboutText:
-      "Maria GROUP se ha construido gracias al compromiso de colaboradores altamente cualificados, que conocen a la perfección la evolución del mercado internacional. La empresa se organiza en torno a tres (03) actividades principales: Construcción e Inmobiliaria, Minería, y Diseño de proyectos y búsqueda de socios financieros.",
+      "Maria GROUP se ha construido gracias al compromiso de colaboradores altamente cualificados, que conocen a la perfección la evolución del mercado internacional. La empresa se organiza en torno a tres (03) actividades principales: Construcción e Inmobiliaria, Minería, y Diseño de proyectos multisectoriales.",
     discover: "Descubrir el grupo",
     altTeam: "El equipo de Maria GROUP con polos de los colores del grupo",
     altDesk: "Una colaboradora de Maria GROUP en su escritorio",

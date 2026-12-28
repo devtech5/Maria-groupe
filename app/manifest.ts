@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Maria GROUP",
     short_name: "Maria GROUP",
-    description: "BTP & Immobilier, Pôle minier, Conception de projet et recherche de partenaire financier.",
+    description: "BTP & Immobilier, Pôle minier, Conception de projet multisectoriel.",
     start_url: "/",
     display: "standalone",
     background_color: "#0B1828",

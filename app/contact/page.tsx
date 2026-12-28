@@ -10,7 +10,7 @@ const UI = {
   fr: {
     title: "Contacts",
     description:
-      "Contactez Maria GROUP : BTP & Immobilier, Pôle minier, Conception de projet et recherche de partenaire financier. Demande de devis, information ou partenariat.",
+      "Contactez Maria GROUP : BTP & Immobilier, Pôle minier, Conception de projet multisectoriel. Demande de devis, information ou partenariat.",
     eyebrow: "Contact",
     heroTitle: "Parlons de votre projet",
     heroLead:
@@ -32,7 +32,7 @@ const UI = {
   en: {
     title: "Contact",
     description:
-      "Contact Maria GROUP: Construction & Real Estate, Mining, Project design and financial partner sourcing. Quote requests, information or partnerships.",
+      "Contact Maria GROUP: Construction & Real Estate, Mining, Multisector project design. Quote requests, information or partnerships.",
     eyebrow: "Contact",
     heroTitle: "Let's talk about your project",
     heroLead:
@@ -54,7 +54,7 @@ const UI = {
   es: {
     title: "Contacto",
     description:
-      "Contacte con Maria GROUP: Construcción e Inmobiliaria, Minería, Diseño de proyectos y búsqueda de socios financieros. Presupuestos, información o alianzas.",
+      "Contacte con Maria GROUP: Construcción e Inmobiliaria, Minería, Diseño de proyectos multisectoriales. Presupuestos, información o alianzas.",
     eyebrow: "Contacto",
     heroTitle: "Hablemos de su proyecto",
     heroLead:
