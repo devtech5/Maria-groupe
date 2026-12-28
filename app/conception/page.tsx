@@ -5,19 +5,19 @@ import { getLang } from "@/lib/i18n/server";
 
 const META: Record<Lang, { title: string; description: string }> = {
   fr: {
-    title: "Conception de projet et recherche de partenaire financier",
+    title: "Conception de projet multisectoriel",
     description:
-      "Maria GROUP conçoit des projets durables, en assure la gestion stratégique et financière et réunit constructeurs, partenaires financiers et promoteurs, entre investisseurs internationaux et pays d'Afrique.",
+      "Maria GROUP conçoit des projets durables dans plusieurs secteurs, en assure la gestion stratégique et financière et réunit constructeurs, partenaires financiers et promoteurs, entre investisseurs internationaux et pays d'Afrique.",
   },
   en: {
-    title: "Project design and financial partner sourcing",
+    title: "Multisector project design",
     description:
-      "Maria GROUP designs sustainable projects, provides their strategic and financial management and brings together builders, financial partners and developers, linking international investors and African countries.",
+      "Maria GROUP designs sustainable projects across several sectors, provides their strategic and financial management and brings together builders, financial partners and developers, linking international investors and African countries.",
   },
   es: {
-    title: "Diseño de proyectos y búsqueda de socios financieros",
+    title: "Diseño de proyectos multisectoriales",
     description:
-      "Maria GROUP diseña proyectos sostenibles, asegura su gestión estratégica y financiera y reúne a constructores, socios financieros y promotores, entre inversores internacionales y países de África.",
+      "Maria GROUP diseña proyectos sostenibles en varios sectores, asegura su gestión estratégica y financiera y reúne a constructores, socios financieros y promotores, entre inversores internacionales y países de África.",
   },
 };
 
@@ -31,8 +31,8 @@ const CONCEPTION: Record<Lang, PoleContent> = {
   fr: {
     ...BASE,
     eyebrow: "Pôle 03",
-    title: "Conception de projet et recherche de partenaire financier",
-    lead: "Concevoir des projets durables, en assurer la gestion stratégique et financière et réunir constructeurs, financiers et promoteurs, entre investisseurs internationaux et pays d'Afrique.",
+    title: "Conception de projet multisectoriel",
+    lead: "Concevoir des projets durables dans plusieurs secteurs, en assurer la gestion stratégique et financière et réunir constructeurs, financiers et promoteurs, entre investisseurs internationaux et pays d'Afrique.",
     introTitle: "Des projets crédibles, présentés aux bons partenaires",
     intro:
       "Nous concevons des projets solides, préparons les dossiers techniques et financiers et les présentons aux investisseurs et bailleurs.",
@@ -60,8 +60,8 @@ const CONCEPTION: Record<Lang, PoleContent> = {
   en: {
     ...BASE,
     eyebrow: "Division 03",
-    title: "Project design and financial partner sourcing",
-    lead: "Designing sustainable projects, managing them strategically and financially and bringing together builders, financiers and developers, between international investors and African countries.",
+    title: "Multisector project design",
+    lead: "Designing sustainable projects across several sectors, managing them strategically and financially and bringing together builders, financiers and developers, between international investors and African countries.",
     introTitle: "Credible projects, presented to the right partners",
     intro:
       "We design solid projects, prepare the technical and financial files and present them to investors and funders.",
@@ -89,8 +89,8 @@ const CONCEPTION: Record<Lang, PoleContent> = {
   es: {
     ...BASE,
     eyebrow: "Polo 03",
-    title: "Diseño de proyectos y búsqueda de socios financieros",
-    lead: "Diseñar proyectos sostenibles, asegurar su gestión estratégica y financiera y reunir a constructores, financiadores y promotores, entre inversores internacionales y países de África.",
+    title: "Diseño de proyectos multisectoriales",
+    lead: "Diseñar proyectos sostenibles en varios sectores, asegurar su gestión estratégica y financiera y reunir a constructores, financiadores y promotores, entre inversores internacionales y países de África.",
     introTitle: "Proyectos creíbles, presentados a los socios adecuados",
     intro:
       "Diseñamos proyectos sólidos, preparamos los expedientes técnicos y financieros y los presentamos a inversores y financiadores.",

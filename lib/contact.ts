@@ -3,7 +3,7 @@
 export const FILIALES_CONTACT = [
   "Pôle BTP & Immobilier",
   "Pôle minier",
-  "Conception de projet et recherche de partenaire financier",
+  "Conception de projet multisectoriel",
   "Maria GROUP (général)",
 ] as const;
 

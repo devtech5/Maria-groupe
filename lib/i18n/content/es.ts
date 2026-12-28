@@ -29,7 +29,7 @@ export const content: LocalContent = {
       children: [
         { href: "/btp", label: "Construcción e Inmobiliaria" },
         { href: "/minier", label: "Minería" },
-        { href: "/conception", label: "Diseño de proyectos y búsqueda de socios financieros" },
+        { href: "/conception", label: "Diseño de proyectos multisectoriales" },
       ],
     },
     { href: "/projets", label: "Proyectos" },
@@ -78,9 +78,9 @@ export const content: LocalContent = {
       key: "conception",
       href: "/conception",
       num: "03",
-      name: "Diseño de proyectos y búsqueda de socios financieros",
+      name: "Diseño de proyectos multisectoriales",
       sub: "Proyectos sostenibles, gestión y alianzas",
-      text: "Diseñamos proyectos sostenibles, aseguramos su gestión estratégica y financiera y reunimos a constructores, socios financieros y promotores, para conectar a los inversores internacionales con los países de África.",
+      text: "Diseñamos proyectos sostenibles en varios sectores, aseguramos su gestión estratégica y financiera y reunimos a constructores, socios financieros y promotores, para conectar a los inversores internacionales con los países de África.",
       points: [
         "Diseño de proyectos sostenibles",
         "Gestión estratégica y financiera",
@@ -105,7 +105,7 @@ export const content: LocalContent = {
     axes: [
       "la división de Construcción e Inmobiliaria, dedicada a la edificación, las obras públicas y el sector inmobiliario;",
       "la división de Minería, dedicada al sector minero;",
-      "el diseño de proyectos y la búsqueda de socios financieros.",
+      "el diseño de proyectos multisectoriales.",
     ],
     suite: [
       "Para triunfar, apostamos por la profesionalidad, la responsabilidad, la transparencia, el rigor y los resultados concretos. Cada obra, cada proyecto minero y cada expediente de financiación se lleva a cabo con seriedad y respetando las normas.",
@@ -181,7 +181,7 @@ export const content: LocalContent = {
       photoPos: "50% 18%",
       bio: [
         "Fundadora de Maria GROUP, Florence KOUAKOU creó la empresa en 2017 con el nombre de Miensah Services, con la voluntad de construir una estructura sólida, capaz de crear valor y oportunidades.",
-        "Como Presidenta Directora General, fija la orientación del grupo y dirige el desarrollo de sus tres polos: Construcción e Inmobiliaria, Minería, y Diseño de proyectos y búsqueda de socios financieros.",
+        "Como Presidenta Directora General, fija la orientación del grupo y dirige el desarrollo de sus tres polos: Construcción e Inmobiliaria, Minería, y Diseño de proyectos multisectoriales.",
         "Su ambición: hacer de Maria GROUP una empresa creíble, bien organizada, eficaz y duradera, guiada por valores sólidos compartidos por todos.",
       ],
     },

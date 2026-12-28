@@ -31,7 +31,7 @@ export const content: LocalContent = {
         { href: "/minier", label: "Pôle minier" },
         {
           href: "/conception",
-          label: "Conception de projet et recherche de partenaire financier",
+          label: "Conception de projet multisectoriel",
         },
       ],
     },
@@ -81,9 +81,9 @@ export const content: LocalContent = {
       key: "conception",
       href: "/conception",
       num: "03",
-      name: "Conception de projet et recherche de partenaire financier",
+      name: "Conception de projet multisectoriel",
       sub: "Projets durables, gestion et partenariats",
-      text: "Nous concevons des projets durables, en assurons la gestion stratégique et financière et réunissons constructeurs, partenaires financiers et promoteurs, entre investisseurs internationaux et pays d'Afrique.",
+      text: "Nous concevons des projets durables dans plusieurs secteurs, en assurons la gestion stratégique et financière et réunissons constructeurs, partenaires financiers et promoteurs, entre investisseurs internationaux et pays d'Afrique.",
       points: [
         "Conception de projets durables",
         "Gestion stratégique et financière",
@@ -109,7 +109,7 @@ export const content: LocalContent = {
     axes: [
       "le pôle BTP & Immobilier, dédié au bâtiment, aux travaux publics et à l'immobilier ;",
       "le pôle minier, dédié au secteur minier ;",
-      "la conception de projet et la recherche de partenaires financiers.",
+      "la conception de projet multisectoriel.",
     ],
     suite: [
       "Pour réussir, nous misons sur le professionnalisme, la responsabilité, la transparence, la rigueur et des résultats concrets. Chaque chantier, chaque projet minier et chaque dossier de financement est conduit avec sérieux et dans le respect des règles.",
@@ -206,7 +206,7 @@ export const content: LocalContent = {
       photoPos: "50% 18%",
       bio: [
         "Fondatrice de Maria GROUP, Florence KOUAKOU a créé l'entreprise en 2017 sous le nom de Miensah Services, avec la volonté de bâtir une structure solide, capable de créer de la valeur et des opportunités.",
-        "Présidente Directrice Générale, elle fixe l'orientation du groupe et conduit le développement de ses trois pôles : le Pôle BTP & Immobilier, le Pôle minier, et la Conception de projet et recherche de partenaire financier.",
+        "Présidente Directrice Générale, elle fixe l'orientation du groupe et conduit le développement de ses trois pôles : le Pôle BTP & Immobilier, le Pôle minier, et la Conception de projet multisectoriel.",
         "Son ambition : faire de Maria GROUP une entreprise crédible, bien organisée, performante et durable, guidée par des valeurs fortes partagées par chacun.",
       ],
     },

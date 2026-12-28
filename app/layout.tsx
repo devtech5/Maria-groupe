@@ -35,17 +35,17 @@ const META: Record<Lang, { title: string; description: string }> = {
   fr: {
     title: "Maria GROUP — BTP & Immobilier, Mines, Conception de projet",
     description:
-      "Maria GROUP : Pôle BTP & Immobilier, Pôle minier, Conception de projet et recherche de partenaire financier. Ouvrir les horizons, bâtir avec puissance et détermination.",
+      "Maria GROUP : Pôle BTP & Immobilier, Pôle minier, Conception de projet multisectoriel. Ouvrir les horizons, bâtir avec puissance et détermination.",
   },
   en: {
     title: "Maria GROUP — Construction & Real Estate, Mining, Project design",
     description:
-      "Maria GROUP: Construction & Real Estate, Mining, Project design and financial partner sourcing. Opening horizons, building with strength and determination.",
+      "Maria GROUP: Construction & Real Estate, Mining, Multisector project design. Opening horizons, building with strength and determination.",
   },
   es: {
     title: "Maria GROUP — Construcción e Inmobiliaria, Minería, Diseño de proyectos",
     description:
-      "Maria GROUP: Construcción e Inmobiliaria, Minería, Diseño de proyectos y búsqueda de socios financieros. Abrir horizontes, construir con fuerza y determinación.",
+      "Maria GROUP: Construcción e Inmobiliaria, Minería, Diseño de proyectos multisectoriales. Abrir horizontes, construir con fuerza y determinación.",
   },
 };
 
@@ -103,7 +103,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     slogan: "Ouvrir les horizons, bâtir avec puissance et détermination",
     address: { "@type": "PostalAddress", addressLocality: "Yamoussoukro", addressCountry: "CI" },
     areaServed: ["Côte d'Ivoire", "Afrique", "International"],
-    knowsAbout: ["BTP", "Immobilier", "Mines", "Conception de projet", "Recherche de partenaire financier"],
+    knowsAbout: ["BTP", "Immobilier", "Mines", "Conception de projet multisectoriel", "Recherche de partenaires financiers"],
     sameAs: SOCIAL.map((s) => s.href).filter(Boolean),
   };
   return (

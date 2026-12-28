@@ -25,7 +25,7 @@ const UI = {
     sending: "Envoi en cours…", send: "Envoyer ma demande",
   },
   en: {
-    poles: ["Construction & Real Estate", "Mining", "Project design and financial partner sourcing", "Maria GROUP (general)"],
+    poles: ["Construction & Real Estate", "Mining", "Multisector project design", "Maria GROUP (general)"],
     incomplete: "Please fill in the required fields correctly.",
     tooMany: "Too many requests sent. Please try again in a few minutes.",
     sent: "Thank you! Your message has been sent. We will get back to you shortly.",
@@ -41,7 +41,7 @@ const UI = {
     sending: "Sending…", send: "Send my request",
   },
   es: {
-    poles: ["Construcción e Inmobiliaria", "Minería", "Diseño de proyectos y búsqueda de socios financieros", "Maria GROUP (general)"],
+    poles: ["Construcción e Inmobiliaria", "Minería", "Diseño de proyectos multisectoriales", "Maria GROUP (general)"],
     incomplete: "Por favor, complete correctamente los campos obligatorios.",
     tooMany: "Demasiadas solicitudes enviadas. Vuelva a intentarlo dentro de unos minutos.",
     sent: "¡Gracias! Su mensaje ha sido enviado. Le responderemos rápidamente.",

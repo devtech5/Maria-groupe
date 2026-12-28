@@ -29,7 +29,7 @@ export const content: LocalContent = {
       children: [
         { href: "/btp", label: "Construction & Real Estate" },
         { href: "/minier", label: "Mining" },
-        { href: "/conception", label: "Project design and financial partner sourcing" },
+        { href: "/conception", label: "Multisector project design" },
       ],
     },
     { href: "/projets", label: "Projects" },
@@ -78,9 +78,9 @@ export const content: LocalContent = {
       key: "conception",
       href: "/conception",
       num: "03",
-      name: "Project design and financial partner sourcing",
+      name: "Multisector project design",
       sub: "Sustainable projects, management and partnerships",
-      text: "We design sustainable projects, provide their strategic and financial management and bring together builders, financial partners and developers, connecting international investors with African countries.",
+      text: "We design sustainable projects across several sectors, provide their strategic and financial management and bring together builders, financial partners and developers, connecting international investors with African countries.",
       points: [
         "Designing sustainable projects",
         "Strategic and financial management",
@@ -105,7 +105,7 @@ export const content: LocalContent = {
     axes: [
       "the Construction & Real Estate division, dedicated to building, public works and real estate;",
       "the Mining division, dedicated to the mining sector;",
-      "project design and the search for financial partners.",
+      "multisector project design.",
     ],
     suite: [
       "To succeed, we rely on professionalism, responsibility, transparency, rigour and concrete results. Every construction site, every mining project and every financing file is handled with care and in compliance with the rules.",
@@ -181,7 +181,7 @@ export const content: LocalContent = {
       photoPos: "50% 18%",
       bio: [
         "Founder of Maria GROUP, Florence KOUAKOU created the company in 2017 as Miensah Services, with the aim of building a solid organisation able to create value and opportunities.",
-        "As Chairwoman and Chief Executive Officer, she sets the group's direction and leads the growth of its three divisions: Construction & Real Estate, Mining, and Project design and financial partner sourcing.",
+        "As Chairwoman and Chief Executive Officer, she sets the group's direction and leads the growth of its three divisions: Construction & Real Estate, Mining, and Multisector project design.",
         "Her ambition: to make Maria GROUP a credible, well-organised, high-performing and lasting company, guided by strong values shared by everyone.",
       ],
     },
