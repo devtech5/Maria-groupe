@@ -26,7 +26,7 @@ const UI = {
     intlTitle: "De la Côte d'Ivoire",
     intlGold: "vers l'Afrique et le monde",
     intlText:
-      "Maria GROUP relie investisseurs internationaux et pays d'Afrique : des projets crédibles, aux objectifs précis, au budget cohérent et à la rentabilité clairement établie.",
+      "Maria GROUP conçoit et réalise des projets en Côte d'Ivoire, en Afrique et à l'international : des projets crédibles, aux objectifs précis et à la planification maîtrisée.",
     intlBtn: "Notre pôle conception de projet",
     pdg: "Présidente Directrice Générale",
     eyebrowFull: "Le mot de la Présidente",
@@ -50,7 +50,7 @@ const UI = {
     intlTitle: "From Côte d'Ivoire",
     intlGold: "to Africa and the world",
     intlText:
-      "Maria GROUP connects international investors with African countries: credible projects with clear objectives, a consistent budget and clearly established profitability.",
+      "Maria GROUP designs and delivers projects in Côte d'Ivoire, across Africa and internationally: credible projects with clear objectives and controlled planning.",
     intlBtn: "Our project design division",
     pdg: "Chairwoman and Chief Executive Officer",
     eyebrowFull: "A word from the Chairwoman",
@@ -74,7 +74,7 @@ const UI = {
     intlTitle: "De Costa de Marfil",
     intlGold: "a África y al mundo",
     intlText:
-      "Maria GROUP conecta a los inversores internacionales con los países de África: proyectos creíbles, con objetivos precisos, un presupuesto coherente y una rentabilidad claramente establecida.",
+      "Maria GROUP diseña y realiza proyectos en Côte d'Ivoire, en África y a nivel internacional: proyectos creíbles, con objetivos precisos y una planificación controlada.",
     intlBtn: "Nuestra división de diseño de proyectos",
     pdg: "Presidenta Directora General",
     eyebrowFull: "Mensaje de la Presidenta",

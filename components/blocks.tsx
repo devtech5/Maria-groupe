@@ -13,14 +13,14 @@ const UI = {
     home: "Accueil",
     ctaTitle: "Un projet ? Parlons-en.",
     ctaText:
-      "Construction, immobilier, mines ou recherche de financement : présentez-nous votre projet, nous revenons vers vous rapidement.",
+      "Construction, immobilier, mines ou conception de projet : présentez-nous votre projet, nous revenons vers vous rapidement.",
     contact: "Nous contacter",
     emblem: "Emblème Maria GROUP",
   },
   en: {
     home: "Home",
     ctaTitle: "A project in mind? Let's talk.",
-    ctaText: "Construction, real estate, mining or financing: tell us about your project and we will get back to you quickly.",
+    ctaText: "Construction, real estate, mining or project design: tell us about your project and we will get back to you quickly.",
     contact: "Contact us",
     emblem: "Maria GROUP emblem",
   },
@@ -28,7 +28,7 @@ const UI = {
     home: "Inicio",
     ctaTitle: "¿Tiene un proyecto? Hablemos.",
     ctaText:
-      "Construcción, inmobiliaria, minería o búsqueda de financiación: preséntenos su proyecto y le responderemos rápidamente.",
+      "Construcción, inmobiliaria, minería o diseño de proyectos: preséntenos su proyecto y le responderemos rápidamente.",
     contact: "Contactarnos",
     emblem: "Emblema de Maria GROUP",
   },

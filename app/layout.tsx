@@ -103,7 +103,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     slogan: "Ouvrir les horizons, bâtir avec puissance et détermination",
     address: { "@type": "PostalAddress", addressLocality: "Yamoussoukro", addressCountry: "CI" },
     areaServed: ["Côte d'Ivoire", "Afrique", "International"],
-    knowsAbout: ["BTP", "Immobilier", "Mines", "Conception de projet multisectoriel", "Recherche de partenaires financiers"],
+    knowsAbout: ["BTP", "Immobilier", "Mines", "Conception de projet multisectoriel"],
     sameAs: SOCIAL.map((s) => s.href).filter(Boolean),
   };
   return (
